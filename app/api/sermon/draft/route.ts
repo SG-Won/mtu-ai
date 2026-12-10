@@ -41,35 +41,27 @@ interface DraftResponse {
 function buildPrompt(body: DraftRequest): string {
   const { mode, topic, passage, topics, event, congregationNote, memo } = body;
 
-  const basePrompt = `당신은 개신교 목사를 돕는 설교 보조 AI입니다. 웨슬리안 전통을 따릅니다.
+  const basePrompt = `설교 초안을 JSON으로만 반환하세요. 설명이나 다른 텍스트 금지.
 
-설교 초안을 생성하세요. 다음 JSON 형식으로 반환하세요:
+응답 형식 (JSON 객체만):
 {
-  "title": "설교 제목",
-  "bigIdea": "핵심 메시지 한 문장",
-  "passage": "주요 본문 (예: 사 61:1-3)",
+  "title": "제목",
+  "bigIdea": "핵심메시지",
+  "passage": "본문",
   "estMinutes": 20,
-  "intro": "서론 (3-4문장)",
-  "points": [
-    {"heading": "1. 대지 제목", "verseRef": "근거절", "body": "설명 (3-4문장)"},
-    {"heading": "2. 대지 제목", "verseRef": "근거절", "body": "설명 (3-4문장)"},
-    {"heading": "3. 대지 제목", "verseRef": "근거절", "body": "설명 (3-4문장)"}
-  ],
-  "conclusion": "결론 (2-3문장)",
-  "preacherSlots": ["설교자가 직접 추가할 부분 1-2개"],
-  "evidence": [
-    {"type": "scripture", "label": "본문", "note": "설명", "ref": "절주소"},
-    {"type": "liturgy", "label": "교회력", "note": "설명"}
-  ],
-  "guide": [
-    {"kind": "meditate", "text": "묵상 질문"},
-    {"kind": "improve", "text": "보완할 부분"},
-    {"kind": "caution", "text": "주의할 표현"},
-    {"kind": "verify", "text": "확인할 사항"}
-  ]
+  "intro": "서론",
+  "points": [{"heading": "1.", "verseRef": "절", "body": "설명"}],
+  "conclusion": "결론",
+  "preacherSlots": ["항목"],
+  "evidence": [{"type": "scripture", "label": "라", "note": "설명", "ref": "절"}],
+  "guide": [{"kind": "meditate", "text": "텍스트"}]
 }
 
-JSON만 반환하세요. 다른 텍스트는 없어야 합니다.`;
+규칙:
+- 절대 JSON 객체만 출력 (마크다운 블록 금지)
+- 다른 텍스트나 설명 금지
+- points는 최소 3개
+- evidence와 guide는 각각 최소 2개`;
 
   if (mode === "topic") {
     return `${basePrompt}
@@ -152,30 +144,43 @@ export async function POST(request: NextRequest) {
       throw new Error("Unexpected response type");
     }
 
-    // JSON 파싱
-    const jsonMatch = content.text.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) {
-      console.error("Failed to extract JSON. Response:", content.text.substring(0, 500));
-      throw new Error("Could not extract JSON from response");
+    // 응답 텍스트 정제
+    const rawText = content.text.trim();
+    console.log("Draft API raw response (first 300 chars):", rawText.substring(0, 300));
+
+    // JSON 객체 추출 (가장 긴 매치)
+    const jsonMatches = rawText.match(/\{[\s\S]*?\}/g);
+    if (!jsonMatches || jsonMatches.length === 0) {
+      console.error("Failed to extract JSON object. Full response:", rawText);
+      throw new Error("Could not find JSON object in response");
     }
+
+    // 가장 긴 JSON 객체 사용 (실제 데이터)
+    const jsonText = jsonMatches.reduce((a, b) => a.length > b.length ? a : b);
 
     let draft;
     try {
-      draft = JSON.parse(jsonMatch[0]);
+      draft = JSON.parse(jsonText);
+      console.log("Parsed draft successfully");
     } catch (parseError) {
-      console.error("JSON parse error:", parseError, "Text:", jsonMatch[0].substring(0, 500));
-      throw new Error("Failed to parse JSON response");
+      console.error("JSON parse error:", parseError);
+      console.error("Attempted to parse:", jsonText.substring(0, 500));
+      throw new Error(`Failed to parse JSON: ${(parseError as Error).message}`);
     }
 
     // 응답 검증
     if (!draft || typeof draft !== "object") {
       console.error("Invalid draft format:", draft);
-      throw new Error("Invalid draft response");
+      throw new Error("Invalid draft response format");
     }
 
     if (!draft.title || !draft.bigIdea || !draft.passage || !Array.isArray(draft.points)) {
-      console.error("Missing required draft fields:", draft);
-      throw new Error("Draft missing required fields");
+      console.error("Missing required fields. Draft:", JSON.stringify(draft).substring(0, 500));
+      throw new Error("Draft missing required fields (title, bigIdea, passage, points)");
+    }
+
+    if (draft.points.length < 3) {
+      console.warn("Draft has fewer than 3 points:", draft.points.length);
     }
 
     draft.aiGenerated = true;

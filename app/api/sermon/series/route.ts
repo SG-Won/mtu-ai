@@ -29,24 +29,24 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const prompt = `당신은 개신교 목사를 돕는 설교 보조 AI입니다. 웨슬리안 전통을 따릅니다.
+    const prompt = `${weeks}주 시리즈 설교 계획을 JSON으로만 반환하세요. 설명 금지.
 
-${weeks}주 시리즈 설교 계획을 만드세요.
+책/주제: ${bookOrTheme}
+주수: ${weeks}주
+${startDate ? `시작: ${startDate}` : ""}
 
-**책 또는 주제:** ${bookOrTheme}
-**주 수:** ${weeks}주
-${startDate ? `**시작 주일:** ${startDate}` : ""}
-
-다음 JSON 형식으로 반환하세요:
+응답 형식 (JSON 객체만):
 {
-  "seriesTitle": "시리즈 제목 (예: 빌립보서 — 기쁨의 편지)",
+  "seriesTitle": "제목",
   "weeks": [
-    {"no": 1, "title": "1주 제목", "passage": "본문 범위 (예: 빌립보서 1장)", "date": "날짜(선택)"},
-    {"no": 2, "title": "2주 제목", "passage": "본문 범위", "date": "날짜(선택)"}
+    {"no": 1, "title": "주제", "passage": "본문", "date": "날짜(선택)"}
   ]
 }
 
-JSON만 반환하세요. 다른 텍스트는 없어야 합니다.`;
+규칙:
+- JSON 객체만 출력 (마크다운 블록 금지)
+- 설명이나 다른 텍스트 금지
+- weeks 배열은 정확히 ${weeks}개 항목`;
 
     const response = await client.messages.create({
       model: MODEL_ID,
@@ -64,30 +64,39 @@ JSON만 반환하세요. 다른 텍스트는 없어야 합니다.`;
       throw new Error("Unexpected response type");
     }
 
-    // JSON 파싱
-    const jsonMatch = content.text.match(/\{[\s\S]*\}/);
-    if (!jsonMatch) {
-      console.error("Failed to extract JSON. Response:", content.text.substring(0, 500));
-      throw new Error("Could not extract JSON from response");
+    // 응답 텍스트 정제
+    const rawText = content.text.trim();
+    console.log("Series API raw response (first 300 chars):", rawText.substring(0, 300));
+
+    // JSON 객체 추출 (가장 긴 매치)
+    const jsonMatches = rawText.match(/\{[\s\S]*?\}/g);
+    if (!jsonMatches || jsonMatches.length === 0) {
+      console.error("Failed to extract JSON object. Full response:", rawText);
+      throw new Error("Could not find JSON object in response");
     }
+
+    // 가장 긴 JSON 객체 사용
+    const jsonText = jsonMatches.reduce((a, b) => a.length > b.length ? a : b);
 
     let series;
     try {
-      series = JSON.parse(jsonMatch[0]);
+      series = JSON.parse(jsonText);
+      console.log("Parsed series successfully, weeks count:", series.weeks?.length);
     } catch (parseError) {
-      console.error("JSON parse error:", parseError, "Text:", jsonMatch[0].substring(0, 500));
-      throw new Error("Failed to parse JSON response");
+      console.error("JSON parse error:", parseError);
+      console.error("Attempted to parse:", jsonText.substring(0, 500));
+      throw new Error(`Failed to parse JSON: ${(parseError as Error).message}`);
     }
 
     // 응답 검증
     if (!series || typeof series !== "object") {
       console.error("Invalid series format:", series);
-      throw new Error("Invalid series response");
+      throw new Error("Invalid series response format");
     }
 
     if (!series.seriesTitle || !Array.isArray(series.weeks) || series.weeks.length === 0) {
-      console.error("Missing required series fields:", series);
-      throw new Error("Series missing required fields");
+      console.error("Missing required fields. Series:", JSON.stringify(series).substring(0, 500));
+      throw new Error("Series missing seriesTitle or weeks");
     }
 
     return NextResponse.json(series);
