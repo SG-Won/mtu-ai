@@ -155,10 +155,29 @@ export async function POST(request: NextRequest) {
     // JSON 파싱
     const jsonMatch = content.text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
+      console.error("Failed to extract JSON. Response:", content.text.substring(0, 500));
       throw new Error("Could not extract JSON from response");
     }
 
-    const draft: DraftResponse = JSON.parse(jsonMatch[0]);
+    let draft;
+    try {
+      draft = JSON.parse(jsonMatch[0]);
+    } catch (parseError) {
+      console.error("JSON parse error:", parseError, "Text:", jsonMatch[0].substring(0, 500));
+      throw new Error("Failed to parse JSON response");
+    }
+
+    // 응답 검증
+    if (!draft || typeof draft !== "object") {
+      console.error("Invalid draft format:", draft);
+      throw new Error("Invalid draft response");
+    }
+
+    if (!draft.title || !draft.bigIdea || !draft.passage || !Array.isArray(draft.points)) {
+      console.error("Missing required draft fields:", draft);
+      throw new Error("Draft missing required fields");
+    }
+
     draft.aiGenerated = true;
 
     return NextResponse.json(draft);

@@ -48,12 +48,35 @@ export async function POST(request: NextRequest) {
     // JSON 파싱
     const jsonMatch = content.text.match(/\[[\s\S]*\]/);
     if (!jsonMatch) {
+      console.error("Failed to extract JSON. Response:", content.text.substring(0, 500));
       throw new Error("Could not extract JSON from response");
     }
 
-    const topics = JSON.parse(jsonMatch[0]);
+    let topics;
+    try {
+      topics = JSON.parse(jsonMatch[0]);
+    } catch (parseError) {
+      console.error("JSON parse error:", parseError, "Text:", jsonMatch[0].substring(0, 500));
+      throw new Error("Failed to parse JSON response");
+    }
 
-    return NextResponse.json({ topics });
+    // 응답 검증
+    if (!Array.isArray(topics) || topics.length === 0) {
+      console.error("Invalid topics format:", topics);
+      throw new Error("No topics returned from AI");
+    }
+
+    // 각 주제 필드 검증
+    const validTopics = topics.filter((t: any) =>
+      t && typeof t === "object" && t.title && t.verseRef && t.why
+    );
+
+    if (validTopics.length === 0) {
+      console.error("No valid topics found:", topics);
+      throw new Error("All topics failed validation");
+    }
+
+    return NextResponse.json({ topics: validTopics });
   } catch (error: any) {
     console.error("suggest-topics error:", error);
     return NextResponse.json(

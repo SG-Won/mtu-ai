@@ -67,10 +67,28 @@ JSON만 반환하세요. 다른 텍스트는 없어야 합니다.`;
     // JSON 파싱
     const jsonMatch = content.text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
+      console.error("Failed to extract JSON. Response:", content.text.substring(0, 500));
       throw new Error("Could not extract JSON from response");
     }
 
-    const series: SeriesResponse = JSON.parse(jsonMatch[0]);
+    let series;
+    try {
+      series = JSON.parse(jsonMatch[0]);
+    } catch (parseError) {
+      console.error("JSON parse error:", parseError, "Text:", jsonMatch[0].substring(0, 500));
+      throw new Error("Failed to parse JSON response");
+    }
+
+    // 응답 검증
+    if (!series || typeof series !== "object") {
+      console.error("Invalid series format:", series);
+      throw new Error("Invalid series response");
+    }
+
+    if (!series.seriesTitle || !Array.isArray(series.weeks) || series.weeks.length === 0) {
+      console.error("Missing required series fields:", series);
+      throw new Error("Series missing required fields");
+    }
 
     return NextResponse.json(series);
   } catch (error: any) {

@@ -83,10 +83,20 @@ export default function SermonPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ passage: verseInput }),
       });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "주제 제안을 가져올 수 없습니다");
+      }
+
       const data = await response.json();
+      if (!data.topics || !Array.isArray(data.topics)) {
+        throw new Error("유효하지 않은 응답 형식입니다");
+      }
       setTopics(data.topics.map((t: any) => ({ ...t, selected: false })));
     } catch (err: any) {
       setError(err.message || "주제 제안을 가져올 수 없습니다");
+      console.error("suggest-topics error:", err);
     } finally {
       setLoading(false);
     }
