@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Search, AlertCircle, CheckCircle } from "lucide-react";
+import { AlertCircle, CheckCircle } from "lucide-react";
+import { PageBanner } from "@/components/layout/PageBanner";
 import { theme } from "@/lib/theme";
 
 interface VerseResult {
@@ -101,22 +102,15 @@ export default function BiblePage() {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
-      {/* Header */}
-      <div>
-        <h1 style={{ margin: 0, fontSize: "32px", fontWeight: 500, color: theme.colors.text }}>
-          성경 검색
-        </h1>
-        <p
-          style={{
-            margin: `${theme.spacing.md} 0 0`,
-            fontSize: "15px",
-            color: theme.colors.textSecondary,
-          }}
-        >
-          구절을 검색하거나 상황에 맞는 말씀을 AI 추천받으세요
-        </p>
-      </div>
+    <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+      <PageBanner
+        pageName="성경 검색"
+        title="성경 검색"
+        description="구절을 검색하고 번역본, 원어, 관련 구절, 해석과 웨슬리 주해까지 한 화면에서 살펴보세요"
+        category="경건"
+      />
+      <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
+        {/* Content */}
 
       {/* Mode Selector */}
       <div
@@ -371,6 +365,7 @@ export default function BiblePage() {
         <p style={{ margin: 0 }}>
           <strong style={{ fontWeight: 600 }}>팁:</strong> 구절 찾기에서는 "요 3:16", "시 23", "John 3:16-18" 등의 형식을 사용하실 수 있습니다.
         </p>
+      </div>
       </div>
     </div>
   );

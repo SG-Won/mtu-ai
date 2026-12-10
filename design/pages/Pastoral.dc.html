@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>목양 도우미</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=Noto+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#743393}a:hover{color:#5A2673}
+.dc-tabbar{display:none}
+@media (max-width: 767px){
+.dc-sidenav,.dc-menubtn{display:none !important}
+.dc-tabbar{display:flex !important}
+.dc-header{padding:10px 16px !important;gap:10px !important}
+.dc-search{order:3;flex:1 1 100% !important;max-width:none !important}
+.dc-main{padding:20px 16px 28px !important}
+.dc-h1{font-size:24px !important}
+.dc-logo{height:26px !important}
+.dc-brandtag{display:none !important}
+.dc-banner{padding:24px 20px !important;border-radius:8px !important}
+}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #F7F5F9; font-family: 'Rubik', 'Noto Sans KR', sans-serif; color: #2B2F3A; font-size: 14px">
+
+<header class="dc-header" style="background: #FFFFFF; border-top: 3px solid #743393; border-bottom: 1px solid #E6E0EB; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 12px 24px; box-sizing: border-box">
+<a href="{{ go.home }}" style="display: flex; align-items: center; gap: 14px; min-height: 44px; text-decoration: none; margin-right: 16px">
+<img class="dc-logo" src="/_blob/1641932e76e8568d7f21dcfa9ca2338e" alt="감리교신학대학교" style="height: 36px; width: auto; display: block">
+<span style="display: flex; flex-direction: column; padding-left: 14px; border-left: 1px solid #E6E0EB">
+<span style="font-size: 15px; font-weight: 600; color: #743393; line-height: 1.25">감신 AI</span>
+<span class="dc-brandtag" style="font-size: 12px; color: #5B6275; line-height: 1.4">목회·연구 도우미</span>
+</span>
+</a>
+<label class="dc-search" style="flex: 1 1 280px; max-width: 520px; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; background: #F4F1F7; border: 1px solid #E6E0EB; border-radius: 8px; box-sizing: border-box; color: #6B5F75">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">검색</span>
+<input type="search" placeholder="구절, 설교 주제, 신학 질문 검색" style="flex: 1; min-width: 0; border: 0; background: transparent; color: #2B2F3A; font: inherit; font-size: 13px; outline: none">
+</label>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 8px">
+<button type="button" aria-label="알림" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: #5B6275; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"></path><path d="M10 20a2 2 0 0 0 4 0"></path></svg></button>
+<button type="button" aria-label="계정" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: #5B6275; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></button>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; align-items: stretch">
+
+<sc-if value="{{ navOpen }}" hint-placeholder-val="{{ true }}">
+<nav class="dc-sidenav" aria-label="주 메뉴" style="flex: 1 1 232px; background: #FFFFFF; border-right: 1px solid #E9E4EE; padding: 20px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 4px 12px 8px; font-size: 12px; font-weight: 500; color: #687083; letter-spacing: 0.04em">메뉴</p>
+<a href="{{ go.home }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #2B2F3A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg>홈</a>
+<a href="{{ go.bible }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #2B2F3A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"></path><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"></path></svg>성경 검색</a>
+<a href="{{ go.sermon }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #2B2F3A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8h10"></path></svg>설교 도우미</a>
+<a href="{{ go.pastoral }}" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; color: #743393; background: #F3EBF7"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg>목양 도우미</a>
+<a href="{{ go.wesley }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #2B2F3A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path><path d="M9.8 9.5a2.3 2.3 0 0 1 4.4.8c0 1.5-2.2 2-2.2 3.2"></path><path d="M12 16.5h.01"></path></svg>웨슬리 Q&amp;A</a>
+<a href="{{ go.research }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #2B2F3A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"></path><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path></svg>신학 연구</a>
+<a href="{{ go.study }}" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 8px; text-decoration: none; font-size: 14px; color: #2B2F3A"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>말씀 학습</a>
+<div style="margin-top: 24px; padding: 16px; border: 1px solid #E9E4EE; border-radius: 8px; background: #FAF8FB">
+<p style="margin: 0 0 6px; font-size: 13px; font-weight: 500; color: #2B2F3A">주의사항</p>
+<p style="margin: 0; font-size: 12px; line-height: 1.6; color: #5B6275">AI 초안은 묵상과 준비를 돕는 자료입니다.</p>
+</div>
+</nav>
+</sc-if>
+
+<main class="dc-main" style="flex: 999 1 560px; min-width: 0; padding: 32px; box-sizing: border-box">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+
+<div class="dc-banner" style="position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 10px; padding: 32px 36px; background: #3E1A50; border-radius: 8px; color: #FFFFFF">
+<svg aria-hidden="true" style="position: absolute; right: -60px; top: -70px" width="300" height="300" viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="148" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"></circle><circle cx="150" cy="150" r="112" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"></circle><circle cx="150" cy="150" r="76" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2"></circle><path d="M150 100v100M122 130h56" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="6" stroke-linecap="round"></path></svg>
+<p style="position: relative; margin: 0; font-size: 12px; color: #DCCBE6"><a href="{{ go.home }}" style="color: #DCCBE6; text-decoration: none">홈</a> / 목양 도우미</p>
+<div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<h1 class="dc-h1" style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em">목양 도우미</h1>
+<span style="font-size: 12px; font-weight: 500; color: #157A38; background: #E7F6EC; padding: 4px 10px; border-radius: 8px">실천</span>
+</div>
+<p style="position: relative; margin: 0; max-width: 600px; font-size: 15px; line-height: 1.65; color: #E9DDF0">심방, 병상, 장례, 결혼처럼 갑자기 필요한 순간에 맞는 말씀과 기도문 초안을 바로 준비하세요</p>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">어떤 상황인가요?</h2>
+<div role="group" aria-label="목양 상황" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{ sits }}" as="t" hint-placeholder-count="6">
+<sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ t.pick }}" style="min-height: 72px; padding: 14px 16px; border: 1px solid #743393; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer"><span style="display: block; font-size: 15px; font-weight: 600">{{ t.label }}</span><span style="display: block; margin-top: 2px; font-size: 12px; color: #E9DDF0">{{ t.hint }}</span></button></sc-if>
+<sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ t.pick }}" style="min-height: 72px; padding: 14px 16px; border: 1px solid #ECE6F0; border-radius: 8px; background: #FFFFFF; color: #2B2F3A; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04)"><span style="display: block; font-size: 15px; font-weight: 600">{{ t.label }}</span><span style="display: block; margin-top: 2px; font-size: 12px; color: #5B6275">{{ t.hint }}</span></button></sc-if>
+</sc-for>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<section style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE6F0; border-radius: 8px; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04), 0 8px 24px rgba(62, 26, 80, 0.05)">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 20px; border-bottom: 1px solid #E9E4EE">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">추천 본문 · {{ cur.label }}</h2>
+<span style="font-size: 11px; font-weight: 500; color: #157A38; background: #E7F6EC; padding: 3px 8px; border-radius: 8px">본문</span>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0">
+<sc-for list="{{ cur.refs }}" as="r" hint-placeholder-count="3">
+<li style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 14px 20px; border-bottom: 1px solid #F1EDF4">
+<span style="flex: 0 0 110px; font-size: 14px; font-weight: 600; color: #743393">{{ r.ref }}</span>
+<span style="flex: 1 1 160px; font-size: 13px; color: #5B6275">{{ r.why }}</span>
+<a href="{{ go.bible }}" style="font-size: 13px; text-decoration: none; min-height: 32px; display: inline-flex; align-items: center">본문 보기 →</a>
+</li>
+</sc-for>
+</ul>
+</section>
+
+<section style="flex: 1.4 1 420px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE6F0; border-radius: 8px; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04), 0 8px 24px rgba(62, 26, 80, 0.05)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 20px; border-bottom: 1px solid #E9E4EE">
+<h2 style="margin: 0; font-size: 16px; font-weight: 600">기도문 초안</h2>
+<span style="font-size: 11px; font-weight: 500; color: #9A5B00; background: #FEF3E0; padding: 3px 8px; border-radius: 8px">AI 초안</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ tones }}" as="o" hint-placeholder-count="2">
+<sc-if value="{{ o.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ o.pick }}" style="min-height: 36px; padding: 0 14px; border: 1px solid #743393; border-radius: 8px; background: #F3EBF7; color: #743393; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">{{ o.label }}</button></sc-if>
+<sc-if value="{{ o.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ o.pick }}" style="min-height: 36px; padding: 0 14px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; color: #2B2F3A; font: inherit; font-size: 13px; cursor: pointer">{{ o.label }}</button></sc-if>
+</sc-for>
+</div>
+<p style="margin: 0; padding: 18px 20px; background: #FAF8FB; border-radius: 8px; font-size: 15px; line-height: 1.85; white-space: pre-line">{{ prayer }}</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">복사하기</button>
+<button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; color: #2B2F3A; font: inherit; font-size: 13px; cursor: pointer">다시 쓰기</button>
+<button type="button" style="height: 40px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; color: #2B2F3A; font: inherit; font-size: 13px; cursor: pointer">인쇄용 보기</button>
+</div>
+</div>
+</section>
+
+</div>
+
+<div role="note" style="display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; background: #FFFFFF; border: 1px solid #F5A623; border-radius: 8px">
+<svg aria-hidden="true" style="flex: none; color: #B26A00; margin-top: 1px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+<p style="margin: 0; font-size: 13px; line-height: 1.65"><strong style="font-weight: 600; color: #9A5B00">개인정보 보호</strong> — 성도의 이름, 병명, 가정 형편 같은 정보는 입력하지 마세요. 기도문에는 [성도 이름] 자리로 표시되니 기도하실 때 직접 채워 주세요.</p>
+</div>
+
+<footer style="margin-top: 16px; border-top: 1px solid #E6E0EB; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 24px 48px; font-size: 13px; color: #5B6275">
+<div><p style="margin: 0; font-weight: 600; color: #2B2F3A">감신 AI</p><p style="margin: 4px 0 0">경건·학문·실천</p></div>
+<div><p style="margin: 0; font-weight: 500; color: #2B2F3A">문의</p><p style="margin: 4px 0 0">감리교신학대학교 AI 연구팀</p></div>
+<p style="margin: 0 0 0 auto; align-self: flex-end; font-size: 12px">© 2026 Gamsin AI Research Lab. All rights reserved.</p>
+</footer>
+
+</div>
+</main>
+</div>
+<nav class="dc-tabbar" aria-label="하단 메뉴" style="position: sticky; bottom: 0; z-index: 5; background: #FFFFFF; border-top: 1px solid #E9E4EE; justify-content: space-around; padding: 4px 4px 8px">
+<a href="{{ go.home }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; text-decoration: none; font-size: 11px; color: #5B6275"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path></svg><span>홈</span></a>
+<a href="{{ go.bible }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; text-decoration: none; font-size: 11px; color: #5B6275"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5z"></path><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"></path></svg><span>성경</span></a>
+<a href="{{ go.sermon }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; text-decoration: none; font-size: 11px; color: #5B6275"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M7 8h10"></path></svg><span>설교</span></a>
+<a href="{{ go.pastoral }}" aria-current="page" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; text-decoration: none; font-size: 11px; font-weight: 500; color: #743393"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"></path></svg><span>목양</span></a>
+<a href="{{ go.menu }}" style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 52px; text-decoration: none; font-size: 11px; color: #5B6275"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"></rect><rect x="14" y="4" width="6" height="6" rx="1"></rect><rect x="4" y="14" width="6" height="6" rx="1"></rect><rect x="14" y="14" width="6" height="6" rx="1"></rect></svg><span>전체</span></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":null,"default":false},"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() {
+const s = this.state || {};
+const sfx = this.props.mobile ? 'Mobile' : '';
+const closed = !!s.navClosed;
+const sit = s.sit || 'visit';
+const tone = s.tone || 'warm';
+const data = {
+visit: { label: '심방', hint: '가정·직장 방문', refs: [['시 121', '지키시는 하나님'], ['빌 4:6-7', '염려 대신 기도와 평강'], ['민 6:24-26', '축복의 기도']],
+warm: '하나님 아버지, [성도 이름]의 가정을 찾아 주시니 감사합니다.\n이 집에 주님의 평안이 머물게 하시고, 날마다 말씀 안에서 서로 사랑하며 살아가게 하옵소서.\n예수 그리스도의 이름으로 기도합니다. 아멘.',
+formal: '은혜로우신 하나님, 오늘 [성도 이름]의 가정에 함께하여 주옵소서.\n이 가정의 출입을 지키시고 모든 구성원에게 믿음과 평강을 더하여 주옵소서.\n예수 그리스도의 이름으로 기도드립니다. 아멘.' },
+sick: { label: '병상', hint: '병원·투병 중', refs: [['사 41:10', '두려워하지 말라 하시는 약속'], ['약 5:14-15', '병든 자를 위한 기도'], ['시 23', '함께하시는 목자']],
+warm: '치료하시는 하나님, 병상에 있는 [성도 이름]을 주님의 손에 올려드립니다.\n몸과 마음에 새 힘을 주시고, 치료하는 이들에게 지혜를 더하여 주옵소서.\n두려움 대신 주님의 평안으로 채워 주시기를 예수 그리스도의 이름으로 기도합니다. 아멘.',
+formal: '생명의 주관자 되신 하나님, [성도 이름]의 연약함을 긍휼히 여겨 주옵소서.\n주님의 능하신 손으로 회복의 길을 여시고, 치료의 과정 가운데 평안을 허락하여 주옵소서.\n예수 그리스도의 이름으로 기도드립니다. 아멘.' },
+funeral: { label: '장례', hint: '임종·입관·발인', refs: [['요 11:25-26', '부활이요 생명이신 주님'], ['계 21:3-4', '눈물을 닦아 주시는 하나님'], ['고전 15:51-57', '사망을 이기신 승리']],
+warm: '생명의 주인 되신 하나님, 사랑하는 이를 떠나보낸 유가족을 위로하여 주옵소서.\n부활과 생명이신 주님 안에서 다시 만날 소망을 붙들게 하시고, 슬픔의 자리에 주님의 위로가 함께하게 하옵소서.\n예수 그리스도의 이름으로 기도합니다. 아멘.',
+formal: '부활의 소망을 주시는 하나님, 고인의 삶을 주님께 감사함으로 올려드립니다.\n유가족에게 하늘의 위로와 평강을 내리시고, 남은 날들을 믿음으로 걸어가게 하옵소서.\n예수 그리스도의 이름으로 기도드립니다. 아멘.' },
+wedding: { label: '결혼', hint: '예식·축복', refs: [['창 2:18-24', '돕는 배필과 한 몸'], ['고전 13:4-7', '오래 참는 사랑'], ['엡 5:21-33', '서로 복종하는 사랑']],
+warm: '사랑의 하나님, 오늘 한 가정을 이루는 [신랑 이름]과 [신부 이름]을 축복하여 주옵소서.\n서로 섬기며 오래 참는 사랑으로 주님을 닮은 가정을 세워 가게 하옵소서.\n예수 그리스도의 이름으로 기도합니다. 아멘.',
+formal: '가정을 세우신 하나님, [신랑 이름]과 [신부 이름]의 언약을 주님 앞에 올려드립니다.\n두 사람이 믿음 안에서 하나 되어 평생 서로를 존중하고 사랑하게 하옵소서.\n예수 그리스도의 이름으로 기도드립니다. 아멘.' },
+comfort: { label: '위로', hint: '상실·낙심·고난', refs: [['마 11:28-30', '쉼을 주시는 주님'], ['고후 1:3-4', '모든 위로의 하나님'], ['시 34:18', '마음이 상한 자에게 가까이']],
+warm: '위로의 하나님, 지친 마음을 안고 있는 [성도 이름]을 품어 주옵소서.\n무거운 짐을 주님께 내려놓게 하시고, 다시 일어설 힘과 소망을 허락하여 주옵소서.\n예수 그리스도의 이름으로 기도합니다. 아멘.',
+formal: '모든 위로의 하나님, 고난 가운데 있는 [성도 이름]에게 주님의 긍휼을 베풀어 주옵소서.\n이 시간을 견딜 믿음을 주시고, 주님의 선하신 뜻을 신뢰하게 하옵소서.\n예수 그리스도의 이름으로 기도드립니다. 아멘.' },
+newcomer: { label: '새가족', hint: '등록·환영', refs: [['롬 15:7', '서로 받으라'], ['엡 2:19', '하나님의 권속'], ['요일 1:3', '함께 누리는 사귐']],
+warm: '환영하시는 하나님, 우리 공동체에 오신 [성도 이름]을 기쁨으로 맞이합니다.\n이곳에서 좋은 믿음의 동역자를 만나고, 말씀 안에서 함께 자라가게 하옵소서.\n예수 그리스도의 이름으로 기도합니다. 아멘.',
+formal: '우리를 한 몸으로 부르신 하나님, [성도 이름]을 교회의 지체로 맞이하게 하심을 감사드립니다.\n신앙의 여정 가운데 주님의 인도하심이 늘 함께하게 하옵소서.\n예수 그리스도의 이름으로 기도드립니다. 아멘.' }
+};
+const keys = ['visit', 'sick', 'funeral', 'wedding', 'comfort', 'newcomer'];
+const c = data[sit];
+return {
+go: { home: 'Main' + sfx + '.dc.html', bible: 'Bible' + sfx + '.dc.html', sermon: 'Sermon' + sfx + '.dc.html', pastoral: 'Pastoral' + sfx + '.dc.html', wesley: 'Wesley' + sfx + '.dc.html', research: 'Research' + sfx + '.dc.html', study: 'Study' + sfx + '.dc.html', menu: 'Menu' + sfx + '.dc.html' },
+navOpen: !closed,
+toggleNav: () => this.setState({ navClosed: !closed }),
+sits: keys.map((k) => ({ label: data[k].label, hint: data[k].hint, on: sit === k, off: sit !== k, pick: () => this.setState({ sit: k }) })),
+cur: { label: c.label, refs: c.refs.map((r) => ({ ref: r[0], why: r[1] })) },
+tones: [['warm', '따뜻하게'], ['formal', '격식 있게']].map((t) => ({ label: t[1], on: tone === t[0], off: tone !== t[0], pick: () => this.setState({ tone: t[0] }) })),
+prayer: c[tone]
+};
+}
+}
+</script>
+</body>
+</html>

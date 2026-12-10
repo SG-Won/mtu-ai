@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Rubik, Noto_Sans_KR } from "next/font/google";
-import { Header } from "@/components/Header";
-import { Sidebar } from "@/components/Sidebar";
-import { Footer } from "@/components/Footer";
+import { AppHeader } from "@/components/layout/AppHeader";
+import { SideNav } from "@/components/layout/SideNav";
+import { MobileTabBar } from "@/components/layout/MobileTabBar";
+import { AppFooter } from "@/components/layout/AppFooter";
 import { theme } from "@/lib/theme";
 import "./globals.css";
 
@@ -20,26 +21,45 @@ const notoSansKr = Noto_Sans_KR({
 
 export const metadata: Metadata = {
   title: "감신 AI 목회·연구 도우미",
-  description: "감리교신학대학교 학생, 교수진, 목회자를 위한 AI 서비스 시연용 프로토타입",
+  description: "감리교신학대학교 학생, 교수진, 목회자를 위한 AI 서비스",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+type LayoutProps = {
+  children: React.ReactNode;
+};
+
+export default function RootLayout({ children }: LayoutProps) {
   return (
     <html lang="ko" className={`${rubik.variable} ${notoSansKr.variable}`}>
       <head>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <style>{`
-          body {
+          html, body {
             margin: 0;
             padding: 0;
             font-family: 'Rubik', 'Noto Sans KR', sans-serif;
             color: ${theme.colors.text};
             font-size: 14px;
+            line-height: 1.5;
+          }
+          * {
+            box-sizing: border-box;
           }
           a {
             color: ${theme.colors.primary};
+            text-decoration: none;
           }
           a:hover {
-            color: ${theme.colors.blue.dark};
+            color: ${theme.colors.primaryHover};
+          }
+          button {
+            font-family: inherit;
+          }
+          @media (max-width: 767px) {
+            body {
+              padding-bottom: 56px;
+            }
           }
         `}</style>
       </head>
@@ -52,24 +72,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           flexDirection: "column",
         }}
       >
-        <Header />
+        {/* Header */}
+        <AppHeader />
 
+        {/* Main Layout */}
         <div
           style={{
             display: "flex",
-            flexWrap: "wrap",
-            alignItems: "stretch",
             flex: 1,
+            minHeight: 0,
           }}
         >
-          <Sidebar />
+          {/* Sidebar (desktop/tablet) */}
+          <SideNav />
 
+          {/* Main Content */}
           <main
             style={{
-              flex: "999 1 560px",
+              flex: 1,
               minWidth: 0,
-              padding: theme.spacing["2xl"],
-              boxSizing: "border-box",
+              padding: `${theme.spacing["2xl"]} ${theme.spacing.xl}`,
+              overflowY: "auto",
             }}
           >
             <div
@@ -86,21 +109,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
         </div>
 
-        <div
-          style={{
-            padding: `${theme.spacing.xl} ${theme.spacing["2xl"]}`,
-            background: theme.colors.cardBg,
-          }}
-        >
-          <div
-            style={{
-              maxWidth: "1120px",
-              margin: "0 auto",
-            }}
-          >
-            <Footer />
-          </div>
-        </div>
+        {/* Footer */}
+        <AppFooter />
+
+        {/* Mobile Tab Bar */}
+        <MobileTabBar />
       </body>
     </html>
   );

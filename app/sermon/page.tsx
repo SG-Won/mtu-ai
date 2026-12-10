@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
+import { PageBanner } from "@/components/layout/PageBanner";
 import { theme } from "@/lib/theme";
 
 export default function SermonPage() {
@@ -222,22 +223,14 @@ export default function SermonPage() {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
-      {/* Header */}
-      <div>
-        <h1 style={{ margin: 0, fontSize: "32px", fontWeight: 500, color: theme.colors.text }}>
-          설교 준비 도우미
-        </h1>
-        <p
-          style={{
-            margin: `${theme.spacing.md} 0 0`,
-            fontSize: "15px",
-            color: theme.colors.textSecondary,
-          }}
-        >
-          단계별 마법사로 AI의 도움을 받아 설교를 준비하세요
-        </p>
-      </div>
+    <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+      <PageBanner
+        pageName="설교 도우미"
+        title="설교 준비 도우미"
+        description="단계별 마법사로 AI의 도움을 받아 설교를 준비하세요"
+        category="실천"
+      />
+      <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
 
       {/* Progress Bar */}
       <div
@@ -529,6 +522,7 @@ export default function SermonPage() {
         <p style={{ margin: 0 }}>
           <strong style={{ fontWeight: 600 }}>⚠️ 주의:</strong> AI 초안은 설교자의 기도와 연구로 완성해야 합니다. 항상 성경을 꼼꼼히 확인하세요.
         </p>
+      </div>
       </div>
     </div>
   );

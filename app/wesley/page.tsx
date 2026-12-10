@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PageBanner } from "@/components/layout/PageBanner";
 import { theme } from "@/lib/theme";
 
 const exampleQuestions = [
@@ -44,22 +45,14 @@ export default function WesleyPage() {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
-      {/* Header */}
-      <div>
-        <h1 style={{ margin: 0, fontSize: "32px", fontWeight: 500, color: theme.colors.text }}>
-          웨슬리 Q&A
-        </h1>
-        <p
-          style={{
-            margin: `${theme.spacing.md} 0 0`,
-            fontSize: "15px",
-            color: theme.colors.textSecondary,
-          }}
-        >
-          존 웨슬리의 표준설교를 바탕으로 신학적 질문에 답변드립니다
-        </p>
-      </div>
+    <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+      <PageBanner
+        pageName="웨슬리 Q&A"
+        title="웨슬리 Q&A"
+        description="존 웨슬리의 표준설교를 바탕으로 신학적 질문에 근거 있는 답변을 드립니다"
+        category="학문"
+      />
+      <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
 
       {/* Question Input */}
       <div
@@ -211,6 +204,7 @@ export default function WesleyPage() {
         <p style={{ margin: 0 }}>
           <strong style={{ fontWeight: 600 }}>참고:</strong> 답변은 존 웨슬리의 표준설교 문헌에 기반하며, 제공된 자료에 근거가 없는 경우 그대로 표시됩니다.
         </p>
+      </div>
       </div>
     </div>
   );
