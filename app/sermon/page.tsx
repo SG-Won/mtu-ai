@@ -8,11 +8,11 @@ export default function SermonPage() {
   const [error, setError] = useState("");
 
   const [formData, setFormData] = useState({
-    reference: "",
+    reference: "요 3:16",
     audience: "adult",
     duration: 25,
-    season: "",
-    emphasis: "",
+    season: "일반",
+    emphasis: "은혜와 영생의 의미",
   });
 
   const [results, setResults] = useState({
