@@ -41,17 +41,17 @@ interface DraftResponse {
 function buildPrompt(body: DraftRequest): string {
   const { mode, topic, passage, topics, event, congregationNote, memo } = body;
 
-  const basePrompt = `JSON만 반환하세요. 설명 금지. 텍스트 금지. JSON만.
+  const basePrompt = `오직 JSON만 반환하세요. 도구 사용 금지. 텍스트 금지. JSON만.
 
-응답 (JSON 한 줄):
+이 JSON 한 줄을 반환하되, 필드만 채우세요:
 {"title":"제목","bigIdea":"핵심","passage":"본문","estMinutes":25,"intro":"서론","points":[{"heading":"1","verseRef":"절","body":"설명"},{"heading":"2","verseRef":"절","body":"설명"},{"heading":"3","verseRef":"절","body":"설명"}],"conclusion":"결론","preacherSlots":["항목1","항목2"],"evidence":[{"type":"scripture","label":"라","note":"설명","ref":"절"}],"guide":[{"kind":"meditate","text":"텍스트"},{"kind":"improve","text":"텍스트"}]}
 
-규칙:
-- 절대 JSON 한 줄만
-- 줄바꿈 금지
-- 외따옴표 금지
-- 마크다운 금지
-- 다른 텍스트 없음`;
+의무사항:
+1. 위 JSON 구조 그대로 사용
+2. 도구 호출 금지
+3. 한 줄만
+4. 줄바꿈 금지
+5. 다른 텍스트 없음`;
 
   if (mode === "topic") {
     return `${basePrompt}
@@ -130,8 +130,12 @@ export async function POST(request: NextRequest) {
     });
 
     const content = response.content[0];
+    console.log("Response type:", content.type);
+    console.log("Full response:", JSON.stringify(response).substring(0, 500));
+
     if (content.type !== "text") {
-      throw new Error("Unexpected response type");
+      console.error("Expected text, got:", content.type, "Full content:", JSON.stringify(content));
+      throw new Error(`Unexpected response type: ${content.type}`);
     }
 
     // 응답 정제
