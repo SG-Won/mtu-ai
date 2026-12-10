@@ -96,25 +96,39 @@ export function normalizeBibleReference(input: string): string {
   // 2. 여러 공백을 하나로 정규화
   normalized = normalized.replace(/\s+/g, " ");
 
-  // 3. 풀네임을 약어로 변환
-  for (const [fullName, abbr] of Object.entries(bibleBookMapping)) {
-    // "요한복음 3:16" 형태
-    normalized = normalized.replace(new RegExp(`${fullName}\\s*`, "g"), `${abbr} `);
+  // 3. "장" "절" 문자를 먼저 제거 (풀네임 변환 전에)
+  // "요한복음 3장 16절" → "요한복음 3 16"
+  normalized = normalized.replace(/(\d+)장\s+(\d+)절/g, "$1 $2");
+  normalized = normalized.replace(/(\d+)장/g, "$1");
+  normalized = normalized.replace(/(\d+)절/g, "$1");
+
+  // 4. 풀네임을 약어로 변환 (순서 중요: 긴 이름부터)
+  // 풀네임을 길이 순으로 정렬해서 변환 (예: "요한복음" 먼저, 그 다음 "요")
+  const sortedMappings = Object.entries(bibleBookMapping).sort(
+    (a, b) => b[0].length - a[0].length
+  );
+
+  for (const [fullName, abbr] of sortedMappings) {
+    // "요한복음 3 16" → "요 3 16"
+    normalized = normalized.replace(
+      new RegExp(`${fullName}\\s*`, "g"),
+      `${abbr} `
+    );
   }
 
-  // 4. 띄어쓰기 정규화: "요 3:16", "요 3 : 16" → "요 3:16"
-  // 패턴: 약어 + 공백(들) + 숫자 + 공백(들) + 콜론 또는 대시 + 공백(들) + 숫자
-  normalized = normalized.replace(/(\w+)\s+(\d+)\s*[:|-]\s*(\d+)/g, "$1 $2:$3");
+  // 5. 숫자 사이의 공백을 콜론으로 변환
+  // "요 3 16" → "요 3:16"
+  // "요 3-16" → "요 3:16"
+  // 패턴: 약어 + 공백(들) + 숫자 + 공백/대시 + 숫자
+  normalized = normalized.replace(/([가-힣a-zA-Z]{1,3})\s+(\d+)\s+(\d+)/g, "$1 $2:$3");
+  normalized = normalized.replace(/([가-힣a-zA-Z]{1,3})\s+(\d+)\s*[-]\s*(\d+)/g, "$1 $2:$3");
+  normalized = normalized.replace(/([가-힣a-zA-Z]{1,3})\s+(\d+)\s*[:]\s*(\d+)/g, "$1 $2:$3");
 
-  // 5. 약어 뒤의 공백 정규화: "요  3:16" → "요 3:16"
-  normalized = normalized.replace(/(\w+)\s+(\d+:)/g, "$1 $2");
+  // 6. 범위 형태 정규화: "요 3:16-18"
+  normalized = normalized.replace(/(\d+):(\d+)\s*-\s*(\d+)/g, "$1:$2-$3");
 
-  // 6. 범위 형태 처리: "요 3:16-18" (유지)
-  // 이미 위에서 처리됨
-
-  // 7. "장/절" 한글 텍스트 제거하고 숫자만 추출
-  // "요한복음 3장 16절" → "요 3:16"
-  normalized = normalized.replace(/(\w+)\s+(\d+)장\s+(\d+)절/g, "$1 $2:$3");
+  // 7. 약어 뒤의 여러 공백을 하나로: "요  3:16" → "요 3:16"
+  normalized = normalized.replace(/([가-힣a-zA-Z]{1,3})\s+/g, "$1 ");
 
   // 8. 마지막 공백 정리
   normalized = normalized.trim();
