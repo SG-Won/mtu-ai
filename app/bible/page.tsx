@@ -101,10 +101,12 @@ export default function BiblePage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="text-center">
-        <h1 className="text-4xl font-bold text-slate-900 mb-3">성경 검색</h1>
-        <p className="text-lg text-slate-600">
-          구절을 검색하거나 상황에 맞는 말씀을 받아보세요
+      <div className="text-center py-6">
+        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-900 to-indigo-900 bg-clip-text text-transparent mb-3">
+          📖 성경 검색
+        </h1>
+        <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+          구절을 검색하거나 상황에 맞는 말씀을 AI 추천받으세요
         </p>
       </div>
 
