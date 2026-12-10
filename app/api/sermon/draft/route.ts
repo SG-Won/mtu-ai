@@ -41,36 +41,17 @@ interface DraftResponse {
 function buildPrompt(body: DraftRequest): string {
   const { mode, topic, passage, topics, event, congregationNote, memo } = body;
 
-  const basePrompt = `설교 초안을 JSON으로만 반환하세요. 마크다운, 설명, 주석 금지. JSON만.
+  const basePrompt = `JSON만 반환하세요. 설명 금지. 텍스트 금지. JSON만.
 
-{
-  "title": "설교 제목 (한두 문장)",
-  "bigIdea": "핵심 메시지 한 문장",
-  "passage": "본문 주소 (예: 사 61:1-3)",
-  "estMinutes": 25,
-  "intro": "서론 3-4문장",
-  "points": [
-    {"heading": "첫 번째 대지 제목", "verseRef": "근거 절주소", "body": "설명 3-4문장"},
-    {"heading": "두 번째 대지 제목", "verseRef": "근거 절주소", "body": "설명 3-4문장"},
-    {"heading": "세 번째 대지 제목", "verseRef": "근거 절주소", "body": "설명 3-4문장"}
-  ],
-  "conclusion": "결론 2-3문장",
-  "preacherSlots": ["목사가 직접 추가할 부분 1", "목사가 직접 추가할 부분 2"],
-  "evidence": [
-    {"type": "scripture", "label": "본문", "note": "핵심 구절 설명", "ref": "절주소"},
-    {"type": "commentary", "label": "신학", "note": "신학적 배경", "ref": ""}
-  ],
-  "guide": [
-    {"kind": "meditate", "text": "묵상 질문 또는 적용"},
-    {"kind": "improve", "text": "보완할 부분 또는 주제"}
-  ]
-}
+응답 (JSON 한 줄):
+{"title":"제목","bigIdea":"핵심","passage":"본문","estMinutes":25,"intro":"서론","points":[{"heading":"1","verseRef":"절","body":"설명"},{"heading":"2","verseRef":"절","body":"설명"},{"heading":"3","verseRef":"절","body":"설명"}],"conclusion":"결론","preacherSlots":["항목1","항목2"],"evidence":[{"type":"scripture","label":"라","note":"설명","ref":"절"}],"guide":[{"kind":"meditate","text":"텍스트"},{"kind":"improve","text":"텍스트"}]}
 
-필수 규칙:
-1. 위 JSON만 반환 (다른 텍스트 없음)
-2. points 배열은 정확히 3개 항목
-3. 모든 문자열 값 사용 (숫자는 estMinutes만)
-4. 큰따옴표 사용 (작은따옴표 금지)`;
+규칙:
+- 절대 JSON 한 줄만
+- 줄바꿈 금지
+- 외따옴표 금지
+- 마크다운 금지
+- 다른 텍스트 없음`;
 
   if (mode === "topic") {
     return `${basePrompt}
@@ -153,44 +134,44 @@ export async function POST(request: NextRequest) {
       throw new Error("Unexpected response type");
     }
 
-    // 응답 텍스트 정제
+    // 응답 정제
     let rawText = content.text.trim();
-    console.log("Draft API raw response (first 500 chars):", rawText.substring(0, 500));
+    console.log("Draft API raw response (first 300 chars):", rawText.substring(0, 300));
 
-    // 마크다운 코드블록 제거
-    rawText = rawText.replace(/^```json\s*\n?/i, '').replace(/\n?```\s*$/i, '').trim();
+    // 마크다운 블록 제거
+    rawText = rawText.replace(/^```[\w]*\s*\n?/i, '').replace(/\n?```\s*$/i, '').trim();
 
-    // JSON 객체 추출 (한 번에)
-    const jsonMatch = rawText.match(/^\{[\s\S]*\}$/);
-    if (!jsonMatch) {
-      // 혹은 첫 { 부터 마지막 }까지
-      const startIdx = rawText.indexOf('{');
-      const endIdx = rawText.lastIndexOf('}');
-      if (startIdx === -1 || endIdx === -1 || startIdx >= endIdx) {
-        console.error("Failed to extract JSON object. Full response:", rawText);
-        throw new Error("Could not find JSON object in response");
-      }
-      rawText = rawText.substring(startIdx, endIdx + 1);
+    // 첫 { 부터 마지막 } 추출
+    const startIdx = rawText.indexOf('{');
+    const endIdx = rawText.lastIndexOf('}');
+
+    if (startIdx === -1 || endIdx === -1 || startIdx >= endIdx) {
+      console.error("No JSON object found in response:", rawText);
+      throw new Error("Could not find JSON object in response");
     }
+
+    const jsonText = rawText.substring(startIdx, endIdx + 1);
+    console.log("Extracted JSON (first 200 chars):", jsonText.substring(0, 200));
 
     let draft;
     try {
-      draft = JSON.parse(rawText);
-      console.log("Parsed draft successfully");
+      draft = JSON.parse(jsonText);
+      console.log("✓ Parsed draft successfully, fields:", Object.keys(draft).join(","));
     } catch (parseError) {
-      console.error("JSON parse error:", parseError);
-      console.error("Full response text:", rawText.substring(0, 1000));
-
-      // 디버깅: 위치 정보 출력
       const err = parseError as any;
-      if (err.message) {
-        console.error("Position info from error:", err.message);
-        const problemArea = rawText.substring(Math.max(0, err.message.match(/position (\d+)/)?.[1] - 50 || 0),
-                                              Math.min(rawText.length, (err.message.match(/position (\d+)/)?.[1] || 0) + 50));
-        console.error("Problem area:", problemArea);
-      }
+      const posMatch = err.message?.match(/position (\d+)/);
+      const position = posMatch ? parseInt(posMatch[1]) : 0;
 
-      throw new Error(`Failed to parse JSON: ${(parseError as Error).message}`);
+      // 문제 영역 출력
+      const start = Math.max(0, position - 80);
+      const end = Math.min(jsonText.length, position + 80);
+      const problemArea = jsonText.substring(start, end);
+
+      console.error("JSON parse error at position", position);
+      console.error("Problem area:", problemArea);
+      console.error("Full error:", err.message);
+
+      throw new Error(`JSON 파싱 실패 위치 ${position}: ${err.message}`);
     }
 
     // 응답 검증
