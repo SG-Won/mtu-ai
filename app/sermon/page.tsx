@@ -58,6 +58,8 @@ export default function SermonPage() {
   // 결과
   const [draft, setDraft] = useState<DraftData | null>(null);
   const [seriesPlan, setSeriesPlan] = useState<any>(null);
+  const [showExpandedView, setShowExpandedView] = useState(false);
+  const [exporting, setExporting] = useState(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -825,6 +827,7 @@ export default function SermonPage() {
 
               <div style={{ padding: "16px 24px", borderTop: `1px solid ${theme.colors.border}`, display: "flex", flexWrap: "wrap", gap: "8px" }}>
                 <button
+                  onClick={() => setShowExpandedView(!showExpandedView)}
                   style={{
                     height: "44px",
                     padding: `0 ${theme.spacing.lg}`,
@@ -838,21 +841,46 @@ export default function SermonPage() {
                     fontFamily: "inherit",
                   }}
                 >
-                  전체 원고로 펼치기
+                  {showExpandedView ? "닫기" : "전체 원고로 펼치기"}
                 </button>
                 <button
+                  onClick={async () => {
+                    if (!draft) return;
+                    setExporting(true);
+                    try {
+                      const response = await fetch("/api/sermon/export-word", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(draft),
+                      });
+                      if (!response.ok) throw new Error("내보내기 실패");
+                      const blob = await response.blob();
+                      const url = window.URL.createObjectURL(blob);
+                      const a = document.createElement("a");
+                      a.href = url;
+                      a.download = `${draft.title}.docx`;
+                      a.click();
+                      window.URL.revokeObjectURL(url);
+                    } catch (err: any) {
+                      setError(err.message || "Word 문서 저장 실패");
+                    } finally {
+                      setExporting(false);
+                    }
+                  }}
+                  disabled={exporting}
                   style={{
                     height: "44px",
                     padding: `0 ${theme.spacing.md}`,
                     border: `1px solid ${theme.colors.inputBorder}`,
                     borderRadius: theme.borderRadius.md,
                     background: theme.colors.surface,
-                    cursor: "pointer",
+                    cursor: exporting ? "not-allowed" : "pointer",
                     fontSize: "14px",
                     fontFamily: "inherit",
+                    opacity: exporting ? 0.6 : 1,
                   }}
                 >
-                  저장
+                  {exporting ? "저장 중..." : "저장"}
                 </button>
               </div>
             </article>
@@ -938,6 +966,94 @@ export default function SermonPage() {
                   <strong style={{ fontWeight: 600, color: "#9A5B00" }}>AI 초안입니다</strong> — 설교자의 기도와 묵상, 연구로 완성해 주세요.
                 </p>
               </div>
+            </div>
+          </div>
+        )}
+
+        {/* 전체 원고 펼침 */}
+        {showExpandedView && draft && !seriesPlan && (
+          <div style={{ background: theme.colors.surface, border: `1px solid ${theme.colors.border}`, borderRadius: theme.borderRadius.md, padding: theme.spacing.xl, marginTop: theme.spacing.lg }}>
+            <h2 style={{ margin: "0 0 24px", fontSize: "20px", fontWeight: 600 }}>전체 원고</h2>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: "24px", lineHeight: 1.8 }}>
+              {/* 제목 & 기본 정보 */}
+              <div>
+                <h3 style={{ margin: "0 0 12px", fontSize: "18px", fontWeight: 600 }}>{draft.title}</h3>
+                <p style={{ margin: 0, fontSize: "14px", color: theme.colors.textMuted }}>
+                  본문: {draft.passage} · 예상 시간: {draft.estMinutes}분
+                </p>
+              </div>
+
+              {/* 핵심 메시지 */}
+              <div style={{ padding: "14px 16px", background: theme.colors.primaryTint, borderRadius: theme.borderRadius.sm }}>
+                <strong>중심 메시지:</strong> {draft.bigIdea}
+              </div>
+
+              {/* 서론 */}
+              <div>
+                <h4 style={{ margin: "0 0 10px", fontSize: "15px", fontWeight: 600, color: theme.colors.primary }}>서론</h4>
+                <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{draft.intro}</p>
+              </div>
+
+              {/* 본론 */}
+              {draft.points.map((point, i) => (
+                <div key={i}>
+                  <h4 style={{ margin: "0 0 6px", fontSize: "15px", fontWeight: 600, color: theme.colors.primary }}>
+                    {point.heading}
+                  </h4>
+                  <p style={{ margin: "4px 0 0", fontSize: "13px", color: theme.colors.textMuted }}>({point.verseRef})</p>
+                  <p style={{ margin: "10px 0 0", whiteSpace: "pre-wrap" }}>{point.body}</p>
+                </div>
+              ))}
+
+              {/* 결론 */}
+              <div>
+                <h4 style={{ margin: "0 0 10px", fontSize: "15px", fontWeight: 600, color: theme.colors.primary }}>결론</h4>
+                <p style={{ margin: 0, whiteSpace: "pre-wrap" }}>{draft.conclusion}</p>
+              </div>
+
+              {/* 목사가 준비할 부분 */}
+              {draft.preacherSlots.length > 0 && (
+                <div>
+                  <h4 style={{ margin: "0 0 10px", fontSize: "15px", fontWeight: 600, color: theme.colors.primary }}>목사가 준비할 부분</h4>
+                  <ul style={{ margin: 0, paddingLeft: "20px" }}>
+                    {draft.preacherSlots.map((slot, i) => (
+                      <li key={i} style={{ marginBottom: "6px" }}>
+                        {slot}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* 근거 */}
+              {draft.evidence.length > 0 && (
+                <div>
+                  <h4 style={{ margin: "0 0 10px", fontSize: "15px", fontWeight: 600, color: theme.colors.primary }}>성경적 근거</h4>
+                  <ul style={{ margin: 0, paddingLeft: "20px" }}>
+                    {draft.evidence.map((e, i) => (
+                      <li key={i} style={{ marginBottom: "8px" }}>
+                        <strong>{e.label}</strong> ({e.type}) — {e.note}
+                        {e.ref && ` (${e.ref})`}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* 준비 가이드 */}
+              {draft.guide.length > 0 && (
+                <div>
+                  <h4 style={{ margin: "0 0 10px", fontSize: "15px", fontWeight: 600, color: theme.colors.primary }}>준비 가이드</h4>
+                  <ul style={{ margin: 0, paddingLeft: "20px" }}>
+                    {draft.guide.map((g, i) => (
+                      <li key={i} style={{ marginBottom: "8px" }}>
+                        <strong>[{g.kind === "meditate" ? "묵상" : g.kind === "improve" ? "보완" : g.kind === "caution" ? "주의" : "확인"}]</strong> {g.text}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           </div>
         )}
