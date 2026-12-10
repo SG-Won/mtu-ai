@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { AlertCircle, CheckCircle } from "lucide-react";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { theme } from "@/lib/theme";
+import { normalizeBibleReference } from "@/lib/bible-parser";
 
 interface VerseResult {
   reference: string;
@@ -42,6 +43,9 @@ function BiblePageContent() {
       return;
     }
 
+    // 성경 참조 정규화
+    const normalized = normalizeBibleReference(queryInput.trim());
+
     setError("");
     setLoading(true);
     setResults([]);
@@ -52,7 +56,7 @@ function BiblePageContent() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mode: "lookup",
-          input: queryInput.trim(),
+          input: normalized,
         }),
       });
 

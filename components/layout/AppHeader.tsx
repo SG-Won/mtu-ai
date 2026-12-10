@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, Bell, User } from "lucide-react";
 import { theme } from "@/lib/theme";
+import { normalizeBibleReference } from "@/lib/bible-parser";
 
 export function AppHeader() {
   const router = useRouter();
@@ -13,7 +14,9 @@ export function AppHeader() {
 
   const handleSearch = (e: React.KeyboardEvent) => {
     if (e.key === "Enter" && searchQuery.trim()) {
-      router.push(`/bible?q=${encodeURIComponent(searchQuery.trim())}`);
+      // 성경 참조 정규화
+      const normalized = normalizeBibleReference(searchQuery.trim());
+      router.push(`/bible?q=${encodeURIComponent(normalized)}`);
     }
   };
 
