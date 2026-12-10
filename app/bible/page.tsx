@@ -155,7 +155,7 @@ function BiblePageContent() {
               setError("");
             }}
             style={{
-              padding: "24px",
+              padding: `0 ${theme.spacing.lg}`,
               height: "44px",
               borderRadius: theme.borderRadius.sm,
               border: 0,
@@ -164,9 +164,14 @@ function BiblePageContent() {
               fontSize: "14px",
               fontWeight: 500,
               cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "6px",
             }}
           >
-            📍 구절 찾기
+            <span>📍</span>
+            <span>구절 찾기</span>
           </button>
           <button
             onClick={() => {
@@ -175,7 +180,7 @@ function BiblePageContent() {
               setError("");
             }}
             style={{
-              padding: "24px",
+              padding: `0 ${theme.spacing.lg}`,
               height: "44px",
               borderRadius: theme.borderRadius.sm,
               border: 0,
@@ -184,9 +189,14 @@ function BiblePageContent() {
               fontSize: "14px",
               fontWeight: 500,
               cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "6px",
             }}
           >
-            💡 상황별 추천
+            <span>💡</span>
+            <span>상황별 추천</span>
           </button>
           <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: theme.spacing.md }}>
             <label style={{ fontSize: "14px", fontWeight: 500, color: theme.colors.text }}>번역본:</label>
