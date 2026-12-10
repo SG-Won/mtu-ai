@@ -24,7 +24,7 @@ const menuItems = [
     href: "/sermon",
     label: "설교 도우미",
     icon: Cross,
-    description: "8단계 설교 준비 마법사",
+    description: "주제나 본문 한 줄로 설교 초안과 성경적 근거, 다듬기 가이드를 한 번에 받아 보세요.",
   },
   {
     href: "/pastoral",

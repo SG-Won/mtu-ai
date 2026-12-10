@@ -21,7 +21,7 @@ export default function Home() {
     {
       title: "설교 준비 도우미",
       description:
-        "본문 선택부터 초안 작성까지 단계별 마법사로 설교를 체계적으로 준비할 수 있습니다.",
+        "주제나 본문 한 줄로 설교 초안과 성경적 근거, 다듬기 가이드를 한 번에 받아 보세요.",
       href: "/sermon",
       category: "실천",
       bgColor: theme.colors.successBg,
