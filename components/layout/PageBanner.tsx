@@ -30,6 +30,7 @@ export function PageBanner({
         padding: `32px ${theme.spacing.xl}`,
         position: "relative",
         overflow: "hidden",
+        borderRadius: theme.borderRadius.md,
       }}
     >
       {/* Decorative circles and cross */}
