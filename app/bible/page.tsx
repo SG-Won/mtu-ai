@@ -21,6 +21,7 @@ interface RecommendationResult {
 function BiblePageContent() {
   const searchParams = useSearchParams();
   const [mode, setMode] = useState<"lookup" | "recommend">("lookup");
+  const [version, setVersion] = useState<"sample" | "krv" | "kjv">("krv");
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<VerseResult[] | RecommendationResult[]>([]);
@@ -57,13 +58,16 @@ function BiblePageContent() {
         body: JSON.stringify({
           mode: "lookup",
           input: normalized,
+          version,
         }),
       });
 
       const data = await response.json();
 
       if (data.errors && data.errors.length > 0 && (!data.verses || data.verses.length === 0)) {
-        setError(data.errors[0]);
+        // 더 친절한 에러 메시지로 변환
+        const errorMsg = `검색하신 구절 ${normalized}는 성경에 없습니다. 구절을 다시한번 확인해 주세요`;
+        setError(errorMsg);
       } else {
         setResults(data.verses || []);
       }
@@ -95,6 +99,7 @@ function BiblePageContent() {
         body: JSON.stringify({
           mode: "recommend",
           input: input.trim(),
+          version,
         }),
       });
 
@@ -133,7 +138,7 @@ function BiblePageContent() {
       <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
         {/* Content */}
 
-      {/* Mode Selector */}
+      {/* Mode & Version Selector */}
       <div
         style={{
           background: theme.colors.cardBg,
@@ -142,7 +147,7 @@ function BiblePageContent() {
           padding: theme.spacing.xl,
         }}
       >
-        <div style={{ display: "flex", gap: theme.spacing.md, marginBottom: theme.spacing.xl }}>
+        <div style={{ display: "flex", gap: theme.spacing.md, marginBottom: theme.spacing.xl, flexWrap: "wrap", alignItems: "center" }}>
           <button
             onClick={() => {
               setMode("lookup");
@@ -183,6 +188,26 @@ function BiblePageContent() {
           >
             💡 상황별 추천
           </button>
+          <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: theme.spacing.md }}>
+            <label style={{ fontSize: "14px", fontWeight: 500, color: theme.colors.text }}>번역본:</label>
+            <select
+              value={version}
+              onChange={(e) => setVersion(e.target.value as "sample" | "krv" | "kjv")}
+              style={{
+                padding: `8px ${theme.spacing.md}`,
+                borderRadius: theme.borderRadius.sm,
+                border: `1px solid ${theme.colors.border}`,
+                fontSize: "14px",
+                background: theme.colors.cardBg,
+                color: theme.colors.text,
+                cursor: "pointer",
+              }}
+            >
+              <option value="krv">개역한글 (KRV)</option>
+              <option value="kjv">King James Version (KJV)</option>
+              <option value="sample">샘플 (테스트용)</option>
+            </select>
+          </div>
         </div>
 
         {/* Input Area */}

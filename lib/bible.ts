@@ -247,7 +247,7 @@ export function parseReference(reference: string): ParsedReference | null {
 export function getVerses(
   reference: string,
   bibleData: BibleData,
-  version: "krv" | "kjv" = "krv"
+  version: "krv" | "kjv" | "sample" = "krv"
 ): { verses: BibleVerse[]; errors?: string[] } {
   const parsed = parseReference(reference);
   if (!parsed) {
@@ -299,7 +299,7 @@ export function searchKeyword(
   query: string,
   bibleData: BibleData,
   limit: number = 10,
-  version: "krv" | "kjv" = "krv"
+  version: "krv" | "kjv" | "sample" = "krv"
 ): BibleVerse[] {
   const results: BibleVerse[] = [];
   const lowerQuery = query.toLowerCase();

@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { client, MODEL_ID } from "@/lib/claude";
 import { getVerses, searchKeyword, BibleData } from "@/lib/bible";
-import bibleData from "@/data/bible/sample.json";
+import sampleData from "@/data/bible/sample.json";
+import krvData from "@/data/bible/krv.json";
+import kjvData from "@/data/bible/kjv.json";
 
 // Tool definitions for Claude
 const tools: any[] = [
@@ -45,15 +47,17 @@ const tools: any[] = [
 
 function processToolCall(
   toolName: string,
-  toolInput: Record<string, any>
+  toolInput: Record<string, any>,
+  version: "krv" | "kjv" | "sample" = "sample"
 ): string {
+  const selectedData = getBibleData(version);
   if (toolName === "lookup_verse") {
-    const result = getVerses(toolInput.reference, bibleData as BibleData);
+    const result = getVerses(toolInput.reference, selectedData, version);
     return JSON.stringify(result);
   } else if (toolName === "search_bible") {
     const results = searchKeyword(
       toolInput.query,
-      bibleData as BibleData,
+      selectedData,
       toolInput.limit || 10
     );
     return JSON.stringify(results);
@@ -61,13 +65,25 @@ function processToolCall(
   return JSON.stringify({ error: "Unknown tool" });
 }
 
+function getBibleData(version: "krv" | "kjv" | "sample" = "sample"): BibleData {
+  switch (version) {
+    case "krv":
+      return krvData as BibleData;
+    case "kjv":
+      return kjvData as BibleData;
+    default:
+      return sampleData as BibleData;
+  }
+}
+
 export async function POST(request: NextRequest) {
   try {
-    const { mode, input } = await request.json();
+    const { mode, input, version = "sample" } = await request.json();
 
     // Mode 1: Direct lookup
     if (mode === "lookup") {
-      const result = getVerses(input, bibleData as BibleData);
+      const selectedData = getBibleData(version);
+      const result = getVerses(input, selectedData, version);
       return NextResponse.json(result);
     }
 
@@ -109,7 +125,7 @@ Provide 3-5 recommendations. Always cite exact verse references.`;
         const toolResults = toolUseBlocks.map((block: any) => ({
           type: "tool_result",
           tool_use_id: block.id,
-          content: processToolCall(block.name, block.input),
+          content: processToolCall(block.name, block.input, version),
         }));
 
         messages.push({
