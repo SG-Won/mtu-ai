@@ -12,22 +12,20 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const prompt = `당신은 개신교 목사를 돕는 설교 보조 AI입니다. 웨슬리안 전통을 따릅니다.
+    const prompt = `다음 성경 본문에 대해 설교 주제 4개를 JSON 배열로만 반환하세요. 설명이나 다른 텍스트는 금지입니다.
 
-주어진 성경 본문에서 설교 주제를 제안해주세요.
+본문: ${passage}
 
-**본문:** ${passage}
-
-다음 형식의 JSON 배열을 정확히 반환하세요. 다른 텍스트는 없어야 합니다:
+응답 형식 (JSON 배열만):
 [
-  {
-    "title": "설교 제목 (한두 문장)",
-    "verseRef": "주요 절 (예: 사 61:3)",
-    "why": "이 주제를 추천하는 이유"
-  }
+  {"title": "주제 제목", "verseRef": "근거절주소", "why": "이유"}
 ]
 
-4개의 다양한 주제를 제안하세요. JSON만 반환하세요.`;
+응답 규칙:
+- JSON 배열만 출력
+- 각 객체는 title, verseRef, why 필드 필수
+- 절대 다른 텍스트 추가 금지
+- 절대 마크다운 블록 사용 금지`;
 
     const response = await client.messages.create({
       model: MODEL_ID,
@@ -45,37 +43,51 @@ export async function POST(request: NextRequest) {
       throw new Error("Unexpected response type");
     }
 
-    // JSON 파싱
-    const jsonMatch = content.text.match(/\[[\s\S]*\]/);
-    if (!jsonMatch) {
-      console.error("Failed to extract JSON. Response:", content.text.substring(0, 500));
-      throw new Error("Could not extract JSON from response");
+    // 응답 텍스트 정제
+    const rawText = content.text.trim();
+    console.log("Raw response (first 200 chars):", rawText.substring(0, 200));
+
+    // JSON 배열 추출 (가장 긴 매치 사용)
+    const jsonMatches = rawText.match(/\[[\s\S]*?\{[\s\S]*?\}[\s\S]*?\]/g);
+    if (!jsonMatches || jsonMatches.length === 0) {
+      console.error("Failed to extract JSON array. Response:", rawText);
+      throw new Error("Could not find JSON array in response");
     }
+
+    // 가장 긴 JSON 배열 사용 (실제 데이터가 더 길 가능성 높음)
+    const jsonText = jsonMatches.reduce((a, b) => a.length > b.length ? a : b);
 
     let topics;
     try {
-      topics = JSON.parse(jsonMatch[0]);
+      topics = JSON.parse(jsonText);
+      console.log("Parsed topics count:", topics.length);
     } catch (parseError) {
-      console.error("JSON parse error:", parseError, "Text:", jsonMatch[0].substring(0, 500));
-      throw new Error("Failed to parse JSON response");
+      console.error("JSON parse error:", parseError);
+      console.error("Attempted to parse:", jsonText.substring(0, 300));
+      throw new Error(`Failed to parse JSON: ${(parseError as Error).message}`);
     }
 
     // 응답 검증
     if (!Array.isArray(topics) || topics.length === 0) {
-      console.error("Invalid topics format:", topics);
-      throw new Error("No topics returned from AI");
+      console.error("Invalid topics format - not an array or empty:", topics);
+      throw new Error("No topics array in response");
     }
 
     // 각 주제 필드 검증
-    const validTopics = topics.filter((t: any) =>
-      t && typeof t === "object" && t.title && t.verseRef && t.why
-    );
+    const validTopics = topics.filter((t: any) => {
+      const isValid = t && typeof t === "object" && t.title && t.verseRef && t.why;
+      if (!isValid) {
+        console.log("Filtered out invalid topic:", t);
+      }
+      return isValid;
+    });
 
     if (validTopics.length === 0) {
-      console.error("No valid topics found:", topics);
-      throw new Error("All topics failed validation");
+      console.error("No topics passed validation:", topics);
+      throw new Error("All topics missing required fields");
     }
 
+    console.log("Successfully returned", validTopics.length, "valid topics");
     return NextResponse.json({ topics: validTopics });
   } catch (error: any) {
     console.error("suggest-topics error:", error);
