@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { AlertCircle, CheckCircle } from "lucide-react";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { theme } from "@/lib/theme";
@@ -16,15 +17,27 @@ interface RecommendationResult {
   reason: string;
 }
 
-export default function BiblePage() {
+function BiblePageContent() {
+  const searchParams = useSearchParams();
   const [mode, setMode] = useState<"lookup" | "recommend">("lookup");
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<VerseResult[] | RecommendationResult[]>([]);
   const [error, setError] = useState("");
 
-  const handleLookup = async () => {
-    if (!input.trim()) {
+  // Handle initial query from URL
+  useEffect(() => {
+    const q = searchParams.get("q");
+    if (q) {
+      setInput(q);
+      setMode("lookup");
+      // Trigger search after state is set
+      performLookup(q);
+    }
+  }, [searchParams]);
+
+  const performLookup = async (queryInput: string) => {
+    if (!queryInput.trim()) {
       setError("구절 주소를 입력해주세요");
       return;
     }
@@ -39,7 +52,7 @@ export default function BiblePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           mode: "lookup",
-          input: input.trim(),
+          input: queryInput.trim(),
         }),
       });
 
@@ -55,6 +68,10 @@ export default function BiblePage() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleLookup = async () => {
+    performLookup(input);
   };
 
   const handleRecommend = async () => {
@@ -368,5 +385,13 @@ export default function BiblePage() {
       </div>
       </div>
     </div>
+  );
+}
+
+export default function BiblePage() {
+  return (
+    <Suspense fallback={<div>로딩 중...</div>}>
+      <BiblePageContent />
+    </Suspense>
   );
 }
