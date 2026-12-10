@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-// TODO(API): 실제 AI 연결 전에는 목업으로 동작합니다
-// 시리즈 계획을 생성합니다
+import { client, MODEL_ID } from "@/lib/claude";
 
 interface SeriesRequest {
   bookOrTheme: string;
@@ -22,7 +20,7 @@ interface SeriesResponse {
 export async function POST(request: NextRequest) {
   try {
     const body: SeriesRequest = await request.json();
-    const { bookOrTheme, weeks } = body;
+    const { bookOrTheme, weeks, startDate } = body;
 
     if (!bookOrTheme || !weeks) {
       return NextResponse.json(
@@ -31,41 +29,50 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // TODO(API): 실제 AI 호출 로직으로 교체
-    // const response = await client.messages.create({ ... })
+    const prompt = `당신은 개신교 목사를 돕는 설교 보조 AI입니다. 웨슬리안 전통을 따릅니다.
 
-    // 목업 응답 (빌립보서 4주 예시)
-    const mockSeries: SeriesResponse = {
-      seriesTitle: "빌립보서 — 기쁨의 편지",
-      weeks: [
+${weeks}주 시리즈 설교 계획을 만드세요.
+
+**책 또는 주제:** ${bookOrTheme}
+**주 수:** ${weeks}주
+${startDate ? `**시작 주일:** ${startDate}` : ""}
+
+다음 JSON 형식으로 반환하세요:
+{
+  "seriesTitle": "시리즈 제목 (예: 빌립보서 — 기쁨의 편지)",
+  "weeks": [
+    {"no": 1, "title": "1주 제목", "passage": "본문 범위 (예: 빌립보서 1장)", "date": "날짜(선택)"},
+    {"no": 2, "title": "2주 제목", "passage": "본문 범위", "date": "날짜(선택)"}
+  ]
+}
+
+JSON만 반환하세요. 다른 텍스트는 없어야 합니다.`;
+
+    const response = await client.messages.create({
+      model: MODEL_ID,
+      max_tokens: 1024,
+      messages: [
         {
-          no: 1,
-          title: "매인 중에도 전해지는 복음",
-          passage: "빌립보서 1장",
-          date: "1월 첫 주일",
-        },
-        {
-          no: 2,
-          title: "그리스도의 마음을 품으라",
-          passage: "빌립보서 2장",
-          date: "1월 둘째 주일",
-        },
-        {
-          no: 3,
-          title: "푯대를 향하여 달려가는 삶",
-          passage: "빌립보서 3장",
-          date: "1월 셋째 주일",
-        },
-        {
-          no: 4,
-          title: "주 안에서 항상 기뻐하라",
-          passage: "빌립보서 4장",
-          date: "1월 넷째 주일",
+          role: "user",
+          content: prompt,
         },
       ],
-    };
+    });
 
-    return NextResponse.json(mockSeries);
+    const content = response.content[0];
+    if (content.type !== "text") {
+      throw new Error("Unexpected response type");
+    }
+
+    // JSON 파싱
+    const jsonMatch = content.text.match(/\{[\s\S]*\}/);
+    if (!jsonMatch) {
+      throw new Error("Could not extract JSON from response");
+    }
+
+    const series: SeriesResponse = JSON.parse(jsonMatch[0]);
+
+    return NextResponse.json(series);
   } catch (error: any) {
     console.error("series error:", error);
     return NextResponse.json(

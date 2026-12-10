@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-
-// TODO(API): 실제 AI 연결 전에는 목업으로 동작합니다
-// 사 61:1-3을 입력받으면 4개의 주제 제안을 반환합니다
+import { client, MODEL_ID } from "@/lib/claude";
 
 export async function POST(request: NextRequest) {
   try {
@@ -14,34 +12,48 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // TODO(API): 실제 AI 호출 로직으로 교체
-    // const response = await client.messages.create({ ... })
+    const prompt = `당신은 개신교 목사를 돕는 설교 보조 AI입니다. 웨슬리안 전통을 따릅니다.
 
-    // 목업 응답 (사 61:1-3을 입력했을 때의 예시 주제)
-    const mockTopics = [
-      {
-        title: "재 대신 화관을",
-        verseRef: "사 61:3",
-        why: "슬픔을 기쁨으로 바꾸시는 하나님의 은혜",
-      },
-      {
-        title: "주의 영이 나를 보내셨으니",
-        verseRef: "사 61:1",
-        why: "가난한 자, 마음 상한 자를 돌보는 소명",
-      },
-      {
-        title: "무너진 곳을 다시 세우는 백성",
-        verseRef: "사 61:4",
-        why: "회복과 갱신의 사명",
-      },
-      {
-        title: "기쁨으로 더해지는 의의 옷",
-        verseRef: "사 61:3",
-        why: "하나님이 주시는 의와 찬양의 옷",
-      },
-    ];
+주어진 성경 본문에서 설교 주제를 제안해주세요.
 
-    return NextResponse.json({ topics: mockTopics });
+**본문:** ${passage}
+
+다음 형식의 JSON 배열을 정확히 반환하세요. 다른 텍스트는 없어야 합니다:
+[
+  {
+    "title": "설교 제목 (한두 문장)",
+    "verseRef": "주요 절 (예: 사 61:3)",
+    "why": "이 주제를 추천하는 이유"
+  }
+]
+
+4개의 다양한 주제를 제안하세요. JSON만 반환하세요.`;
+
+    const response = await client.messages.create({
+      model: MODEL_ID,
+      max_tokens: 1024,
+      messages: [
+        {
+          role: "user",
+          content: prompt,
+        },
+      ],
+    });
+
+    const content = response.content[0];
+    if (content.type !== "text") {
+      throw new Error("Unexpected response type");
+    }
+
+    // JSON 파싱
+    const jsonMatch = content.text.match(/\[[\s\S]*\]/);
+    if (!jsonMatch) {
+      throw new Error("Could not extract JSON from response");
+    }
+
+    const topics = JSON.parse(jsonMatch[0]);
+
+    return NextResponse.json({ topics });
   } catch (error: any) {
     console.error("suggest-topics error:", error);
     return NextResponse.json(
