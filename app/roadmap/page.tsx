@@ -1,9 +1,12 @@
+import { theme } from "@/lib/theme";
+import { Check } from "lucide-react";
+
 export default function RoadmapPage() {
   const phases = [
     {
       title: "1단계: 현재 프로토타입 (MVP)",
       status: "✓ 진행 중",
-      color: "bg-blue-50",
+      color: theme.colors.primary,
       features: [
         {
           name: "성경 검색·구절 추천",
@@ -28,7 +31,7 @@ export default function RoadmapPage() {
     {
       title: "2단계: 확대 기능 (개발 예정)",
       status: "계획 중",
-      color: "bg-amber-50",
+      color: theme.colors.warning,
       features: [
         {
           name: "논문·연구소 자료 검색",
@@ -65,7 +68,7 @@ export default function RoadmapPage() {
     {
       title: "3단계: 엔터프라이즈 기능 (미결정)",
       status: "미래 계획",
-      color: "bg-green-50",
+      color: theme.colors.success,
       features: [
         {
           name: "포털 로그인 연동",
@@ -90,56 +93,133 @@ export default function RoadmapPage() {
   ];
 
   const needsMap: Record<string, { budget: string; color: string }> = {
-    소: { budget: "$5K - $20K", color: "bg-green-100" },
-    중: { budget: "$20K - $100K", color: "bg-yellow-100" },
-    대: { budget: "$100K+", color: "bg-red-100" },
+    소: { budget: "$5K - $20K", color: "#DCF4E8" },
+    중: { budget: "$20K - $100K", color: "#FEF3E0" },
+    대: { budget: "$100K+", color: "#FDD2D2" },
   };
 
+  const principles = [
+    "성경 구절을 LLM이 직접 쓰지 않는다",
+    "출처를 명확히 표시한다",
+    "신학적 균형을 유지한다",
+    "AI는 조력자이지 대체 불가능한 역할을 하지 않는다",
+    "개인정보 보호를 최우선한다",
+  ];
+
   return (
-    <div className="space-y-8">
+    <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
       {/* Header */}
-      <div className="text-center">
-        <h1 className="text-4xl font-bold text-slate-900 mb-3">로드맵 미리보기</h1>
-        <p className="text-lg text-slate-600 mb-4">
+      <div style={{ textAlign: "center" }}>
+        <h1 style={{ margin: 0, fontSize: "32px", fontWeight: 500, color: theme.colors.text }}>
+          로드맵 미리보기
+        </h1>
+        <p
+          style={{
+            margin: `${theme.spacing.md} 0 0`,
+            fontSize: "15px",
+            color: theme.colors.textSecondary,
+          }}
+        >
           감신 AI 목회·연구 도우미의 발전 계획입니다
         </p>
-        <div className="inline-block bg-amber-100 border border-amber-400 text-amber-900 px-4 py-2 rounded-lg text-sm font-medium">
+        <div
+          style={{
+            display: "inline-block",
+            background: theme.colors.orange.light,
+            border: `1px solid #FFD4A3`,
+            color: theme.colors.orange.dark,
+            padding: `8px 12px`,
+            borderRadius: theme.borderRadius.sm,
+            fontSize: "13px",
+            fontWeight: 500,
+            marginTop: theme.spacing.md,
+          }}
+        >
           ⚠️ 이 페이지는 계획 단계이며, 실제 구현은 보장되지 않습니다
         </div>
       </div>
 
       {/* Timeline */}
-      <div className="space-y-6">
+      <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
         {phases.map((phase, phaseIdx) => (
-          <div key={phaseIdx} className={`${phase.color} border-2 border-slate-200 rounded-lg p-6`}>
-            <div className="flex items-center justify-between mb-6">
+          <div
+            key={phaseIdx}
+            style={{
+              background: theme.colors.cardBg,
+              border: `1px solid ${theme.colors.border}`,
+              borderRadius: theme.borderRadius.md,
+              padding: theme.spacing.xl,
+              borderLeft: `4px solid ${phase.color}`,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                marginBottom: theme.spacing.xl,
+                paddingBottom: theme.spacing.md,
+                borderBottom: `1px solid ${theme.colors.border}`,
+              }}
+            >
               <div>
-                <h2 className="text-2xl font-bold text-slate-900">{phase.title}</h2>
-                <p className="text-slate-600 text-sm mt-1">{phase.status}</p>
+                <h2 style={{ margin: 0, fontSize: "20px", fontWeight: 500, color: theme.colors.text }}>
+                  {phase.title}
+                </h2>
+                <p
+                  style={{
+                    margin: `${theme.spacing.md} 0 0`,
+                    fontSize: "13px",
+                    color: theme.colors.textSecondary,
+                  }}
+                >
+                  {phase.status}
+                </p>
               </div>
-              {phaseIdx === 0 && (
-                <div className="text-3xl animate-pulse">🚀</div>
-              )}
+              {phaseIdx === 0 && <div style={{ fontSize: "24px" }}>🚀</div>}
             </div>
 
-            {/* Features */}
-            <div className="space-y-3">
+            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
               {phase.features.map((feature, featureIdx) => (
-                <div key={featureIdx} className="bg-white rounded-lg p-4 border border-slate-200">
-                  <div className="flex items-start justify-between mb-2">
-                    <h3 className="font-bold text-slate-900">{feature.name}</h3>
+                <div
+                  key={featureIdx}
+                  style={{
+                    background: theme.colors.hoverBg,
+                    border: `1px solid ${theme.colors.border}`,
+                    borderRadius: theme.borderRadius.md,
+                    padding: theme.spacing.md,
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      marginBottom: theme.spacing.sm,
+                    }}
+                  >
+                    <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 500, color: theme.colors.text }}>
+                      {feature.name}
+                    </h3>
                     <span
-                      className={`${needsMap[feature.dataScale].color} px-2 py-1 rounded text-xs font-semibold`}
+                      style={{
+                        background: needsMap[feature.dataScale].color,
+                        color: theme.colors.text,
+                        padding: `4px 8px`,
+                        borderRadius: theme.borderRadius.sm,
+                        fontSize: "12px",
+                        fontWeight: 500,
+                      }}
                     >
                       {needsMap[feature.dataScale].budget}
                     </span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-sm text-slate-600">
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: theme.spacing.md, fontSize: "13px", color: theme.colors.textSecondary }}>
                     <div>
-                      <span className="font-medium">대상:</span> {feature.target}
+                      <span style={{ fontWeight: 500, color: theme.colors.text }}>대상:</span> {feature.target}
                     </div>
                     <div>
-                      <span className="font-medium">효과:</span> {feature.effect}
+                      <span style={{ fontWeight: 500, color: theme.colors.text }}>효과:</span> {feature.effect}
                     </div>
                   </div>
                 </div>
@@ -150,39 +230,123 @@ export default function RoadmapPage() {
       </div>
 
       {/* Budget Legend */}
-      <div className="bg-white rounded-lg border border-slate-200 p-6">
-        <h3 className="font-bold text-slate-900 mb-4">필요 데이터·예산 규모</h3>
-        <div className="grid grid-cols-3 gap-4">
+      <div
+        style={{
+          background: theme.colors.cardBg,
+          border: `1px solid ${theme.colors.border}`,
+          borderRadius: theme.borderRadius.md,
+          padding: theme.spacing.xl,
+        }}
+      >
+        <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 500, marginBottom: theme.spacing.xl }}>
+          필요 데이터·예산 규모
+        </h3>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: theme.spacing.md }}>
           {Object.entries(needsMap).map(([scale, { budget, color }]) => (
-            <div key={scale} className={`${color} rounded-lg p-4 text-center`}>
-              <div className="font-bold text-slate-900">{scale}</div>
-              <div className="text-sm text-slate-700">{budget}</div>
+            <div
+              key={scale}
+              style={{
+                background: color,
+                borderRadius: theme.borderRadius.md,
+                padding: theme.spacing.xl,
+                textAlign: "center",
+              }}
+            >
+              <div style={{ fontWeight: 600, fontSize: "16px", color: theme.colors.text, marginBottom: theme.spacing.sm }}>
+                {scale}
+              </div>
+              <div style={{ fontSize: "13px", color: theme.colors.textSecondary }}>
+                {budget}
+              </div>
             </div>
           ))}
         </div>
       </div>
 
       {/* Key Principles */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-        <h3 className="font-bold text-blue-900 mb-4">핵심 원칙</h3>
-        <ul className="space-y-2 text-blue-800">
-          <li>✓ 모든 기능은 성경 구절 검증을 우선합니다</li>
-          <li>✓ 출처를 명확히 표시합니다</li>
-          <li>✓ 신학적 균형을 유지합니다</li>
-          <li>✓ AI는 조력자이며 대체 불가능한 역할을 하지 않습니다</li>
-          <li>✓ 개인정보 보호를 최우선합니다</li>
+      <div
+        style={{
+          background: theme.colors.hoverBg,
+          border: `1px solid ${theme.colors.border}`,
+          borderRadius: theme.borderRadius.md,
+          padding: theme.spacing.xl,
+        }}
+      >
+        <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 500, marginBottom: theme.spacing.xl }}>
+          핵심 원칙
+        </h3>
+        <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
+          {principles.map((principle, idx) => (
+            <li
+              key={idx}
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                gap: theme.spacing.md,
+              }}
+            >
+              <span
+                style={{
+                  flex: "none",
+                  width: "24px",
+                  height: "24px",
+                  borderRadius: "12px",
+                  background: theme.colors.success,
+                  color: theme.colors.cardBg,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  marginTop: "2px",
+                }}
+              >
+                <Check size={14} strokeWidth={3} />
+              </span>
+              <span style={{ color: theme.colors.text, fontSize: "14px" }}>
+                {principle}
+              </span>
+            </li>
+          ))}
         </ul>
       </div>
 
       {/* Contact */}
-      <div className="bg-gradient-to-r from-slate-900 to-slate-800 rounded-lg p-6 text-white text-center">
-        <h3 className="text-xl font-bold mb-2">피드백이나 제안이 있으신가요?</h3>
-        <p className="text-slate-200 mb-4">
+      <div
+        style={{
+          background: `linear-gradient(to right, ${theme.colors.header}, #1a3a52)`,
+          borderRadius: theme.borderRadius.md,
+          padding: theme.spacing.xl,
+          textAlign: "center",
+          color: theme.colors.cardBg,
+        }}
+      >
+        <h3 style={{ margin: 0, fontSize: "22px", fontWeight: 500, marginBottom: theme.spacing.md }}>
+          피드백이나 제안이 있으신가요?
+        </h3>
+        <p
+          style={{
+            margin: 0,
+            marginBottom: theme.spacing.xl,
+            fontSize: "14px",
+            lineHeight: 1.6,
+            color: "#C5CAD6",
+          }}
+        >
           감신 AI 프로젝트에 대한 의견을 공유해주세요
         </p>
         <a
           href="mailto:contact@example.com"
-          className="inline-block bg-blue-600 hover:bg-blue-700 px-6 py-2 rounded-lg font-medium transition-colors"
+          style={{
+            display: "inline-block",
+            background: theme.colors.primary,
+            color: theme.colors.cardBg,
+            padding: "24px",
+            height: "44px",
+            borderRadius: theme.borderRadius.sm,
+            textDecoration: "none",
+            fontSize: "14px",
+            fontWeight: 500,
+            lineHeight: "44px",
+          }}
         >
           피드백 보내기
         </a>

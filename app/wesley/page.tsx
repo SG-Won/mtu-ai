@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { theme } from "@/lib/theme";
 
 const exampleQuestions = [
   "웨슬리가 말한 성화란?",
@@ -43,18 +44,33 @@ export default function WesleyPage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
       {/* Header */}
-      <div className="text-center">
-        <h1 className="text-4xl font-bold text-slate-900 mb-3">웨슬리 Q&A</h1>
-        <p className="text-lg text-slate-600">
+      <div>
+        <h1 style={{ margin: 0, fontSize: "32px", fontWeight: 500, color: theme.colors.text }}>
+          웨슬리 Q&A
+        </h1>
+        <p
+          style={{
+            margin: `${theme.spacing.md} 0 0`,
+            fontSize: "15px",
+            color: theme.colors.textSecondary,
+          }}
+        >
           존 웨슬리의 표준설교를 바탕으로 신학적 질문에 답변드립니다
         </p>
       </div>
 
       {/* Question Input */}
-      <div className="bg-white rounded-lg border border-slate-200 p-6">
-        <label className="block text-sm font-medium text-slate-700 mb-3">
+      <div
+        style={{
+          background: theme.colors.cardBg,
+          border: `1px solid ${theme.colors.border}`,
+          borderRadius: theme.borderRadius.md,
+          padding: theme.spacing.xl,
+        }}
+      >
+        <label style={{ display: "block", fontSize: "14px", fontWeight: 500, marginBottom: theme.spacing.md }}>
           질문하기
         </label>
         <textarea
@@ -62,26 +78,64 @@ export default function WesleyPage() {
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="웨슬리 신학에 대해 궁금한 점을 물어보세요..."
           rows={4}
-          className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 mb-4"
+          style={{
+            width: "100%",
+            padding: theme.spacing.md,
+            border: `1px solid ${theme.colors.border}`,
+            borderRadius: theme.borderRadius.md,
+            fontSize: "14px",
+            boxSizing: "border-box",
+            fontFamily: "inherit",
+            marginBottom: theme.spacing.md,
+          }}
         />
         <button
           onClick={handleAsk}
           disabled={loading || !question.trim()}
-          className="w-full bg-green-600 hover:bg-green-700 disabled:bg-slate-400 text-white font-medium py-2 rounded-lg transition-colors"
+          style={{
+            width: "100%",
+            height: "44px",
+            background: theme.colors.primary,
+            color: theme.colors.cardBg,
+            border: 0,
+            borderRadius: theme.borderRadius.md,
+            fontSize: "14px",
+            fontWeight: 500,
+            cursor: loading || !question.trim() ? "not-allowed" : "pointer",
+            opacity: loading || !question.trim() ? 0.6 : 1,
+          }}
         >
           {loading ? "답변 생성 중..." : "질문하기"}
         </button>
       </div>
 
       {/* Example Questions */}
-      <div className="bg-green-50 rounded-lg border border-green-200 p-6">
-        <h3 className="font-bold text-green-900 mb-3">예시 질문</h3>
-        <div className="space-y-2">
+      <div
+        style={{
+          background: theme.colors.orange.light,
+          border: `1px solid #FFD4A3`,
+          borderRadius: theme.borderRadius.md,
+          padding: theme.spacing.xl,
+        }}
+      >
+        <h3 style={{ margin: "0 0 12px", fontSize: "16px", fontWeight: 500, color: theme.colors.text }}>
+          예시 질문
+        </h3>
+        <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
           {exampleQuestions.map((q, idx) => (
             <button
               key={idx}
               onClick={() => handleExampleQuestion(q)}
-              className="w-full text-left px-4 py-2 rounded-lg bg-white hover:bg-green-100 border border-green-200 text-slate-700 transition-colors"
+              style={{
+                textAlign: "left",
+                padding: `12px 16px`,
+                borderRadius: theme.borderRadius.md,
+                background: theme.colors.cardBg,
+                border: `1px solid ${theme.colors.orange.primary}`,
+                color: theme.colors.text,
+                fontSize: "14px",
+                cursor: "pointer",
+              }}
             >
               {q}
             </button>
@@ -91,15 +145,41 @@ export default function WesleyPage() {
 
       {/* Response */}
       {response && (
-        <div className="bg-white rounded-lg border border-slate-200 p-6 space-y-4">
-          <h3 className="font-bold text-slate-900">답변</h3>
-          <div className="prose prose-sm max-w-none text-slate-700 whitespace-pre-wrap">
+        <div
+          style={{
+            background: theme.colors.cardBg,
+            border: `1px solid ${theme.colors.border}`,
+            borderRadius: theme.borderRadius.md,
+            padding: theme.spacing.xl,
+            display: "flex",
+            flexDirection: "column",
+            gap: theme.spacing.md,
+          }}
+        >
+          <h3 style={{ margin: 0, fontSize: "18px", fontWeight: 500 }}>답변</h3>
+          <div
+            style={{
+              fontSize: "14px",
+              lineHeight: 1.7,
+              color: theme.colors.text,
+              whiteSpace: "pre-wrap",
+              maxHeight: "400px",
+              overflowY: "auto",
+            }}
+          >
             {response}
           </div>
 
           {cacheStats && (
-            <div className="text-xs text-slate-500 pt-4 border-t border-slate-200">
-              <span className="font-mono">
+            <div
+              style={{
+                fontSize: "12px",
+                color: theme.colors.textSecondary,
+                paddingTop: theme.spacing.md,
+                borderTop: `1px solid ${theme.colors.border}`,
+              }}
+            >
+              <span style={{ fontFamily: "monospace" }}>
                 💾 캐시 읽기: {cacheStats.read.toLocaleString()} tokens
               </span>
             </div>
@@ -108,15 +188,29 @@ export default function WesleyPage() {
       )}
 
       {!response && !loading && (
-        <div className="text-center py-12 text-slate-500">
+        <div style={{ textAlign: "center", padding: "48px", color: theme.colors.textSecondary }}>
           위의 예시 질문 중 하나를 선택하거나, 직접 질문을 입력해보세요
         </div>
       )}
 
       {/* Info Box */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-700">
-        <strong>ℹ️ 참고:</strong> 답변은 존 웨슬리의 표준설교 문헌에 기반하며, 제공된 자료에 근거가 없는
-        경우 그대로 표시됩니다.
+      <div
+        style={{
+          display: "flex",
+          alignItems: "flex-start",
+          gap: theme.spacing.md,
+          padding: `14px 18px`,
+          background: theme.colors.hoverBg,
+          border: `1px solid ${theme.colors.border}`,
+          borderRadius: theme.borderRadius.sm,
+          fontSize: "13px",
+          lineHeight: 1.6,
+        }}
+      >
+        <span style={{ flex: "none" }}>ℹ️</span>
+        <p style={{ margin: 0 }}>
+          <strong style={{ fontWeight: 600 }}>참고:</strong> 답변은 존 웨슬리의 표준설교 문헌에 기반하며, 제공된 자료에 근거가 없는 경우 그대로 표시됩니다.
+        </p>
       </div>
     </div>
   );

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Search, AlertCircle, CheckCircle } from "lucide-react";
+import { theme } from "@/lib/theme";
 
 interface VerseResult {
   reference: string;
@@ -99,31 +101,50 @@ export default function BiblePage() {
   };
 
   return (
-    <div className="space-y-8">
+    <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
       {/* Header */}
-      <div className="text-center py-6">
-        <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-900 to-indigo-900 bg-clip-text text-transparent mb-3">
-          📖 성경 검색
+      <div>
+        <h1 style={{ margin: 0, fontSize: "32px", fontWeight: 500, color: theme.colors.text }}>
+          성경 검색
         </h1>
-        <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+        <p
+          style={{
+            margin: `${theme.spacing.md} 0 0`,
+            fontSize: "15px",
+            color: theme.colors.textSecondary,
+          }}
+        >
           구절을 검색하거나 상황에 맞는 말씀을 AI 추천받으세요
         </p>
       </div>
 
       {/* Mode Selector */}
-      <div className="bg-white rounded-lg border border-slate-200 p-6">
-        <div className="flex gap-4 mb-6">
+      <div
+        style={{
+          background: theme.colors.cardBg,
+          border: `1px solid ${theme.colors.border}`,
+          borderRadius: theme.borderRadius.md,
+          padding: theme.spacing.xl,
+        }}
+      >
+        <div style={{ display: "flex", gap: theme.spacing.md, marginBottom: theme.spacing.xl }}>
           <button
             onClick={() => {
               setMode("lookup");
               setResults([]);
               setError("");
             }}
-            className={`px-6 py-2 rounded-lg font-medium transition-colors ${
-              mode === "lookup"
-                ? "bg-blue-600 text-white"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-            }`}
+            style={{
+              padding: "24px",
+              height: "44px",
+              borderRadius: theme.borderRadius.sm,
+              border: 0,
+              background: mode === "lookup" ? theme.colors.primary : theme.colors.border,
+              color: mode === "lookup" ? theme.colors.cardBg : theme.colors.text,
+              fontSize: "14px",
+              fontWeight: 500,
+              cursor: "pointer",
+            }}
           >
             📍 구절 찾기
           </button>
@@ -133,21 +154,27 @@ export default function BiblePage() {
               setResults([]);
               setError("");
             }}
-            className={`px-6 py-2 rounded-lg font-medium transition-colors ${
-              mode === "recommend"
-                ? "bg-blue-600 text-white"
-                : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-            }`}
+            style={{
+              padding: "24px",
+              height: "44px",
+              borderRadius: theme.borderRadius.sm,
+              border: 0,
+              background: mode === "recommend" ? theme.colors.primary : theme.colors.border,
+              color: mode === "recommend" ? theme.colors.cardBg : theme.colors.text,
+              fontSize: "14px",
+              fontWeight: 500,
+              cursor: "pointer",
+            }}
           >
             💡 상황별 추천
           </button>
         </div>
 
         {/* Input Area */}
-        <div className="space-y-3">
+        <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
           {mode === "lookup" ? (
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label style={{ display: "block", fontSize: "14px", fontWeight: 500, marginBottom: theme.spacing.md }}>
                 구절 주소
               </label>
               <input
@@ -156,12 +183,20 @@ export default function BiblePage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyPress={handleKeyPress}
-                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                style={{
+                  width: "100%",
+                  padding: `0 ${theme.spacing.md}`,
+                  height: "44px",
+                  border: `1px solid ${theme.colors.border}`,
+                  borderRadius: theme.borderRadius.md,
+                  fontSize: "14px",
+                  boxSizing: "border-box",
+                }}
               />
             </div>
           ) : (
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
+              <label style={{ display: "block", fontSize: "14px", fontWeight: 500, marginBottom: theme.spacing.md }}>
                 상황이나 질문
               </label>
               <textarea
@@ -169,7 +204,15 @@ export default function BiblePage() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 rows={3}
-                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                style={{
+                  width: "100%",
+                  padding: theme.spacing.md,
+                  border: `1px solid ${theme.colors.border}`,
+                  borderRadius: theme.borderRadius.md,
+                  fontSize: "14px",
+                  boxSizing: "border-box",
+                  fontFamily: "inherit",
+                }}
               />
             </div>
           )}
@@ -177,12 +220,22 @@ export default function BiblePage() {
           <button
             onClick={mode === "lookup" ? handleLookup : handleRecommend}
             disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-slate-400 text-white font-medium py-2 rounded-lg transition-colors"
+            style={{
+              width: "100%",
+              height: "44px",
+              background: theme.colors.primary,
+              color: theme.colors.cardBg,
+              border: 0,
+              borderRadius: theme.borderRadius.md,
+              fontSize: "14px",
+              fontWeight: 500,
+              cursor: loading ? "not-allowed" : "pointer",
+              opacity: loading ? 0.6 : 1,
+            }}
           >
             {loading ? (
-              <span className="flex items-center justify-center gap-2">
-                <span className="animate-spin">⌛</span>
-                구절 찾는 중...
+              <span style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: theme.spacing.md }}>
+                <span>⏳</span> 구절 찾는 중...
               </span>
             ) : mode === "lookup" ? (
               "검색하기"
@@ -195,62 +248,129 @@ export default function BiblePage() {
 
       {/* Error Message */}
       {error && (
-        <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-red-700">
-          {error}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "flex-start",
+            gap: theme.spacing.md,
+            padding: `14px 18px`,
+            background: "#FEE2E2",
+            border: `1px solid #FECACA`,
+            borderRadius: theme.borderRadius.sm,
+            color: "#991B1B",
+          }}
+        >
+          <AlertCircle size={18} style={{ flex: "none", marginTop: "1px" }} />
+          <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.6 }}>
+            {error}
+          </p>
         </div>
       )}
 
       {/* Results */}
-      <div className="space-y-4">
+      <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
         {results.length > 0 && (
-          <div className="text-sm font-medium text-slate-600">
+          <p style={{ margin: 0, fontSize: "14px", fontWeight: 500, color: theme.colors.textSecondary }}>
             {results.length}개의 결과
-          </div>
+          </p>
         )}
 
         {results.map((result, idx) => (
           <div
             key={idx}
-            className="bg-white border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow"
+            style={{
+              background: theme.colors.cardBg,
+              border: `1px solid ${theme.colors.border}`,
+              borderRadius: theme.borderRadius.md,
+              padding: theme.spacing.xl,
+            }}
           >
-            <div className="flex items-start justify-between mb-3">
-              <div className="font-bold text-blue-700 text-lg">
+            <div
+              style={{
+                display: "flex",
+                alignItems: "flex-start",
+                justifyContent: "space-between",
+                marginBottom: theme.spacing.md,
+              }}
+            >
+              <div
+                style={{
+                  fontWeight: 500,
+                  fontSize: "16px",
+                  color: theme.colors.primary,
+                }}
+              >
                 {result.reference}
               </div>
-              <div className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
-                ✓ 원문 검증됨
+              <div
+                style={{
+                  fontSize: "12px",
+                  background: theme.colors.success,
+                  color: theme.colors.cardBg,
+                  padding: "4px 8px",
+                  borderRadius: theme.borderRadius.sm,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "4px",
+                }}
+              >
+                <CheckCircle size={12} />
+                원문 검증됨
               </div>
             </div>
 
-            <p className="text-slate-700 leading-relaxed mb-4">
+            <p style={{ margin: 0, fontSize: "14px", lineHeight: 1.7, color: theme.colors.text, marginBottom: theme.spacing.md }}>
               {"text" in result ? result.text : ""}
             </p>
 
             {"reason" in result && (
-              <div className="text-sm text-slate-600 bg-slate-50 p-3 rounded">
-                <span className="font-medium">추천 이유:</span> {result.reason}
+              <div
+                style={{
+                  fontSize: "13px",
+                  color: theme.colors.textSecondary,
+                  background: theme.colors.hoverBg,
+                  padding: theme.spacing.md,
+                  borderRadius: theme.borderRadius.sm,
+                }}
+              >
+                <span style={{ fontWeight: 500 }}>추천 이유:</span> {result.reason}
               </div>
             )}
 
             {!("reason" in result) && (
-              <div className="text-xs text-slate-500">
-                <span className="font-medium">버전:</span> {result.version}
+              <div style={{ fontSize: "12px", color: theme.colors.textSecondary }}>
+                <span style={{ fontWeight: 500 }}>버전:</span> {result.version}
               </div>
             )}
           </div>
         ))}
 
         {!loading && results.length === 0 && !error && (
-          <div className="text-center text-slate-500 py-12">
+          <div style={{ textAlign: "center", padding: "48px", color: theme.colors.textSecondary }}>
             구절을 검색하거나 추천을 요청해보세요
           </div>
         )}
       </div>
 
       {/* Info Box */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-700">
-        <strong>💡 팁:</strong> 구절 찾기에서는 "요 3:16", "시 23", "John 3:16-18" 등의 형식을
-        사용하실 수 있습니다.
+      <div
+        style={{
+          display: "flex",
+          alignItems: "flex-start",
+          gap: theme.spacing.md,
+          padding: `14px 18px`,
+          background: theme.colors.hoverBg,
+          border: `1px solid ${theme.colors.border}`,
+          borderRadius: theme.borderRadius.sm,
+          fontSize: "13px",
+          color: theme.colors.text,
+          lineHeight: 1.6,
+        }}
+      >
+        <span style={{ flex: "none" }}>💡</span>
+        <p style={{ margin: 0 }}>
+          <strong style={{ fontWeight: 600 }}>팁:</strong> 구절 찾기에서는 "요 3:16", "시 23", "John 3:16-18" 등의 형식을 사용하실 수 있습니다.
+        </p>
       </div>
     </div>
   );
