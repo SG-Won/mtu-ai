@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { Search, Bell, User } from "lucide-react";
 import { theme } from "@/lib/theme";
 import { normalizeBibleReference } from "@/lib/bible-parser";
+import { MTULogo } from "../MTULogo";
 import styles from "./AppHeader.module.css";
 
 export function AppHeader() {
@@ -24,10 +25,7 @@ export function AppHeader() {
       {/* Left: Logo + Title */}
       <div className={styles.left}>
         <Link href="/" className={styles.logo}>
-          <img
-            src="/mtu-logo.svg"
-            alt="감리교신학대학교"
-          />
+          <MTULogo size={36} />
         </Link>
         <div className={styles.divider} />
         <Link href="/" className={styles.titleLink}>
@@ -38,11 +36,7 @@ export function AppHeader() {
 
       {/* Mobile: Logo + Title */}
       <Link href="/" className={styles.titleMobile}>
-        <img
-          src="/mtu-logo.svg"
-          alt="감리교신학대학교"
-          className={styles.mobileLogoImg}
-        />
+        <MTULogo size={26} />
         <div className={styles.mobileBrandName}>감신 AI</div>
       </Link>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MTULogo } from "../MTULogo";
 import styles from "./PageBanner.module.css";
 
 interface PageBannerProps {

@@ -784,21 +784,13 @@ export default function SermonPage() {
             </article>
 
             {/* 오른쪽: 근거 + 가이드 */}
-            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.lg }}>
+            <div className={styles.rightPanel}>
               {/* 근거 */}
-              <section
-                style={{
-                  background: theme.colors.surface,
-                  border: `1px solid ${theme.colors.border}`,
-                  borderRadius: theme.borderRadius.md,
-                }}
-              >
-                <h2 style={{ margin: 0, padding: `14px 18px`, fontSize: "15px", fontWeight: 600, borderBottom: `1px solid ${theme.colors.border}` }}>
-                  초안의 근거
-                </h2>
-                <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              <section className={styles.panelCard}>
+                <h2 className={styles.panelCardHeader}>초안의 근거</h2>
+                <ul className={styles.panelCardList}>
                   {draft.evidence.map((e, i) => (
-                    <li key={i} style={{ padding: "12px 18px", borderBottom: i < draft.evidence.length - 1 ? `1px solid ${theme.colors.border}` : "none" }}>
+                    <li key={i} className={styles.panelCardItem}>
                       <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.6 }}>{e}</p>
                     </li>
                   ))}
@@ -806,19 +798,11 @@ export default function SermonPage() {
               </section>
 
               {/* 가이드 */}
-              <section
-                style={{
-                  background: theme.colors.surface,
-                  border: `1px solid ${theme.colors.border}`,
-                  borderRadius: theme.borderRadius.md,
-                }}
-              >
-                <h2 style={{ margin: 0, padding: `14px 18px`, fontSize: "15px", fontWeight: 600, borderBottom: `1px solid ${theme.colors.border}` }}>
-                  설교자 가이드
-                </h2>
-                <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+              <section className={styles.panelCard}>
+                <h2 className={styles.panelCardHeader}>설교자 가이드</h2>
+                <ul className={styles.panelCardList}>
                   {draft.guide.map((g, i) => (
-                    <li key={i} style={{ padding: "10px 18px", fontSize: "13px", lineHeight: 1.6, borderBottom: i < draft.guide.length - 1 ? `1px solid ${theme.colors.border}` : "none" }}>
+                    <li key={i} className={styles.panelCardItem}>
                       {g}
                     </li>
                   ))}
@@ -848,10 +832,10 @@ export default function SermonPage() {
 
         {/* 전체 원고 펼침 */}
         {showExpandedView && draft && !seriesPlan && (
-          <div style={{ background: theme.colors.surface, border: `1px solid ${theme.colors.border}`, borderRadius: theme.borderRadius.md, padding: theme.spacing.xl, marginTop: theme.spacing.lg }}>
-            <h2 style={{ margin: "0 0 24px", fontSize: "20px", fontWeight: 600 }}>전체 원고</h2>
+          <div className={styles.expandedView}>
+            <h2 className={styles.expandedViewTitle}>전체 원고</h2>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: "24px", lineHeight: 1.8 }}>
+            <div className={styles.expandedViewContent}>
               {/* 제목 & 기본 정보 */}
               <div>
                 <h3 style={{ margin: "0 0 12px", fontSize: "18px", fontWeight: 600 }}>{draft.title}</h3>
@@ -931,45 +915,23 @@ export default function SermonPage() {
 
         {/* 3. 결과 영역 - 시리즈 */}
         {showResults && seriesPlan && !draft && (
-          <section
-            style={{
-              background: theme.colors.surface,
-              border: `1px solid ${theme.colors.border}`,
-              borderRadius: theme.borderRadius.md,
-            }}
-          >
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: theme.spacing.md, padding: `18px 24px`, borderBottom: `1px solid ${theme.colors.border}` }}>
+          <section className={styles.seriesPlanCard}>
+            <div className={styles.seriesPlanHeader}>
               <div>
                 <p style={{ margin: 0, fontSize: "12px", color: theme.colors.textMuted }}>4주 시리즈</p>
                 <h2 style={{ margin: "2px 0 0", fontSize: "20px", fontWeight: 600 }}>{seriesPlan.seriesTitle}</h2>
               </div>
-              <span style={{ fontSize: "11px", fontWeight: 500, color: "#9A5B00", background: "#FEF3E0", padding: "3px 8px", borderRadius: theme.borderRadius.sm }}>
-                AI 초안
-              </span>
+              <span className={styles.draftBadge}>AI 초안</span>
             </div>
-            <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            <ol className={styles.seriesList}>
               {seriesPlan.weeks.map((week: any, i: number) => (
-                <li key={i} style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 16px", padding: "16px 24px", borderBottom: i < seriesPlan.weeks.length - 1 ? `1px solid ${theme.colors.border}` : "none" }}>
-                  <span style={{ flex: "none", fontSize: "13px", fontWeight: 600, color: theme.colors.primary }}>{week.no}주</span>
-                  <div style={{ flex: "1 1 240px" }}>
-                    <p style={{ margin: 0, fontSize: "15px", fontWeight: 600 }}>{week.title}</p>
-                    <p style={{ margin: "2px 0 0", fontSize: "13px", color: theme.colors.textMuted }}>{week.passage}</p>
+                <li key={i} className={styles.seriesItem}>
+                  <span className={styles.seriesWeekNo}>{week.no}주</span>
+                  <div className={styles.seriesContent}>
+                    <p className={styles.seriesContentTitle}>{week.title}</p>
+                    <p className={styles.seriesContentPassage}>{week.passage}</p>
                   </div>
-                  <button
-                    style={{
-                      height: "36px",
-                      padding: `0 ${theme.spacing.md}`,
-                      border: `1px solid ${theme.colors.primary}`,
-                      borderRadius: theme.borderRadius.md,
-                      background: theme.colors.surface,
-                      color: theme.colors.primary,
-                      cursor: "pointer",
-                      fontSize: "13px",
-                      fontFamily: "inherit",
-                    }}
-                  >
-                    이 주 초안 만들기
-                  </button>
+                  <button className={styles.seriesDraftButton}>이 주 초안 만들기</button>
                 </li>
               ))}
             </ol>
@@ -979,98 +941,54 @@ export default function SermonPage() {
         {/* 모바일에서 결과를 세로로 배열하기 위한 CSS */}
         {/* 나눔 자료 모달 */}
         {showSharingModal && sharingMaterial && (
-          <div
-            style={{
-              position: "fixed",
-              inset: 0,
-              background: "rgba(0,0,0,0.5)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              zIndex: 1000,
-              padding: "20px",
-            }}
-            onClick={() => setShowSharingModal(false)}
-          >
-            <div
-              style={{
-                background: theme.colors.surface,
-                borderRadius: theme.borderRadius.md,
-                padding: theme.spacing.xl,
-                maxWidth: "600px",
-                width: "100%",
-                maxHeight: "80vh",
-                overflow: "auto",
-                boxShadow: "0 20px 25px -5px rgba(0,0,0,0.1)",
-              }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: theme.spacing.lg }}>
-                <h2 style={{ margin: 0, fontSize: "18px", fontWeight: 600 }}>소그룹 나눔 자료</h2>
+          <div className={styles.modal} onClick={() => setShowSharingModal(false)}>
+            <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
+              <div className={styles.modalHeader}>
+                <h2 className={styles.modalTitle}>소그룹 나눔 자료</h2>
                 <button
                   onClick={() => setShowSharingModal(false)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    fontSize: "24px",
-                    cursor: "pointer",
-                    color: theme.colors.textMuted,
-                  }}
+                  className={styles.modalCloseButton}
                 >
                   ✕
                 </button>
               </div>
 
               {/* 말씀 요약 */}
-              <div style={{ marginBottom: theme.spacing.lg }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                  <h3 style={{ margin: 0, fontSize: "14px", fontWeight: 600, color: theme.colors.primary }}>말씀 요약</h3>
+              <div className={styles.modalSection}>
+                <div className={styles.modalSectionHeader}>
+                  <h3 className={styles.modalSectionTitle}>말씀 요약</h3>
                   <button
                     onClick={() => {
                       navigator.clipboard.writeText(sharingMaterial.summary);
                       alert("복사되었습니다");
                     }}
-                    style={{
-                      fontSize: "12px",
-                      border: `1px solid ${theme.colors.inputBorder}`,
-                      background: theme.colors.surface,
-                      padding: "4px 8px",
-                      borderRadius: theme.borderRadius.sm,
-                      cursor: "pointer",
-                    }}
+                    className={styles.copyButton}
                   >
                     복사
                   </button>
                 </div>
-                <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.6, whiteSpace: "pre-wrap", color: theme.colors.text }}>
+                <p className={styles.modalText}>
                   {sharingMaterial.summary}
                 </p>
               </div>
 
               {/* 나눔 질문 */}
-              <div style={{ marginBottom: theme.spacing.lg }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                  <h3 style={{ margin: 0, fontSize: "14px", fontWeight: 600, color: theme.colors.primary }}>나눔 질문</h3>
+              <div className={styles.modalSection}>
+                <div className={styles.modalSectionHeader}>
+                  <h3 className={styles.modalSectionTitle}>나눔 질문</h3>
                   <button
                     onClick={() => {
                       navigator.clipboard.writeText(sharingMaterial.questions.join("\n"));
                       alert("복사되었습니다");
                     }}
-                    style={{
-                      fontSize: "12px",
-                      border: `1px solid ${theme.colors.inputBorder}`,
-                      background: theme.colors.surface,
-                      padding: "4px 8px",
-                      borderRadius: theme.borderRadius.sm,
-                      cursor: "pointer",
-                    }}
+                    className={styles.copyButton}
                   >
                     복사
                   </button>
                 </div>
-                <ul style={{ margin: 0, paddingLeft: "20px", fontSize: "13px", lineHeight: 1.6, color: theme.colors.text }}>
+                <ul className={styles.modalList}>
                   {sharingMaterial.questions.map((q: string, i: number) => (
-                    <li key={i} style={{ marginBottom: "6px" }}>
+                    <li key={i} className={styles.modalListItem}>
                       {q}
                     </li>
                   ))}
@@ -1078,53 +996,39 @@ export default function SermonPage() {
               </div>
 
               {/* 이번 주 실천 */}
-              <div style={{ marginBottom: theme.spacing.lg }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                  <h3 style={{ margin: 0, fontSize: "14px", fontWeight: 600, color: theme.colors.primary }}>이번 주 실천</h3>
+              <div className={styles.modalSection}>
+                <div className={styles.modalSectionHeader}>
+                  <h3 className={styles.modalSectionTitle}>이번 주 실천</h3>
                   <button
                     onClick={() => {
                       navigator.clipboard.writeText(sharingMaterial.practice);
                       alert("복사되었습니다");
                     }}
-                    style={{
-                      fontSize: "12px",
-                      border: `1px solid ${theme.colors.inputBorder}`,
-                      background: theme.colors.surface,
-                      padding: "4px 8px",
-                      borderRadius: theme.borderRadius.sm,
-                      cursor: "pointer",
-                    }}
+                    className={styles.copyButton}
                   >
                     복사
                   </button>
                 </div>
-                <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.6, color: theme.colors.text }}>
+                <p className={styles.modalText}>
                   {sharingMaterial.practice}
                 </p>
               </div>
 
               {/* 마무리 기도문 */}
-              <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
-                  <h3 style={{ margin: 0, fontSize: "14px", fontWeight: 600, color: theme.colors.primary }}>마무리 기도문</h3>
+              <div className={styles.modalSection}>
+                <div className={styles.modalSectionHeader}>
+                  <h3 className={styles.modalSectionTitle}>마무리 기도문</h3>
                   <button
                     onClick={() => {
                       navigator.clipboard.writeText(sharingMaterial.prayer);
                       alert("복사되었습니다");
                     }}
-                    style={{
-                      fontSize: "12px",
-                      border: `1px solid ${theme.colors.inputBorder}`,
-                      background: theme.colors.surface,
-                      padding: "4px 8px",
-                      borderRadius: theme.borderRadius.sm,
-                      cursor: "pointer",
-                    }}
+                    className={styles.copyButton}
                   >
                     복사
                   </button>
                 </div>
-                <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.6, whiteSpace: "pre-wrap", color: theme.colors.text }}>
+                <p className={styles.modalText}>
                   {sharingMaterial.prayer}
                 </p>
               </div>
