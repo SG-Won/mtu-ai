@@ -26,7 +26,7 @@ export function AppHeader() {
         @media (max-width: 767px) {
           .app-header { flex-direction: column !important; }
           .app-header-left { display: none; }
-          .app-header-title-mobile { display: flex !important; }
+          .app-header-title-mobile { display: none !important; }
           .app-header-search { width: 100% !important; }
         }
         @media (min-width: 768px) {
