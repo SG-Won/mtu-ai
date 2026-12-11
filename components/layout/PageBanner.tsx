@@ -28,14 +28,13 @@ export function PageBanner({
       <svg
         className={styles.svg}
         aria-hidden="true"
-        viewBox="0 0 120 120"
+        viewBox="0 0 50.4842 50.4842"
         fill="none"
       >
-        <circle cx="30" cy="30" r="20" stroke="currentColor" strokeWidth="1" />
-        <circle cx="70" cy="50" r="25" stroke="currentColor" strokeWidth="1" />
-        <circle cx="90" cy="20" r="15" stroke="currentColor" strokeWidth="1" />
-        <line x1="60" y1="10" x2="60" y2="80" stroke="currentColor" strokeWidth="1" />
-        <line x1="30" y1="45" x2="90" y2="45" stroke="currentColor" strokeWidth="1" />
+        {/* Logo circular elements with same styling */}
+        <circle cx="25.2423" cy="25.2434" r="25.2408" stroke="currentColor" strokeWidth="1" opacity="0.15" />
+        <circle cx="25.2423" cy="25.2423" r="24.0655" stroke="currentColor" strokeWidth="1" opacity="0.1" />
+        <circle cx="25.2423" cy="25.2423" r="20" fill="currentColor" opacity="0.08" />
       </svg>
 
       <div className={styles.content}>
