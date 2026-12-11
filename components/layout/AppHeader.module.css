@@ -118,8 +118,10 @@
 @media (max-width: 767px) {
   .header {
     flex-direction: column;
-  }
+      border-top: 5px solid var(--color-primary);
 
+  }
+  
   .left {
     display: none;
   }
@@ -133,8 +135,7 @@
 
   .titleMobile > div {
     width: 170px;
-    margin-top: 10px;
-    margin-bottom: 5px;
+    margin-top: 20px;
   }
 
   .titleMobile svg {
@@ -145,6 +146,7 @@
   .search {
     width: 100%;
     max-width: none;
+    flex: auto;
   }
 }
 
