@@ -41,44 +41,46 @@ interface DraftResponse {
 function buildPrompt(body: DraftRequest): string {
   const { mode, topic, passage, topics, event, congregationNote, memo } = body;
 
-  const basePrompt = `JSON 응답만. 다른 텍스트 없음.
+  const example = JSON.stringify({
+    title: "제목",
+    bigIdea: "핵심",
+    passage: "본문",
+    estMinutes: 25,
+    intro: "서론",
+    points: [
+      { heading: "첫번째", verseRef: "절", body: "설명" },
+      { heading: "두번째", verseRef: "절", body: "설명" },
+      { heading: "세번째", verseRef: "절", body: "설명" }
+    ],
+    conclusion: "결론",
+    preacherSlots: [],
+    evidence: [],
+    guide: []
+  }, null, 2);
 
-응답:
-{
-  "title": "제목",
-  "bigIdea": "핵심",
-  "passage": "본문",
-  "estMinutes": 25,
-  "intro": "서론",
-  "points": [
-    {"heading": "첫번째", "verseRef": "절", "body": "설명"},
-    {"heading": "두번째", "verseRef": "절", "body": "설명"},
-    {"heading": "세번째", "verseRef": "절", "body": "설명"}
-  ],
-  "conclusion": "결론",
-  "preacherSlots": [],
-  "evidence": [],
-  "guide": []
-}`;
+  const basePrompt = `Return ONLY valid JSON. No text before or after.
+
+Example:
+${example}`;
 
   if (mode === "topic") {
-    return `주제: ${topic}\n\n위 주제로 본문을 선택하고 아래 JSON 형식으로만 답변:\n${basePrompt}`;
+    return `Topic: ${topic}\nSelect a Bible passage and create sermon outline in JSON format:\n${basePrompt}`;
   }
 
   if (mode === "verse") {
-    return `본문: ${passage}\n주제: ${topics?.join(", ") || "없음"}\n\n위 본문과 주제로 아래 JSON만 답변:\n${basePrompt}`;
+    return `Passage: ${passage}\nTopics: ${topics?.join(", ") || "none"}\n\nCreate sermon outline in JSON format:\n${basePrompt}`;
   }
 
   if (mode === "lect") {
-    return `성서정과 본문: ${passage}\n\n위 본문으로 아래 JSON만 답변:\n${basePrompt}`;
+    return `Lectionary passage: ${passage}\n\nCreate sermon outline in JSON format:\n${basePrompt}`;
   }
 
   if (mode === "event") {
-    return `절기: ${event}\n${congregationNote ? `상황: ${congregationNote}` : ""}\n\n아래 JSON만 답변:\n${basePrompt}`;
+    return `Festival: ${event}\n${congregationNote ? `Situation: ${congregationNote}` : ""}\n\nCreate sermon outline in JSON format:\n${basePrompt}`;
   }
 
   if (mode === "memo") {
-    return `메모:\n${memo}\n\n메모를 아래 JSON 형식으로 설교 구조(서론-3대지-결론)로만 답변:\n${basePrompt}`;
+    return `Memo:\n${memo}\n\nStructure memo into sermon outline (intro-3points-conclusion) in JSON format:\n${basePrompt}`;
   }
 
   return basePrompt;
