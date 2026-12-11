@@ -62,7 +62,7 @@ export default function RootLayout({ children }: LayoutProps) {
               padding-bottom: 56px;
             }
             main {
-              padding: ${theme.spacing.lg} ${theme.spacing.lg} !important;
+              padding: ${theme.spacing.lg} ${theme.spacing.xl} !important;
             }
           }
         `}</style>
