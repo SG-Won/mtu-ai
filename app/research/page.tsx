@@ -7,6 +7,7 @@ import { Chip } from "@/components/ui/Chip";
 import { SourceBadge } from "@/components/ui/SourceBadge";
 import { Notice } from "@/components/ui/Notice";
 import { theme } from "@/lib/theme";
+import styles from "./page.module.css";
 
 // TODO(API): Replace with actual API calls
 const mockResearchData = {
@@ -60,7 +61,7 @@ export default function ResearchPage() {
   const [selectedConcept, setSelectedConcept] = useState(0);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+    <div className={styles.container}>
       <PageBanner
         pageName="신학 연구"
         title="신학 연구"
@@ -68,7 +69,7 @@ export default function ResearchPage() {
         category="학문"
       />
 
-      <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
+      <div className={styles.contentWrapper}>
         {/* Tabs */}
         <Tabs
           tabs={["학술 자료", "개념의 흐름", "사본 차이", "논문 검수"]}
@@ -81,77 +82,37 @@ export default function ResearchPage() {
 
         {/* Academic Resources Tab */}
         {activeTab === "academic" && (
-          <section style={{ display: "flex", flexDirection: "column", gap: theme.spacing.lg }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
+          <section className={styles.academicSection}>
+            <div className={styles.searchInputGroup}>
               <input
                 type="text"
                 placeholder="검색어 입력"
-                style={{
-                  width: "100%",
-                  padding: `${theme.spacing.md} ${theme.spacing.lg}`,
-                  border: `1px solid ${theme.colors.inputBorder}`,
-                  borderRadius: theme.borderRadius.md,
-                  fontSize: "14px",
-                }}
+                className={styles.searchInput}
               />
-              <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.sm }}>
+              <div className={styles.chipRow}>
                 {["감신 도서관", "신학과 세계", "KCI 국내 학술지", "해외 학술지"].map((source) => (
                   <Chip key={source}>{source}</Chip>
                 ))}
               </div>
             </div>
 
-            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
+            <div className={styles.resultsList}>
               {mockResearchData.academicResults.map((item) => (
                 <div
                   key={item.id}
-                  style={{
-                    background: theme.colors.surface,
-                    border: `1px solid ${theme.colors.border}`,
-                    borderRadius: theme.borderRadius.md,
-                    padding: theme.spacing.lg,
-                  }}
+                  className={styles.resultCard}
                 >
-                  <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 600, marginBottom: theme.spacing.sm }}>
+                  <h3 className={styles.resultCardTitle}>
                     {item.title}
                   </h3>
-                  <p
-                    style={{
-                      margin: 0,
-                      fontSize: "13px",
-                      color: theme.colors.textMuted,
-                      marginBottom: theme.spacing.sm,
-                    }}
-                  >
+                  <p className={styles.resultCardMeta}>
                     {item.author} · {item.source} · {item.year}
                   </p>
-                  <div style={{ display: "flex", gap: theme.spacing.sm }}>
-                    <button
-                      style={{
-                        padding: `6px 12px`,
-                        border: "none",
-                        borderRadius: theme.borderRadius.sm,
-                        background: theme.colors.warningBg,
-                        color: theme.colors.warning,
-                        fontSize: "12px",
-                        fontWeight: 500,
-                        cursor: "pointer",
-                      }}
-                    >
+                  <div className={styles.resultCardActions}>
+                    <button className={styles.resultButton + " " + styles.resultButtonWarning}>
                       AI 요약
                     </button>
-                    <button
-                      style={{
-                        padding: `6px 12px`,
-                        border: "none",
-                        borderRadius: theme.borderRadius.sm,
-                        background: theme.colors.primaryTint,
-                        color: theme.colors.primary,
-                        fontSize: "12px",
-                        fontWeight: 500,
-                        cursor: "pointer",
-                      }}
-                    >
+                    <button className={styles.resultButton + " " + styles.resultButtonPrimary}>
                       인용 추가
                     </button>
                   </div>
@@ -163,41 +124,31 @@ export default function ResearchPage() {
 
         {/* Concept Timeline Tab */}
         {activeTab === "concept" && (
-          <section style={{ display: "flex", gap: theme.spacing.xl }}>
+          <section className={styles.conceptSection}>
             {/* Concept Chips */}
-            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.sm, minWidth: "150px" }}>
+            <div className={styles.conceptChips}>
               {["성화", "칭의", "은총", "그리스도인의 완전"].map((concept) => (
                 <Chip key={concept}>{concept}</Chip>
               ))}
             </div>
 
             {/* Timeline */}
-            <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: theme.spacing.lg }}>
+            <div className={styles.timelineContainer}>
               {mockResearchData.concepts.map((item, idx) => (
                 <div
                   key={idx}
-                  style={{
-                    display: "flex",
-                    gap: theme.spacing.lg,
-                    alignItems: "flex-start",
-                  }}
+                  className={styles.timelineItem}
                 >
                   <div
-                    style={{
-                      minWidth: "120px",
-                      padding: theme.spacing.md,
-                      background: idx === 3 ? theme.colors.primaryTint : theme.colors.surfaceSoft,
-                      borderRadius: theme.borderRadius.md,
-                      textAlign: "center",
-                    }}
+                    className={`${styles.timelineEra} ${idx === 3 ? styles.timelineEraHighlight : ""}`}
                   >
-                    <div style={{ fontSize: "12px", fontWeight: 600, color: theme.colors.text }}>
+                    <div className={styles.timelineEraText}>
                       {item.era}
                     </div>
                   </div>
-                  <div style={{ flex: 1 }}>
-                    <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 600 }}>{item.title}</h3>
-                    <p style={{ margin: `${theme.spacing.sm} 0 0`, fontSize: "13px", color: theme.colors.textMuted }}>
+                  <div className={styles.timelineContent}>
+                    <h3 className={styles.timelineContentTitle}>{item.title}</h3>
+                    <p className={styles.timelineContentDescription}>
                       {item.description}
                     </p>
                   </div>
