@@ -98,20 +98,27 @@ export default function Home() {
     <div className={styles.container}>
       {/* Hero Banner */}
       <section className={styles.heroBanner}>
-        {/* Logo Circular Decoration - Full Logo Design */}
+        {/* Background Decoration SVG */}
         <svg
           className={styles.decorativeSvg}
           aria-hidden="true"
-          viewBox="0 0 50.4842 50.4842"
-          fill="none"
-          style={{ opacity: 0.25 }}
+          viewBox="0 0 36.5 36.5"
+          style={{ opacity: 0.2 }}
         >
-          <g>
-            <path style={{ fill: "currentColor" }} d="M25.2423,50.4842c13.9393,0,25.2408-11.3,25.2408-25.2408,0-13.9417-11.3015-25.2434-25.2408-25.2434C11.3006,0,0,11.3017,0,25.2434,0,39.1842,11.3006,50.4842,25.2423,50.4842Z"></path>
-            <path style={{ fill: "currentColor" }} d="M25.2423,49.3089c13.2891,0,24.0655-10.7722,24.0655-24.0686,0-13.29-10.7764-24.0648-24.0655-24.0648-13.29,0-24.0685,10.7748-24.0685,24.0648C1.1738,38.5367,11.9523,49.3089,25.2423,49.3089Z"></path>
-            <circle cx="25.2423" cy="25.2434" r="25.2408" stroke="currentColor" strokeWidth="0.5" opacity="0.4" />
-            <circle cx="25.2423" cy="25.2423" r="20" stroke="currentColor" strokeWidth="0.5" opacity="0.3" />
-          </g>
+          <defs>
+            <style>
+              {`.decorative-cls-1 { fill: currentColor; }
+                .decorative-cls-2 { fill-rule: evenodd; fill: currentColor; }
+                .decorative-cls-3 { fill: currentColor; }
+                .decorative-cls-4 { fill: currentColor; }
+                .decorative-cls-5 { fill: currentColor; }`}
+            </style>
+          </defs>
+          <path className="decorative-cls-5" d="M34.2,19c-.4,0-.8-.3-.8-.8s.4-.8.8-.8.8.4.8.8S34.7,19,34.2,19Z"/>
+          <path className="decorative-cls-4" d="M18.2,36.5c10.1,0,18.3-8.2,18.3-18.3S28.3,0,18.2,0C8.2,0,0,8.2,0,18.2S8.2,36.5,18.2,36.5Z"/>
+          <path className="decorative-cls-3" d="M18.2,35.6c9.6,0,17.4-7.8,17.4-17.4S27.8.9,18.2.9.9,8.6.9,18.2,8.7,35.6,18.2,35.6Z"/>
+          <circle cx="2.5" cy="19" r="0.8"/>
+          <circle cx="34" cy="19" r="0.8"/>
         </svg>
 
         <div className={styles.heroContent}>
