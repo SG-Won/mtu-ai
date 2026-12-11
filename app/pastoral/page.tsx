@@ -7,6 +7,7 @@ import { Notice } from "@/components/ui/Notice";
 import { Chip } from "@/components/ui/Chip";
 import { SourceBadge } from "@/components/ui/SourceBadge";
 import { theme } from "@/lib/theme";
+import styles from "./page.module.css";
 
 const situations = [
   { id: "visit", label: "심방", hint: "가정·직장 방문", refs: [{ ref: "마 28:19-20", why: "선교 명령" }, { ref: "고전 12:12-26", why: "지체의식" }, { ref: "빌 2:1-4", why: "겸손과 사랑" }] },
@@ -65,7 +66,7 @@ export default function PastoralPage() {
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+    <div className={styles.container}>
       <PageBanner
         pageName="목양 도우미"
         title="목양 도우미"
@@ -73,43 +74,22 @@ export default function PastoralPage() {
         category="실천"
       />
 
-      <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
+      <div className={styles.contentWrapper}>
         {/* Situation Selection */}
-        <section style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
-          <h2 style={{ margin: 0, fontSize: "16px", fontWeight: 600, color: theme.colors.text }}>
+        <section className={styles.situationSection}>
+          <h2 className={styles.situationTitle}>
             어떤 상황인가요?
           </h2>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
-              gap: theme.spacing.sm,
-            }}
-          >
+          <div className={styles.situationGrid}>
             {situations.map((sit: any) => (
               <button
                 key={sit.id}
                 onClick={() => setSelectedSituation(sit.id)}
-                style={{
-                  minHeight: "72px",
-                  padding: `${theme.spacing.lg} ${theme.spacing.md}`,
-                  border: `1px solid ${selectedSituation === sit.id ? theme.colors.primary : theme.colors.border}`,
-                  borderRadius: theme.borderRadius.md,
-                  background: selectedSituation === sit.id ? theme.colors.primary : theme.colors.surface,
-                  color: selectedSituation === sit.id ? theme.colors.surface : theme.colors.text,
-                  font: "inherit",
-                  textAlign: "left",
-                  cursor: "pointer",
-                  transition: "all 0.2s",
-                }}
+                className={`${styles.situationButton} ${selectedSituation === sit.id ? styles.situationButtonActive : ""}`}
               >
-                <div style={{ fontSize: "15px", fontWeight: 600 }}>{sit.label}</div>
+                <div className={styles.situationButtonLabel}>{sit.label}</div>
                 <div
-                  style={{
-                    marginTop: "2px",
-                    fontSize: "12px",
-                    color: selectedSituation === sit.id ? theme.colors.onDeepMuted : theme.colors.textMuted,
-                  }}
+                  className={`${styles.situationButtonHint} ${selectedSituation === sit.id ? styles.situationButtonHintActive : ""}`}
                 >
                   {sit.hint}
                 </div>
@@ -119,76 +99,33 @@ export default function PastoralPage() {
         </section>
 
         {/* Main Content */}
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: theme.spacing.xl,
-            alignItems: "flex-start",
-          }}
-        >
+        <div className={styles.mainContent}>
           {/* Recommended Verses */}
-          <section
-            style={{
-              flex: "1 1 340px",
-              minWidth: 0,
-              background: theme.colors.surface,
-              border: `1px solid ${theme.colors.border}`,
-              borderRadius: theme.borderRadius.md,
-              boxShadow: theme.shadow.card,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: theme.spacing.sm,
-                padding: `16px 20px`,
-                borderBottom: `1px solid ${theme.colors.border}`,
-              }}
-            >
-              <h2 style={{ margin: 0, fontSize: "16px", fontWeight: 600, color: theme.colors.text }}>
+          <section className={styles.versesSection}>
+            <div className={styles.versesSectionHeader}>
+              <h2 className={styles.versesSectionTitle}>
                 추천 본문 · {current.label}
               </h2>
               <SourceBadge type="본문" />
             </div>
-            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            <ul className={styles.versesList}>
               {current.refs.map((r, idx) => (
                 <li
                   key={idx}
+                  className={styles.verseItem}
                   style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    alignItems: "center",
-                    gap: `6px ${theme.spacing.lg}`,
-                    padding: `14px 20px`,
                     borderBottom: idx < current.refs.length - 1 ? `1px solid ${theme.colors.borderList}` : "none",
                   }}
                 >
-                  <span
-                    style={{
-                      flex: "0 0 110px",
-                      fontSize: "14px",
-                      fontWeight: 600,
-                      color: theme.colors.primary,
-                    }}
-                  >
+                  <span className={styles.verseReference}>
                     {r.ref}
                   </span>
-                  <span style={{ flex: "1 1 160px", fontSize: "13px", color: theme.colors.textMuted }}>
+                  <span className={styles.verseWhy}>
                     {r.why}
                   </span>
                   <a
                     href={`/bible?q=${encodeURIComponent(r.ref)}`}
-                    style={{
-                      fontSize: "13px",
-                      textDecoration: "none",
-                      minHeight: "32px",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      color: theme.colors.primary,
-                    }}
+                    className={styles.verseLink}
                   >
                     본문 보기 →
                   </a>
@@ -198,36 +135,17 @@ export default function PastoralPage() {
           </section>
 
           {/* Prayer Draft */}
-          <section
-            style={{
-              flex: "1.4 1 420px",
-              minWidth: 0,
-              background: theme.colors.surface,
-              border: `1px solid ${theme.colors.border}`,
-              borderRadius: theme.borderRadius.md,
-              boxShadow: theme.shadow.card,
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: theme.spacing.sm,
-                padding: `16px 20px`,
-                borderBottom: `1px solid ${theme.colors.border}`,
-              }}
-            >
-              <h2 style={{ margin: 0, fontSize: "16px", fontWeight: 600, color: theme.colors.text }}>
+          <section className={styles.prayerSection}>
+            <div className={styles.prayerSectionHeader}>
+              <h2 className={styles.prayerSectionTitle}>
                 기도문 초안
               </h2>
               <SourceBadge type="AI 초안" />
             </div>
 
-            <div style={{ padding: theme.spacing.xl, display: "flex", flexDirection: "column", gap: theme.spacing.lg }}>
+            <div className={styles.prayerContent}>
               {/* Tone Selection */}
-              <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.sm }}>
+              <div className={styles.toneRow}>
                 {(["warm", "formal"] as const).map((tone) => (
                   <Chip
                     key={tone}
@@ -241,65 +159,38 @@ export default function PastoralPage() {
 
               {/* Error */}
               {error && (
-                <div style={{ display: "flex", gap: theme.spacing.md, alignItems: "flex-start", padding: `12px 14px`, background: "#FEE2E2", border: `1px solid #FECACA`, borderRadius: theme.borderRadius.sm, color: "#991B1B", fontSize: "13px", lineHeight: 1.6 }}>
-                  <AlertCircle size={18} style={{ flex: "none", marginTop: "1px" }} />
-                  <p style={{ margin: 0 }}>{error}</p>
+                <div className={styles.errorBox}>
+                  <AlertCircle size={18} className={styles.errorIcon} />
+                  <p className={styles.errorText}>{error}</p>
                 </div>
               )}
 
               {/* Loading State */}
               {loading ? (
-                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: theme.spacing.md, padding: `${theme.spacing.xl} ${theme.spacing.lg}`, background: theme.colors.surfaceSoft, borderRadius: theme.borderRadius.md }}>
-                  <Loader2 size={28} style={{ color: theme.colors.primary, animation: "spin 1s linear infinite" }} />
-                  <p style={{ margin: 0, fontSize: "14px", color: theme.colors.textMuted }}>기도문을 작성 중입니다...</p>
+                <div className={styles.loadingBox}>
+                  <Loader2 size={28} className={styles.loadingSpinner} />
+                  <p className={styles.loadingText}>기도문을 작성 중입니다...</p>
                 </div>
               ) : (
                 <>
                   {/* Prayer Text */}
-                  <p
-                    style={{
-                      margin: 0,
-                      padding: `${theme.spacing.lg} ${theme.spacing.lg}`,
-                      background: theme.colors.surfaceSoft,
-                      borderRadius: theme.borderRadius.md,
-                      fontSize: "15px",
-                      lineHeight: 1.85,
-                      whiteSpace: "pre-line",
-                      color: theme.colors.text,
-                      minHeight: "80px",
-                    }}
-                  >
+                  <p className={styles.prayerBox}>
                     {prayer}
                   </p>
 
                   {/* Suggestion */}
                   {suggestion && (
-                    <div style={{ fontSize: "12px", color: theme.colors.textMuted, fontStyle: "italic", paddingLeft: theme.spacing.md, borderLeft: `2px solid ${theme.colors.primary}`, paddingBottom: theme.spacing.sm }}>
+                    <div className={styles.suggestion}>
                       💡 {suggestion}
                     </div>
                   )}
 
                   {/* Actions */}
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.sm }}>
+                  <div className={styles.prayerActions}>
                     <button
                       onClick={handleCopy}
                       disabled={!prayer}
-                      style={{
-                        height: "40px",
-                        padding: `0 16px`,
-                        border: "none",
-                        borderRadius: theme.borderRadius.md,
-                        background: prayer ? theme.colors.primary : theme.colors.border,
-                        color: theme.colors.surface,
-                        font: "inherit",
-                        fontSize: "13px",
-                        fontWeight: 500,
-                        cursor: prayer ? "pointer" : "not-allowed",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: theme.spacing.sm,
-                        opacity: prayer ? 1 : 0.6,
-                      }}
+                      className={`${styles.actionButton} ${!prayer ? styles.actionButtonDisabled : ""}`}
                     >
                       <Copy size={16} />
                       {copied ? "복사됨" : "복사하기"}
@@ -307,21 +198,7 @@ export default function PastoralPage() {
                     <button
                       onClick={generatePrayer}
                       disabled={loading}
-                      style={{
-                        height: "40px",
-                        padding: `0 16px`,
-                        border: `1px solid ${theme.colors.inputBorder}`,
-                        borderRadius: theme.borderRadius.md,
-                        background: theme.colors.surface,
-                        color: theme.colors.text,
-                        font: "inherit",
-                        fontSize: "13px",
-                        cursor: loading ? "not-allowed" : "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: theme.spacing.sm,
-                        opacity: loading ? 0.6 : 1,
-                      }}
+                      className={`${styles.actionButtonSecondary} ${loading ? styles.actionButtonSecondaryDisabled : ""}`}
                     >
                       <RefreshCw size={16} style={{ animation: loading ? "spin 1s linear infinite" : "none" }} />
                       다시 쓰기
