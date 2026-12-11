@@ -1,0 +1,83 @@
+/*
+ * SideNav Module CSS
+ * Sidebar navigation styles
+ */
+
+.sidebar {
+  width: 232px;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+
+.nav {
+  flex: 1;
+  padding: var(--spacing-lg);
+}
+
+.navList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navItem {
+  margin-bottom: var(--spacing-md);
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.navLink:hover {
+  background-color: var(--color-surface-soft);
+  color: var(--color-primary);
+}
+
+.navLink--active {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.infoCard {
+  margin: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background-color: var(--color-primary-tint);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+}
+
+.infoCardText {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.infoCardTitle {
+  display: block;
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .sidebar {
+    display: none !important;
+  }
+}

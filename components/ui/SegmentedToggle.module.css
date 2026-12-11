@@ -1,0 +1,61 @@
+/*
+ * SegmentedToggle Component CSS Module
+ * Inline segmented control (similar to iOS segmented control)
+ */
+
+.container {
+  display: inline-flex;
+  gap: 2px;
+  background-color: var(--color-surface-soft);
+  padding: 2px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.button {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: var(--border-radius-md);
+  border: none;
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-width: 120px;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  background-color: rgba(116, 51, 147, 0.08);
+}
+
+.button--active {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.button--active:hover {
+  opacity: 0.9;
+}
+
+.button:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .container {
+    gap: 1px;
+    padding: 1px;
+  }
+
+  .button {
+    padding: 8px 12px;
+    font-size: var(--font-size-sm);
+    min-width: 80px;
+  }
+}

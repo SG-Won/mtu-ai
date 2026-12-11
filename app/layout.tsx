@@ -5,6 +5,7 @@ import { SideNav } from "@/components/layout/SideNav";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
 import { AppFooter } from "@/components/layout/AppFooter";
 import { theme } from "@/lib/theme";
+import styles from "@/components/layout/RootLayout.module.css";
 import "./globals.css";
 
 const rubik = Rubik({
@@ -67,46 +68,18 @@ export default function RootLayout({ children }: LayoutProps) {
           }
         `}</style>
       </head>
-      <body
-        style={{
-          minHeight: "100vh",
-          background: theme.colors.background,
-          margin: 0,
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
+      <body className={styles.body}>
         {/* Header */}
         <AppHeader />
 
         {/* Main Layout */}
-        <div
-          style={{
-            display: "flex",
-            flex: 1,
-            minHeight: 0,
-          }}
-        >
+        <div className={styles.mainLayoutContainer}>
           {/* Sidebar (desktop/tablet) */}
           <SideNav />
 
           {/* Main Content */}
-          <main
-            style={{
-              flex: 1,
-              minWidth: 0,
-              padding: `${theme.spacing["2xl"]} ${theme.spacing.xl}`,
-              overflowY: "auto",
-            }}
-          >
-            <div
-              className="main-content-wrapper"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: theme.spacing.xl,
-              }}
-            >
+          <main className={styles.mainContent}>
+            <div className={styles.mainContentWrapper}>
               {children}
             </div>
           </main>

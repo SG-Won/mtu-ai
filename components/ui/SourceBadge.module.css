@@ -1,0 +1,51 @@
+/*
+ * SourceBadge Component CSS Module
+ * Badge indicating source type or verification status
+ */
+
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.badge--original {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badge--annotation {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.badge--aiSummary {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.badge--aiDraft {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.badge--aiSuggestion {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.badge--multipleViews {
+  background-color: var(--color-neutral-badge-bg);
+  color: var(--color-neutral-badge);
+}
+
+/* Responsive */
+@media (max-width: 767px) {
+  .badge {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+}

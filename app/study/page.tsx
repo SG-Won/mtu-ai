@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import styles from "./page.module.css";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { Chip } from "@/components/ui/Chip";
 import { Notice } from "@/components/ui/Notice";
@@ -31,38 +32,26 @@ export default function StudyPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+    <div className={styles.root}>
       <PageBanner
         pageName="말씀 학습"
         title="말씀 학습"
         description="연구 노트, 읽기 플랜, 수업 연계 과제, 원어 학습 카드로 꾸준히 공부하세요"
       />
 
-      <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
+      <div className={styles.contentWrapper}>
         {/* Research Notes Section */}
-        <section style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <h2 style={{ margin: 0, fontSize: "18px", fontWeight: 600, color: theme.colors.text }}>
+        <section>
+          <div className={styles.sectionHeader}>
+            <h2 className={styles.sectionTitle}>
               나의 연구 노트
             </h2>
-            <button
-              style={{
-                height: "40px",
-                padding: `0 16px`,
-                border: "none",
-                borderRadius: theme.borderRadius.md,
-                background: theme.colors.primary,
-                color: theme.colors.surface,
-                fontSize: "13px",
-                fontWeight: 500,
-                cursor: "pointer",
-              }}
-            >
+            <button className={styles.newNoteButton}>
               새 노트
             </button>
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.sm }}>
+          <div className={styles.filterRow}>
             {["전체", "원어", "주석", "설교"].map((cat) => (
               <Chip
                 key={cat}
@@ -74,25 +63,14 @@ export default function StudyPage() {
             ))}
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.sm }}>
+          <div className={styles.notesList}>
             {mockStudyData.notes.map((note) => (
-              <div
-                key={note.id}
-                style={{
-                  background: theme.colors.surface,
-                  border: `1px solid ${theme.colors.border}`,
-                  borderRadius: theme.borderRadius.md,
-                  padding: theme.spacing.lg,
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
-                <div>
-                  <div style={{ fontSize: "14px", fontWeight: 600, color: theme.colors.text }}>
+              <div key={note.id} className={styles.noteCard}>
+                <div className={styles.noteContent}>
+                  <div className={styles.noteVerse}>
                     {note.verse}
                   </div>
-                  <div style={{ fontSize: "13px", color: theme.colors.textMuted }}>
+                  <div className={styles.noteInfo}>
                     {note.title} · {note.category} · {note.date}
                   </div>
                 </div>

@@ -1,0 +1,265 @@
+/*
+ * Bible Search Page - MTU AI
+ * BEM naming convention with CSS variables
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contentWrapper {
+  padding: var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+/* ========================================
+   SELECTOR SECTION
+   ======================================== */
+
+.selectorCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-xl);
+}
+
+.selectorRow {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xl);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.selectorRowEnd {
+  margin-left: auto;
+}
+
+.modeButton {
+  padding: 0 var(--spacing-lg);
+  height: 44px;
+  border-radius: var(--border-radius-sm);
+  border: 0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.modeButtonActive {
+  composes: modeButton;
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.modeButtonInactive {
+  composes: modeButton;
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.versionLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.versionSelect {
+  padding: 8px var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  border: 1px solid var(--color-border);
+  font-size: 14px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* ========================================
+   INPUT SECTION
+   ======================================== */
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.inputLabel {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text);
+}
+
+.input {
+  width: 100%;
+  padding: 0 var(--spacing-md);
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.textarea {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.submitButton {
+  width: 100%;
+  height: 44px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border: 0;
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.submitButtonDisabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   ERROR & RESULTS SECTION
+   ======================================== */
+
+.errorBox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: 14px 18px;
+  background: #FEE2E2;
+  border: 1px solid #FECACA;
+  border-radius: var(--border-radius-sm);
+  color: #991B1B;
+}
+
+.errorIcon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.errorText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.resultsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.resultsCount {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.resultCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-xl);
+}
+
+.resultCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.resultCardReference {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--color-primary);
+}
+
+.verificationBadge {
+  font-size: 12px;
+  background: var(--color-success);
+  color: var(--color-surface);
+  padding: 4px 8px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.resultCardText {
+  margin: 0 0 var(--spacing-md);
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+.resultCardMeta {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.resultCardReason {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-soft);
+  padding: var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  margin-top: var(--spacing-md);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 48px;
+  color: var(--color-text-secondary);
+}
+
+/* ========================================
+   INFO BOX
+   ======================================== */
+
+.infoBox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-md);
+  padding: 14px 18px;
+  background: var(--color-surface-soft);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  font-size: 13px;
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+.infoIcon {
+  flex: none;
+}
+
+.infoText {
+  margin: 0;
+}
+
+.infoTextBold {
+  font-weight: 600;
+}

@@ -1,0 +1,607 @@
+/*
+ * Sermon Helper Page - MTU AI
+ * BEM naming convention with CSS variables
+ */
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contentWrapper {
+  padding: var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+/* ========================================
+   MODE SELECTION
+   ======================================== */
+
+.modeSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.modeSectionTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.modeGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.modeButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: 14px 16px;
+  min-height: 84px;
+  border-radius: var(--border-radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  text-align: left;
+  transition: all 0.2s;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.modeButtonActive {
+  composes: modeButton;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.modeButtonInactive {
+  composes: modeButton;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.modeButtonNumber {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.modeButtonNumberActive {
+  composes: modeButtonNumber;
+  background: rgba(255, 255, 255, 0.3);
+  color: var(--color-surface);
+}
+
+.modeButtonNumberInactive {
+  composes: modeButtonNumber;
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.modeButtonLabel {
+  margin: 0 0 3px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.modeButtonDesc {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+/* ========================================
+   INPUT PANEL
+   ======================================== */
+
+.inputPanel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.inputLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.inputRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.input {
+  flex: 1 1 320px;
+  min-width: 0;
+  height: 48px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.textarea {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.submitButton {
+  height: 48px;
+  padding: 0 var(--spacing-lg);
+  border: 0;
+  border-radius: var(--border-radius-md);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.submitButtonSecondary {
+  height: 48px;
+  padding: 0 var(--spacing-lg);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--border-radius-md);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.submitButtonSmall {
+  align-self: flex-start;
+  height: 48px;
+  padding: 0 var(--spacing-lg);
+  border: 0;
+  border-radius: var(--border-radius-md);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.submitButtonDisabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ========================================
+   TOPIC SELECTION
+   ======================================== */
+
+.topicGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--spacing-sm);
+}
+
+.topicButton {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  text-align: left;
+  box-sizing: border-box;
+  transition: all var(--transition-fast);
+}
+
+.topicButtonSelected {
+  composes: topicButton;
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+}
+
+.topicCheckbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border);
+  background: transparent;
+  color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.topicCheckboxChecked {
+  border: none;
+  background: var(--color-primary);
+}
+
+.topicTitle {
+  margin: 0;
+  font-weight: 600;
+}
+
+.topicDescription {
+  margin: 3px 0 0;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ========================================
+   LECTURE SELECTION
+   ======================================== */
+
+.lectGridSection {
+  display: flex;
+  flex-direction: column;
+  gap: "6px";
+}
+
+.lectGridLabel {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.lectGridTitle {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.lectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.lectButton {
+  text-align: left;
+  min-height: 56px;
+  padding: 10px var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: all var(--transition-fast);
+}
+
+.lectButtonSelected {
+  composes: lectButton;
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+}
+
+.lectButtonLabel {
+  margin: 0;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.lectButtonLabelSelected {
+  color: var(--color-primary);
+}
+
+.lectButtonValue {
+  margin: 3px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ========================================
+   EVENT SELECTION
+   ======================================== */
+
+.eventButtonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.eventButton {
+  min-height: 40px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  transition: all var(--transition-fast);
+}
+
+.eventButtonSelected {
+  composes: eventButton;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.eventNoteWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eventNoteLabel {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.eventNoteInput {
+  height: 44px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+/* ========================================
+   ERROR & LOADING
+   ======================================== */
+
+.errorBox {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: flex-start;
+  padding: 14px 18px;
+  background: #FEE2E2;
+  border: 1px solid #FECACA;
+  border-radius: var(--border-radius-sm);
+  color: #991B1B;
+}
+
+.errorIcon {
+  flex: none;
+  margin-top: 1px;
+}
+
+.errorText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.loadingBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  padding: 48px var(--spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  color: var(--color-text-muted);
+}
+
+.loadingText {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ========================================
+   RESULTS SECTION
+   ======================================== */
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-lg);
+  align-items: flex-start;
+}
+
+.resultCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  overflow: hidden;
+}
+
+.resultCardHeader {
+  padding: 20px var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.resultCardMeta {
+  display: flex;
+  gap: var(--spacing-sm);
+  align-items: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.resultCardBadge {
+  font-size: 11px;
+  font-weight: 500;
+  color: #9A5B00;
+  background: #FEF3E0;
+  padding: 3px 8px;
+  border-radius: var(--border-radius-sm);
+}
+
+.resultCardNote {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.resultCardTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.resultCardBigIdea {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  background: var(--color-primary-tint);
+  border-radius: var(--border-radius-sm);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-primary);
+}
+
+.resultCardBigIdeaLabel {
+  font-weight: 600;
+}
+
+.resultCardContent {
+  padding: 20px var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.resultSection {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resultSectionTitle {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.resultSectionText {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.preacherSlot {
+  padding: 14px 16px;
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.preacherSlotDashBorder {
+  border: 1px dashed var(--color-border);
+  background: var(--color-surface-soft);
+}
+
+.preacherSlotSolidBorder {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.preacherSlotBadge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: var(--border-radius-sm);
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.preacherSlotTextarea {
+  width: 100%;
+  min-height: 60px;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 8px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--border-radius-sm);
+  font-family: inherit;
+  resize: vertical;
+}
+
+.preacherSlotText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+/* ========================================
+   SIDE PANEL
+   ======================================== */
+
+.sidePanelSection {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+}
+
+.sidePanelTitle {
+  margin: 0;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidePanelList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidePanelListItem {
+  padding: 12px 18px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1023px) {
+  .resultsGrid {
+    grid-template-columns: 1fr;
+  }
+}

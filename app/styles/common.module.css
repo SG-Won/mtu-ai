@@ -1,0 +1,956 @@
+/*
+ * MTU AI Common Module CSS
+ * Reusable component classes using BEM naming convention
+ * Import with: import styles from '@/app/styles/common.module.css'
+ */
+
+/* ========================================
+   DISPLAY & FLEX UTILITIES
+   ======================================== */
+
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.flexCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.flexCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flexBetween {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flexStart {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.flexEnd {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+/* ========================================
+   GRID UTILITIES
+   ======================================== */
+
+.grid {
+  display: grid;
+}
+
+.gridAuto {
+  display: grid;
+  grid-auto-flow: row;
+}
+
+.gridCols2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.gridCols3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ========================================
+   GAP UTILITIES
+   ======================================== */
+
+.gapXs {
+  gap: var(--spacing-xs);
+}
+
+.gapSm {
+  gap: var(--spacing-sm);
+}
+
+.gapMd {
+  gap: var(--spacing-md);
+}
+
+.gapLg {
+  gap: var(--spacing-lg);
+}
+
+.gapXl {
+  gap: var(--spacing-xl);
+}
+
+.gap2xl {
+  gap: var(--spacing-2xl);
+}
+
+/* ========================================
+   PADDING UTILITIES
+   ======================================== */
+
+.pXs {
+  padding: var(--spacing-xs);
+}
+
+.pSm {
+  padding: var(--spacing-sm);
+}
+
+.pMd {
+  padding: var(--spacing-md);
+}
+
+.pLg {
+  padding: var(--spacing-lg);
+}
+
+.pXl {
+  padding: var(--spacing-xl);
+}
+
+.p2xl {
+  padding: var(--spacing-2xl);
+}
+
+.pxXs {
+  padding-left: var(--spacing-xs);
+  padding-right: var(--spacing-xs);
+}
+
+.pxSm {
+  padding-left: var(--spacing-sm);
+  padding-right: var(--spacing-sm);
+}
+
+.pxMd {
+  padding-left: var(--spacing-md);
+  padding-right: var(--spacing-md);
+}
+
+.pxLg {
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+}
+
+.pxXl {
+  padding-left: var(--spacing-xl);
+  padding-right: var(--spacing-xl);
+}
+
+.px2xl {
+  padding-left: var(--spacing-2xl);
+  padding-right: var(--spacing-2xl);
+}
+
+.pyXs {
+  padding-top: var(--spacing-xs);
+  padding-bottom: var(--spacing-xs);
+}
+
+.pySm {
+  padding-top: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+}
+
+.pyMd {
+  padding-top: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+}
+
+.pyLg {
+  padding-top: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+}
+
+.pyXl {
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+}
+
+.py2xl {
+  padding-top: var(--spacing-2xl);
+  padding-bottom: var(--spacing-2xl);
+}
+
+/* ========================================
+   MARGIN UTILITIES
+   ======================================== */
+
+.mXs {
+  margin: var(--spacing-xs);
+}
+
+.mSm {
+  margin: var(--spacing-sm);
+}
+
+.mMd {
+  margin: var(--spacing-md);
+}
+
+.mLg {
+  margin: var(--spacing-lg);
+}
+
+.mXl {
+  margin: var(--spacing-xl);
+}
+
+.m2xl {
+  margin: var(--spacing-2xl);
+}
+
+.m0 {
+  margin: 0;
+}
+
+.mbXs {
+  margin-bottom: var(--spacing-xs);
+}
+
+.mbSm {
+  margin-bottom: var(--spacing-sm);
+}
+
+.mbMd {
+  margin-bottom: var(--spacing-md);
+}
+
+.mbLg {
+  margin-bottom: var(--spacing-lg);
+}
+
+.mbXl {
+  margin-bottom: var(--spacing-xl);
+}
+
+.mb2xl {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.mtXs {
+  margin-top: var(--spacing-xs);
+}
+
+.mtSm {
+  margin-top: var(--spacing-sm);
+}
+
+.mtMd {
+  margin-top: var(--spacing-md);
+}
+
+.mtLg {
+  margin-top: var(--spacing-lg);
+}
+
+.mtXl {
+  margin-top: var(--spacing-xl);
+}
+
+.mt2xl {
+  margin-top: var(--spacing-2xl);
+}
+
+/* ========================================
+   BORDER RADIUS UTILITIES
+   ======================================== */
+
+.roundedSm {
+  border-radius: var(--border-radius-sm);
+}
+
+.roundedMd {
+  border-radius: var(--border-radius-md);
+}
+
+.roundedLg {
+  border-radius: var(--border-radius-lg);
+}
+
+.roundedXl {
+  border-radius: var(--border-radius-xl);
+}
+
+.roundedFull {
+  border-radius: 9999px;
+}
+
+.roundedNone {
+  border-radius: 0;
+}
+
+/* ========================================
+   SHADOW UTILITIES
+   ======================================== */
+
+.shadowCard {
+  box-shadow: var(--shadow-card);
+}
+
+.shadowSm {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadowMd {
+  box-shadow: var(--shadow-md);
+}
+
+.shadowLg {
+  box-shadow: var(--shadow-lg);
+}
+
+.shadowNone {
+  box-shadow: var(--shadow-none);
+}
+
+/* ========================================
+   TEXT ALIGNMENT UTILITIES
+   ======================================== */
+
+.textCenter {
+  text-align: center;
+}
+
+.textLeft {
+  text-align: left;
+}
+
+.textRight {
+  text-align: right;
+}
+
+.textJustify {
+  text-align: justify;
+}
+
+/* ========================================
+   TEXT COLOR UTILITIES
+   ======================================== */
+
+.textPrimary {
+  color: var(--color-primary);
+}
+
+.textMuted {
+  color: var(--color-text-muted);
+}
+
+.textMutedAlt {
+  color: var(--color-text-muted-alt);
+}
+
+.textDisabled {
+  color: var(--color-text-disabled);
+}
+
+.textSecondary {
+  color: var(--color-text-secondary);
+}
+
+.textTertiary {
+  color: var(--color-text-tertiary);
+}
+
+.textBase {
+  color: var(--color-text);
+}
+
+.textSuccess {
+  color: var(--color-success);
+}
+
+.textWarning {
+  color: var(--color-warning);
+}
+
+.textOnDeepMuted {
+  color: var(--color-on-deep-muted);
+}
+
+/* ========================================
+   BACKGROUND COLOR UTILITIES
+   ======================================== */
+
+.bgPrimary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.bgPrimaryDeep {
+  background-color: var(--color-primary-deep);
+  color: white;
+}
+
+.bgPrimaryTint {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary-deep);
+}
+
+.bgSurface {
+  background-color: var(--color-surface);
+}
+
+.bgSurfaceSoft {
+  background-color: var(--color-surface-soft);
+}
+
+.bgBackground {
+  background-color: var(--color-background);
+}
+
+.bgSuccess {
+  background-color: var(--color-success-bg);
+}
+
+.bgWarning {
+  background-color: var(--color-warning-bg);
+}
+
+.bgNeutralBadge {
+  background-color: var(--color-neutral-badge-bg);
+}
+
+/* ========================================
+   BUTTON COMPONENTS (BEM)
+   ======================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  border: none;
+  border-radius: var(--border-radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.buttonPrimary {
+  composes: button;
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.buttonPrimary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.buttonPrimary:active:not(:disabled) {
+  background-color: var(--color-primary-deep);
+}
+
+.buttonSecondary {
+  composes: button;
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-border);
+}
+
+.buttonSecondary:hover:not(:disabled) {
+  background-color: var(--color-surface-soft);
+  border-color: var(--color-primary);
+}
+
+.buttonSecondary:active:not(:disabled) {
+  background-color: var(--color-primary-tint);
+}
+
+.buttonText {
+  composes: button;
+  background-color: transparent;
+  color: var(--color-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.buttonText:hover:not(:disabled) {
+  background-color: var(--color-primary-tint);
+}
+
+.buttonText:active:not(:disabled) {
+  opacity: 0.7;
+}
+
+.buttonSuccess {
+  composes: button;
+  background-color: var(--color-success);
+  color: white;
+}
+
+.buttonSuccess:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.buttonWarning {
+  composes: button;
+  background-color: var(--color-warning);
+  color: white;
+}
+
+.buttonWarning:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.buttonSmall {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.buttonLarge {
+  padding: var(--spacing-lg) var(--spacing-xl);
+  font-size: var(--font-size-md);
+}
+
+.buttonFullWidth {
+  width: 100%;
+}
+
+/* ========================================
+   CARD COMPONENTS (BEM)
+   ======================================== */
+
+.card {
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.cardHeader {
+  padding: var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardHeaderTitle {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.cardContent {
+  padding: var(--spacing-lg);
+}
+
+.cardFooter {
+  padding: var(--spacing-lg);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+}
+
+.cardPadded {
+  padding: var(--spacing-xl);
+}
+
+.cardInteractive {
+  composes: card;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.cardInteractive:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+/* ========================================
+   INPUT COMPONENTS (BEM)
+   ======================================== */
+
+.input {
+  display: block;
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--border-radius-md);
+  transition: all var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.input:hover {
+  border-color: var(--color-border);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-tint);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.inputSmall {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.inputLarge {
+  padding: var(--spacing-lg) var(--spacing-lg);
+  font-size: var(--font-size-md);
+}
+
+.inputError {
+  border-color: #dc2626;
+}
+
+.inputError:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.select {
+  composes: input;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23743393' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--spacing-lg) center;
+  background-size: 12px;
+  padding-right: calc(var(--spacing-lg) + 20px);
+}
+
+.select::-ms-expand {
+  display: none;
+}
+
+.textarea {
+  composes: input;
+  resize: vertical;
+  min-height: 100px;
+  font-family: inherit;
+}
+
+.textarea:disabled {
+  background-color: var(--color-surface-soft);
+  color: var(--color-text-disabled);
+}
+
+/* ========================================
+   LABEL COMPONENTS
+   ======================================== */
+
+.label {
+  display: block;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+}
+
+.labelRequired::after {
+  content: " *";
+  color: var(--color-warning);
+}
+
+.labelOptional {
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* ========================================
+   BADGE COMPONENTS (BEM)
+   ======================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-xs) var(--spacing-md);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--border-radius-lg);
+  white-space: nowrap;
+}
+
+.badgeDefault {
+  background-color: var(--color-neutral-badge-bg);
+  color: var(--color-neutral-badge);
+}
+
+.badgeSuccess {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badgeWarning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.badgePrimary {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.badgePrimaryDeep {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.badgeDot {
+  composes: badge;
+  padding: var(--spacing-xs) var(--spacing-md);
+}
+
+.badgeDot::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  margin-right: var(--spacing-xs);
+}
+
+/* ========================================
+   TYPOGRAPHY UTILITIES
+   ======================================== */
+
+.textXs {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+}
+
+.textSm {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-tight);
+}
+
+.textBase {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+}
+
+.textMd {
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-normal);
+}
+
+.textLg {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-normal);
+}
+
+.textXl {
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-normal);
+}
+
+.text2xl {
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-tight);
+}
+
+.text3xl {
+  font-size: var(--font-size-3xl);
+  line-height: var(--line-height-tight);
+}
+
+.fontNormal {
+  font-weight: var(--font-weight-normal);
+}
+
+.fontMedium {
+  font-weight: var(--font-weight-medium);
+}
+
+.fontSemibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.fontBold {
+  font-weight: var(--font-weight-bold);
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lineClamp2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lineClamp3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cursorPointer {
+  cursor: pointer;
+}
+
+.cursorDefault {
+  cursor: default;
+}
+
+.cursorDisabled {
+  cursor: not-allowed;
+}
+
+.opacityDisabled {
+  opacity: 0.5;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.hidden {
+  display: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.transition {
+  transition: all var(--transition-normal);
+}
+
+.transitionFast {
+  transition: all var(--transition-fast);
+}
+
+.transitionSlow {
+  transition: all var(--transition-slow);
+}
+
+/* ========================================
+   FORM GROUP
+   ======================================== */
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.formRow {
+  display: flex;
+  gap: var(--spacing-lg);
+}
+
+.formColumn {
+  flex: 1;
+  min-width: 0;
+}
+
+.formHelperText {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-xs);
+}
+
+.formErrorText {
+  font-size: var(--font-size-xs);
+  color: #dc2626;
+  margin-top: var(--spacing-xs);
+}
+
+/* ========================================
+   DIVIDER
+   ======================================== */
+
+.divider {
+  height: 1px;
+  background-color: var(--color-border);
+  margin: var(--spacing-lg) 0;
+}
+
+.dividerVertical {
+  width: 1px;
+  height: 100%;
+  background-color: var(--color-border);
+}
+
+/* ========================================
+   SPINNER / LOADER
+   ======================================== */
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   RESPONSIVE HELPERS
+   ======================================== */
+
+@media (max-width: 767px) {
+  .hideOnMobile {
+    display: none !important;
+  }
+
+  .formRow {
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 768px) {
+  .hideOnDesktop {
+    display: none !important;
+  }
+}

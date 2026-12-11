@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import styles from "./page.module.css";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { Tabs } from "@/components/ui/Tabs";
 import { Chip } from "@/components/ui/Chip";
@@ -60,7 +61,7 @@ export default function ResearchPage() {
   const [selectedConcept, setSelectedConcept] = useState(0);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+    <div className={styles.root}>
       <PageBanner
         pageName="신학 연구"
         title="신학 연구"
@@ -68,7 +69,7 @@ export default function ResearchPage() {
         category="학문"
       />
 
-      <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
+      <div className={styles.contentWrapper}>
         {/* Tabs */}
         <Tabs
           tabs={["학술 자료", "개념의 흐름", "사본 차이", "논문 검수"]}
@@ -81,20 +82,14 @@ export default function ResearchPage() {
 
         {/* Academic Resources Tab */}
         {activeTab === "academic" && (
-          <section style={{ display: "flex", flexDirection: "column", gap: theme.spacing.lg }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
+          <section className={styles.searchSection}>
+            <div>
               <input
                 type="text"
                 placeholder="검색어 입력"
-                style={{
-                  width: "100%",
-                  padding: `${theme.spacing.md} ${theme.spacing.lg}`,
-                  border: `1px solid ${theme.colors.inputBorder}`,
-                  borderRadius: theme.borderRadius.md,
-                  fontSize: "14px",
-                }}
+                className={styles.searchInput}
               />
-              <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.sm }}>
+              <div className={styles.filterRow}>
                 {["감신 도서관", "신학과 세계", "KCI 국내 학술지", "해외 학술지"].map((source) => (
                   <Chip key={source}>{source}</Chip>
                 ))}
