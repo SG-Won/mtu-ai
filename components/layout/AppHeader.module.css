@@ -23,8 +23,7 @@
 .logo {
   display: flex;
   align-items: center;
-  width: 36px;
-  height: 36px;
+  height: auto;
 }
 
 .divider {
@@ -107,8 +106,7 @@
 }
 
 .mobileLogoImg {
-  width: 26px;
-  height: 26px;
+  display: none;
 }
 
 .mobileBrandName {

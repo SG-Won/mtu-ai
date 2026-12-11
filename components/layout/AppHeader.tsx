@@ -25,7 +25,7 @@ export function AppHeader() {
       {/* Left: Logo + Title */}
       <div className={styles.left}>
         <Link href="/" className={styles.logo}>
-          <MTULogo size={36} />
+          <MTULogo size="medium" />
         </Link>
         <div className={styles.divider} />
         <Link href="/" className={styles.titleLink}>
@@ -36,8 +36,7 @@ export function AppHeader() {
 
       {/* Mobile: Logo + Title */}
       <Link href="/" className={styles.titleMobile}>
-        <MTULogo size={26} />
-        <div className={styles.mobileBrandName}>감신 AI</div>
+        <MTULogo size="small" />
       </Link>
 
       {/* Center: Search */}
