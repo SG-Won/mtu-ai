@@ -158,10 +158,6 @@ export async function POST(request: NextRequest) {
       throw new Error("Draft missing required fields (title, bigIdea, passage, body)");
     }
 
-    if (draft.points.length < 3) {
-      console.warn("Draft has fewer than 3 points:", draft.points.length);
-    }
-
     draft.aiGenerated = true;
 
     return NextResponse.json(draft);
