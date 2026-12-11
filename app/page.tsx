@@ -103,11 +103,6 @@ export default function Home() {
           src="/mtu-bg-logo.png"
           alt=""
           className={styles.decorativeSvg}
-          style={{
-            opacity: 0.15,
-            filter: "hue-rotate(260deg) saturate(1.5) brightness(0.9)",
-            objectFit: "contain",
-          }}
           aria-hidden="true"
         />
 

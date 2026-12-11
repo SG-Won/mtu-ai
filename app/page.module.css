@@ -25,7 +25,9 @@
   top: -110px;
   width: 380px;
   height: 380px;
-  opacity: 0.08;
+  opacity: 0.15;
+  object-fit: contain;
+  filter: hue-rotate(260deg) saturate(1.5) brightness(0.9);
 }
 
 .heroContent {
