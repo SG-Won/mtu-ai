@@ -1,0 +1,529 @@
+/* Common Reusable Utility Classes - CSS Module */
+
+/* ===== FLEXBOX UTILITIES ===== */
+.flex {
+  display: flex;
+}
+
+.flexCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.flexCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flexCenterCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.flexBetween {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flexStart {
+  display: flex;
+  align-items: flex-start;
+}
+
+.flexEnd {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* ===== GAP UTILITIES ===== */
+.gapXs {
+  gap: var(--spacing-xs);
+}
+
+.gapSm {
+  gap: var(--spacing-sm);
+}
+
+.gapMd {
+  gap: var(--spacing-md);
+}
+
+.gapLg {
+  gap: var(--spacing-lg);
+}
+
+.gapXl {
+  gap: var(--spacing-xl);
+}
+
+.gap2xl {
+  gap: var(--spacing-2xl);
+}
+
+/* ===== PADDING UTILITIES ===== */
+.pXs {
+  padding: var(--spacing-xs);
+}
+
+.pSm {
+  padding: var(--spacing-sm);
+}
+
+.pMd {
+  padding: var(--spacing-md);
+}
+
+.pLg {
+  padding: var(--spacing-lg);
+}
+
+.pXl {
+  padding: var(--spacing-xl);
+}
+
+.p2xl {
+  padding: var(--spacing-2xl);
+}
+
+.pxXs {
+  padding-left: var(--spacing-xs);
+  padding-right: var(--spacing-xs);
+}
+
+.pxSm {
+  padding-left: var(--spacing-sm);
+  padding-right: var(--spacing-sm);
+}
+
+.pxMd {
+  padding-left: var(--spacing-md);
+  padding-right: var(--spacing-md);
+}
+
+.pxLg {
+  padding-left: var(--spacing-lg);
+  padding-right: var(--spacing-lg);
+}
+
+.pxXl {
+  padding-left: var(--spacing-xl);
+  padding-right: var(--spacing-xl);
+}
+
+.pyXs {
+  padding-top: var(--spacing-xs);
+  padding-bottom: var(--spacing-xs);
+}
+
+.pySm {
+  padding-top: var(--spacing-sm);
+  padding-bottom: var(--spacing-sm);
+}
+
+.pyMd {
+  padding-top: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+}
+
+.pyLg {
+  padding-top: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+}
+
+.pyXl {
+  padding-top: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+}
+
+/* ===== MARGIN UTILITIES ===== */
+.mXs {
+  margin: var(--spacing-xs);
+}
+
+.mSm {
+  margin: var(--spacing-sm);
+}
+
+.mMd {
+  margin: var(--spacing-md);
+}
+
+.mLg {
+  margin: var(--spacing-lg);
+}
+
+.mXl {
+  margin: var(--spacing-xl);
+}
+
+.m2xl {
+  margin: var(--spacing-2xl);
+}
+
+.mxXs {
+  margin-left: var(--spacing-xs);
+  margin-right: var(--spacing-xs);
+}
+
+.mxSm {
+  margin-left: var(--spacing-sm);
+  margin-right: var(--spacing-sm);
+}
+
+.mxMd {
+  margin-left: var(--spacing-md);
+  margin-right: var(--spacing-md);
+}
+
+.mxLg {
+  margin-left: var(--spacing-lg);
+  margin-right: var(--spacing-lg);
+}
+
+.mxXl {
+  margin-left: var(--spacing-xl);
+  margin-right: var(--spacing-xl);
+}
+
+.myXs {
+  margin-top: var(--spacing-xs);
+  margin-bottom: var(--spacing-xs);
+}
+
+.mySm {
+  margin-top: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.myMd {
+  margin-top: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.myLg {
+  margin-top: var(--spacing-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.myXl {
+  margin-top: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* ===== BUTTON COMPONENT ===== */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  text-decoration: none;
+  user-select: none;
+}
+
+.button:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.button:active {
+  background-color: var(--color-primary-deep);
+}
+
+.button:disabled {
+  background-color: var(--color-text-muted);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.buttonSecondary {
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.buttonSecondary:hover {
+  background-color: var(--color-primary-tint);
+}
+
+.buttonSmall {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.buttonLarge {
+  padding: var(--spacing-lg) var(--spacing-xl);
+  font-size: var(--font-size-lg);
+}
+
+/* ===== CARD COMPONENT ===== */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(62, 26, 80, 0.08);
+}
+
+.cardSoft {
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-border-light);
+}
+
+.cardCompact {
+  padding: var(--spacing-md);
+}
+
+/* ===== INPUT COMPONENT ===== */
+.input {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--border-radius-md);
+  font-size: var(--font-size-base);
+  font-family: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  transition: border-color 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(116, 51, 147, 0.1);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.inputSmall {
+  padding: var(--spacing-sm) var(--spacing-md);
+  font-size: var(--font-size-sm);
+}
+
+.inputLarge {
+  padding: var(--spacing-lg) var(--spacing-lg);
+  font-size: var(--font-size-lg);
+}
+
+.inputError {
+  border-color: #dc2626;
+}
+
+.inputError:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+/* ===== BADGE COMPONENT ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background-color: var(--color-neutral-badge-bg);
+  color: var(--color-neutral-badge);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badgePrimary {
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.badgeSuccess {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badgeWarning {
+  background-color: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.badgeOutline {
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+}
+
+/* ===== TEXT UTILITIES ===== */
+.textPrimary {
+  color: var(--color-text);
+}
+
+.textSecondary {
+  color: var(--color-text-secondary);
+}
+
+.textTertiary {
+  color: var(--color-text-tertiary);
+}
+
+.textMuted {
+  color: var(--color-text-muted);
+}
+
+.textSuccess {
+  color: var(--color-success);
+}
+
+.textWarning {
+  color: var(--color-warning);
+}
+
+.textCenter {
+  text-align: center;
+}
+
+.textLeft {
+  text-align: left;
+}
+
+.textRight {
+  text-align: right;
+}
+
+/* Font sizes */
+.textXs {
+  font-size: var(--font-size-xs);
+}
+
+.textSm {
+  font-size: var(--font-size-sm);
+}
+
+.textBase {
+  font-size: var(--font-size-base);
+}
+
+.textLg {
+  font-size: var(--font-size-lg);
+}
+
+.textXl {
+  font-size: var(--font-size-xl);
+}
+
+.text2xl {
+  font-size: var(--font-size-2xl);
+}
+
+/* Font weights */
+.fontLight {
+  font-weight: var(--font-weight-light);
+}
+
+.fontNormal {
+  font-weight: var(--font-weight-normal);
+}
+
+.fontMedium {
+  font-weight: var(--font-weight-medium);
+}
+
+.fontSemibold {
+  font-weight: var(--font-weight-semibold);
+}
+
+.fontBold {
+  font-weight: var(--font-weight-bold);
+}
+
+/* Line heights */
+.leadingTight {
+  line-height: var(--line-height-tight);
+}
+
+.leadingNormal {
+  line-height: var(--line-height-normal);
+}
+
+.leadingRelaxed {
+  line-height: var(--line-height-relaxed);
+}
+
+/* ===== LAYOUT UTILITIES ===== */
+.fullWidth {
+  width: 100%;
+}
+
+.fullHeight {
+  height: 100%;
+}
+
+.overflowHidden {
+  overflow: hidden;
+}
+
+.overflowAuto {
+  overflow: auto;
+}
+
+.overflowXAuto {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ===== BORDER UTILITIES ===== */
+.border {
+  border: 1px solid var(--color-border);
+}
+
+.borderTop {
+  border-top: 1px solid var(--color-border);
+}
+
+.borderBottom {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.borderLeft {
+  border-left: 1px solid var(--color-border);
+}
+
+.borderRight {
+  border-right: 1px solid var(--color-border);
+}
+
+.borderNone {
+  border: none;
+}
+
+.roundedSm {
+  border-radius: var(--border-radius-sm);
+}
+
+.roundedMd {
+  border-radius: var(--border-radius-md);
+}
+
+.roundedLg {
+  border-radius: var(--border-radius-lg);
+}
+
+/* ===== SHADOW UTILITIES ===== */
+.shadowCard {
+  box-shadow: var(--shadow-card);
+}
+
+.shadowNone {
+  box-shadow: none;
+}

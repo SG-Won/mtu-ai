@@ -1,0 +1,32 @@
+.container {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--color-surface-soft);
+  padding: 2px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.button {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: var(--border-radius-md);
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 120px;
+  font-family: inherit;
+}
+
+.button.active {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.button:hover:not(.active) {
+  background: var(--color-surface);
+}
