@@ -5,20 +5,20 @@ interface SharingRequest {
   title: string;
   bigIdea: string;
   intro: string;
-  points: Array<{ heading: string; body: string }>;
+  body: string;
   conclusion: string;
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const body: SharingRequest = await request.json();
-    const { title, bigIdea, intro, points, conclusion } = body;
+    const reqBody: SharingRequest = await request.json();
+    const { title, bigIdea, intro, body, conclusion } = reqBody;
 
-    if (!title || !intro || !points || !conclusion) {
+    if (!title || !intro || !body || !conclusion) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    const contentStr = `제목: ${title}\n핵심: ${bigIdea}\n\n서론: ${intro}\n\n대지들:\n${points.map(p => `${p.heading}\n${p.body}`).join("\n\n")}\n\n결론: ${conclusion}`;
+    const contentStr = `제목: ${title}\n핵심: ${bigIdea}\n\n서론: ${intro}\n\n본론:\n${body}\n\n결론: ${conclusion}`;
 
     const prompt = `다음 설교를 바탕으로 소그룹 나눔 자료를 만들어주세요.
 
