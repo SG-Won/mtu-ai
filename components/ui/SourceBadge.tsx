@@ -1,52 +1,23 @@
-import { theme } from "@/lib/theme";
+import styles from "./SourceBadge.module.css";
 
 interface SourceBadgeProps {
   type: "본문" | "주석" | "AI 요약" | "AI 초안" | "AI 제안" | "여러 견해 있음";
 }
 
 export function SourceBadge({ type }: SourceBadgeProps) {
-  const badgeConfig = {
-    "본문": {
-      bg: theme.colors.successBg,
-      color: theme.colors.success,
-    },
-    "주석": {
-      bg: theme.colors.primaryTint,
-      color: theme.colors.primary,
-    },
-    "AI 요약": {
-      bg: theme.colors.warningBg,
-      color: theme.colors.warning,
-    },
-    "AI 초안": {
-      bg: theme.colors.warningBg,
-      color: theme.colors.warning,
-    },
-    "AI 제안": {
-      bg: theme.colors.warningBg,
-      color: theme.colors.warning,
-    },
-    "여러 견해 있음": {
-      bg: theme.colors.neutralBadgeBg,
-      color: theme.colors.neutralBadge,
-    },
+  const badgeClassMap = {
+    "본문": styles.badgeSuccess,
+    "주석": styles.badgePrimary,
+    "AI 요약": styles.badgeWarning,
+    "AI 초안": styles.badgeWarning,
+    "AI 제안": styles.badgeWarning,
+    "여러 견해 있음": styles.badgeNeutral,
   };
 
-  const config = badgeConfig[type];
+  const badgeClass = badgeClassMap[type];
 
   return (
-    <span
-      style={{
-        display: "inline-block",
-        padding: "4px 10px",
-        borderRadius: theme.borderRadius.sm,
-        background: config.bg,
-        color: config.color,
-        fontSize: "12px",
-        fontWeight: 500,
-        whiteSpace: "nowrap",
-      }}
-    >
+    <span className={`${styles.badge} ${badgeClass}`}>
       ✓ {type}
     </span>
   );

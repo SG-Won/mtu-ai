@@ -1,0 +1,28 @@
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--border-radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.badgeSuccess {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.badgePrimary {
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.badgeWarning {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.badgeNeutral {
+  background: var(--color-neutral-badge-bg);
+  color: var(--color-neutral-badge);
+}
