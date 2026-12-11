@@ -41,64 +41,28 @@ interface DraftResponse {
 function buildPrompt(body: DraftRequest): string {
   const { mode, topic, passage, topics, event, congregationNote, memo } = body;
 
-  const basePrompt = `오직 JSON만 반환하세요. 도구 사용 금지. 텍스트 금지. JSON만.
+  const basePrompt = `JSON 응답만. 다른 텍스트 없음. 반드시 유효한 JSON.
 
-이 JSON 한 줄을 반환하되, 필드만 채우세요:
-{"title":"제목","bigIdea":"핵심","passage":"본문","estMinutes":25,"intro":"서론","points":[{"heading":"1","verseRef":"절","body":"설명"},{"heading":"2","verseRef":"절","body":"설명"},{"heading":"3","verseRef":"절","body":"설명"}],"conclusion":"결론","preacherSlots":["항목1","항목2"],"evidence":[{"type":"scripture","label":"라","note":"설명","ref":"절"}],"guide":[{"kind":"meditate","text":"텍스트"},{"kind":"improve","text":"텍스트"}]}
-
-의무사항:
-1. 위 JSON 구조 그대로 사용
-2. 도구 호출 금지
-3. 한 줄만
-4. 줄바꿈 금지
-5. 다른 텍스트 없음`;
+{"title":"제목","bigIdea":"핵심 한문장","passage":"본문","estMinutes":25,"intro":"서론 2-3문장","points":[{"heading":"첫번째","verseRef":"절","body":"설명"},{"heading":"두번째","verseRef":"절","body":"설명"},{"heading":"세번째","verseRef":"절","body":"설명"}],"conclusion":"결론 2문장","preacherSlots":["항목"],"evidence":[],"guide":[]}`;
 
   if (mode === "topic") {
-    return `${basePrompt}
-
-**모드:** 주제로 시작
-**주제:** ${topic}
-
-이 주제에 맞는 성경 본문을 선택하고, 초안을 작성하세요.`;
+    return `주제: ${topic}\n본문 선택하고 JSON으로 답변:\n${basePrompt}`;
   }
 
   if (mode === "verse") {
-    return `${basePrompt}
-
-**모드:** 본문으로 시작
-**본문:** ${passage}
-**선택된 주제:** ${topics?.join(", ")}
-
-이 본문과 선택된 주제를 바탕으로 초안을 작성하세요.`;
+    return `본문: ${passage}\n주제: ${topics?.join(", ") || "미정"}\n위 본문과 주제로 JSON:\n${basePrompt}`;
   }
 
   if (mode === "lect") {
-    return `${basePrompt}
-
-**모드:** 이번 주일 본문
-**본문:** ${passage}
-
-성서정과 본문을 중심으로 초안을 작성하세요.`;
+    return `성서정과 본문: ${passage}\nJSON:\n${basePrompt}`;
   }
 
   if (mode === "event") {
-    return `${basePrompt}
-
-**모드:** 절기·행사 설교
-**절기:** ${event}
-${congregationNote ? `**회중 상황:** ${congregationNote}` : ""}
-
-절기의 의미와 회중 상황을 고려한 초안을 작성하세요.`;
+    return `절기: ${event}\n${congregationNote ? `상황: ${congregationNote}\n` : ""}JSON:\n${basePrompt}`;
   }
 
   if (mode === "memo") {
-    return `${basePrompt}
-
-**모드:** 묵상 메모 정리
-**메모:**
-${memo}
-
-메모를 정리하여 설교 구조(서론-대지-결론)로 재구성하세요. 메모의 핵심을 살리되, 신학적 균형을 맞추세요.`;
+    return `메모:\n${memo}\n\n위 메모를 설교 구조(서론-3개 대지-결론)로 JSON:\n${basePrompt}`;
   }
 
   return basePrompt;
