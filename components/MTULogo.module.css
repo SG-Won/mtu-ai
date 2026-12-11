@@ -1,0 +1,16 @@
+.logo {
+  height: auto;
+  display: block;
+}
+
+.small {
+  width: 90px;
+}
+
+.medium {
+  width: 180px;
+}
+
+.large {
+  width: 220px;
+}
