@@ -126,6 +126,13 @@
 
   .titleMobile {
     display: flex;
+    margin-top: 15px;
+    margin-bottom: 5px;
+  }
+
+  .titleMobile img {
+    width: 170px;
+    height: auto;
   }
 
   .search {
