@@ -98,17 +98,17 @@ export default function Home() {
     <div className={styles.container}>
       {/* Hero Banner */}
       <section className={styles.heroBanner}>
-        {/* Decorative SVG */}
+        {/* Logo Circular Decoration */}
         <svg
           className={styles.decorativeSvg}
           aria-hidden="true"
-          viewBox="0 0 300 300"
+          viewBox="0 0 50.4842 50.4842"
           fill="none"
         >
-          <circle cx="150" cy="150" r="148" stroke="currentColor" strokeWidth="2" />
-          <circle cx="150" cy="150" r="112" stroke="currentColor" strokeWidth="2" />
-          <circle cx="150" cy="150" r="76" stroke="currentColor" strokeWidth="2" />
-          <path d="M150 100v100M122 130h56" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+          {/* Circular elements from logo */}
+          <circle cx="25.2423" cy="25.2434" r="25.2408" stroke="currentColor" strokeWidth="1.5" opacity="0.2" />
+          <circle cx="25.2423" cy="25.2423" r="24.0655" stroke="currentColor" strokeWidth="1.5" opacity="0.15" />
+          <circle cx="25.2423" cy="25.2423" r="20" fill="currentColor" opacity="0.1" />
         </svg>
 
         <div className={styles.heroContent}>
