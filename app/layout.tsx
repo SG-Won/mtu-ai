@@ -99,6 +99,14 @@ export default function RootLayout({ children }: LayoutProps) {
               overflowY: "auto",
             }}
           >
+            <style>{`
+              @media (max-width: 767px) {
+                main > div {
+                  max-width: 100% !important;
+                  margin: 0 !important;
+                }
+              }
+            `}</style>
             <div
               style={{
                 maxWidth: "1120px",
