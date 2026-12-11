@@ -153,9 +153,9 @@ export async function POST(request: NextRequest) {
       throw new Error("Invalid draft response format");
     }
 
-    if (!draft.title || !draft.bigIdea || !draft.passage || !Array.isArray(draft.points)) {
+    if (!draft.title || !draft.bigIdea || !draft.passage || !draft.body || typeof draft.body !== "string") {
       console.error("Missing required fields. Draft:", JSON.stringify(draft).substring(0, 500));
-      throw new Error("Draft missing required fields (title, bigIdea, passage, points)");
+      throw new Error("Draft missing required fields (title, bigIdea, passage, body)");
     }
 
     if (draft.points.length < 3) {
