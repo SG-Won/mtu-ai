@@ -63,6 +63,7 @@ export default function MenuPage() {
           padding: `32px ${theme.spacing.xl}`,
           position: "relative",
           overflow: "hidden",
+          borderRadius: theme.borderRadius.md,
         }}
       >
         <div style={{ position: "relative", zIndex: 1 }}>
