@@ -5,27 +5,25 @@ interface MTULogoProps {
 
 export function MTULogo({ size = "medium", className = "" }: MTULogoProps) {
   const sizeMap = {
-    small: "14px",
-    medium: "16px",
-    large: "20px",
+    small: "50px",
+    medium: "75px",
+    large: "110px",
   };
 
-  const fontSize = sizeMap[size];
+  const width = sizeMap[size];
 
   return (
-    <div
+    <img
+      src="/mtu-logo.svg"
+      alt="감신 AI 로고"
       className={className}
       style={{
-        fontSize,
-        fontWeight: 600,
-        color: "#3E1A50",
+        width,
+        height: "auto",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        minWidth: "auto",
       }}
-    >
-      감신 AI
-    </div>
+    />
   );
 }
