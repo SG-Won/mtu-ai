@@ -116,7 +116,10 @@ export async function POST(request: NextRequest) {
 
     if (startIdx === -1 || endIdx === -1 || startIdx >= endIdx) {
       console.error("Failed to find JSON braces. Response:", rawText);
-      throw new Error("No JSON found in response");
+      return NextResponse.json(
+        { error: `Claude response had no JSON. Response: ${rawText.substring(0, 500)}` },
+        { status: 400 }
+      );
     }
 
     const jsonText = rawText.substring(startIdx, endIdx + 1);
