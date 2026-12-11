@@ -60,6 +60,9 @@ export default function RootLayout({ children }: LayoutProps) {
             body {
               padding-bottom: 56px;
             }
+            main {
+              padding: ${theme.spacing.lg} ${theme.spacing.lg} !important;
+            }
           }
         `}</style>
       </head>
