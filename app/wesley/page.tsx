@@ -102,8 +102,8 @@ export default function WesleyPage() {
       {response && (
         <div className={styles.responseCard}>
           <h3 className={styles.responseTitle}>답변</h3>
-          <div className={styles.responseContent}>
-            <ReactMarkdown className={styles.markdown}>{response}</ReactMarkdown>
+          <div className={`${styles.responseContent} ${styles.markdown}`}>
+            <ReactMarkdown>{response}</ReactMarkdown>
           </div>
 
           {cacheStats && (
