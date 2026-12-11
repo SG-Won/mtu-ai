@@ -55,10 +55,14 @@ export async function POST(request: NextRequest) {
       messages: [{ role: "user", content: prompt }],
     });
 
-    const content = response.content[0];
-    if (content.type !== "text") {
-      throw new Error("Unexpected response type");
+    // text 타입 블록 찾기 (thinking 블록 스킵)
+    const textContent = response.content.find((c: any) => c.type === "text");
+    if (!textContent || textContent.type !== "text") {
+      console.error("No text content found. Response types:", response.content.map((c: any) => c.type));
+      throw new Error("No text response from Claude");
     }
+
+    const content = textContent;
 
     const rawText = content.text.trim();
     const startIdx = rawText.indexOf("{");

@@ -109,14 +109,14 @@ export async function POST(request: NextRequest) {
       ],
     });
 
-    const content = response.content[0];
-    console.log("Response type:", content.type);
-    console.log("Full response:", JSON.stringify(response).substring(0, 500));
-
-    if (content.type !== "text") {
-      console.error("Expected text, got:", content.type, "Full content:", JSON.stringify(content));
-      throw new Error(`Unexpected response type: ${content.type}`);
+    // text 타입 블록 찾기 (thinking 블록 스킵)
+    const textContent = response.content.find((c: any) => c.type === "text");
+    if (!textContent || textContent.type !== "text") {
+      console.error("No text content found. Response types:", response.content.map((c: any) => c.type));
+      throw new Error("No text response from Claude");
     }
+
+    const content = textContent;
 
     // 응답 정제
     let rawText = content.text.trim();
