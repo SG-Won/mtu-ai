@@ -41,28 +41,44 @@ interface DraftResponse {
 function buildPrompt(body: DraftRequest): string {
   const { mode, topic, passage, topics, event, congregationNote, memo } = body;
 
-  const basePrompt = `JSON 응답만. 다른 텍스트 없음. 반드시 유효한 JSON.
+  const basePrompt = `JSON 응답만. 다른 텍스트 없음.
 
-{"title":"제목","bigIdea":"핵심 한문장","passage":"본문","estMinutes":25,"intro":"서론 2-3문장","points":[{"heading":"첫번째","verseRef":"절","body":"설명"},{"heading":"두번째","verseRef":"절","body":"설명"},{"heading":"세번째","verseRef":"절","body":"설명"}],"conclusion":"결론 2문장","preacherSlots":["항목"],"evidence":[],"guide":[]}`;
+응답:
+{
+  "title": "제목",
+  "bigIdea": "핵심",
+  "passage": "본문",
+  "estMinutes": 25,
+  "intro": "서론",
+  "points": [
+    {"heading": "첫번째", "verseRef": "절", "body": "설명"},
+    {"heading": "두번째", "verseRef": "절", "body": "설명"},
+    {"heading": "세번째", "verseRef": "절", "body": "설명"}
+  ],
+  "conclusion": "결론",
+  "preacherSlots": [],
+  "evidence": [],
+  "guide": []
+}`;
 
   if (mode === "topic") {
-    return `주제: ${topic}\n본문 선택하고 JSON으로 답변:\n${basePrompt}`;
+    return `주제: ${topic}\n\n위 주제로 본문을 선택하고 아래 JSON 형식으로만 답변:\n${basePrompt}`;
   }
 
   if (mode === "verse") {
-    return `본문: ${passage}\n주제: ${topics?.join(", ") || "미정"}\n위 본문과 주제로 JSON:\n${basePrompt}`;
+    return `본문: ${passage}\n주제: ${topics?.join(", ") || "없음"}\n\n위 본문과 주제로 아래 JSON만 답변:\n${basePrompt}`;
   }
 
   if (mode === "lect") {
-    return `성서정과 본문: ${passage}\nJSON:\n${basePrompt}`;
+    return `성서정과 본문: ${passage}\n\n위 본문으로 아래 JSON만 답변:\n${basePrompt}`;
   }
 
   if (mode === "event") {
-    return `절기: ${event}\n${congregationNote ? `상황: ${congregationNote}\n` : ""}JSON:\n${basePrompt}`;
+    return `절기: ${event}\n${congregationNote ? `상황: ${congregationNote}` : ""}\n\n아래 JSON만 답변:\n${basePrompt}`;
   }
 
   if (mode === "memo") {
-    return `메모:\n${memo}\n\n위 메모를 설교 구조(서론-3개 대지-결론)로 JSON:\n${basePrompt}`;
+    return `메모:\n${memo}\n\n메모를 아래 JSON 형식으로 설교 구조(서론-3대지-결론)로만 답변:\n${basePrompt}`;
   }
 
   return basePrompt;
@@ -104,22 +120,23 @@ export async function POST(request: NextRequest) {
 
     // 응답 정제
     let rawText = content.text.trim();
-    console.log("Draft API raw response (first 300 chars):", rawText.substring(0, 300));
+    console.log("Draft API raw response:", rawText.substring(0, 500));
 
-    // 마크다운 블록 제거
-    rawText = rawText.replace(/^```[\w]*\s*\n?/i, '').replace(/\n?```\s*$/i, '').trim();
+    // 마크다운 코드 블록 제거
+    rawText = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
 
-    // 첫 { 부터 마지막 } 추출
+    // 첫 { 부터 마지막 } 추출 (여러 줄 JSON 지원)
     const startIdx = rawText.indexOf('{');
     const endIdx = rawText.lastIndexOf('}');
 
     if (startIdx === -1 || endIdx === -1 || startIdx >= endIdx) {
-      console.error("No JSON object found in response:", rawText);
-      throw new Error("Could not find JSON object in response");
+      console.error("Failed to find JSON braces. Response:", rawText);
+      throw new Error("No JSON found in response");
     }
 
     const jsonText = rawText.substring(startIdx, endIdx + 1);
-    console.log("Extracted JSON (first 200 chars):", jsonText.substring(0, 200));
+    console.log("Extracted JSON (first 300 chars):", jsonText.substring(0, 300));
+    console.log("JSON length:", jsonText.length);
 
     let draft;
     try {
