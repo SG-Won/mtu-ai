@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ReactMarkdown from "react-markdown";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { theme } from "@/lib/theme";
 import styles from "./page.module.css";
@@ -102,7 +103,7 @@ export default function WesleyPage() {
         <div className={styles.responseCard}>
           <h3 className={styles.responseTitle}>답변</h3>
           <div className={styles.responseContent}>
-            {response}
+            <ReactMarkdown className={styles.markdown}>{response}</ReactMarkdown>
           </div>
 
           {cacheStats && (

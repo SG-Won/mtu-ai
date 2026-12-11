@@ -122,9 +122,55 @@
   font-size: 14px;
   line-height: 1.7;
   color: var(--color-text);
-  white-space: pre-wrap;
   max-height: 400px;
   overflow-y: auto;
+}
+
+.markdown {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.markdown h3,
+.markdown h4 {
+  margin: var(--spacing-md) 0 var(--spacing-sm) 0;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--color-text);
+}
+
+.markdown h3 {
+  font-size: 16px;
+}
+
+.markdown h4 {
+  font-size: 15px;
+}
+
+.markdown p {
+  margin: 0 0 var(--spacing-sm) 0;
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 0 0 var(--spacing-md) 0;
+  padding-left: 24px;
+}
+
+.markdown li {
+  margin-bottom: var(--spacing-sm);
+  line-height: 1.6;
+}
+
+.markdown strong {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.markdown em {
+  font-style: italic;
+  color: var(--color-text-muted);
 }
 
 .cacheStats {
