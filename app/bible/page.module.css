@@ -232,8 +232,8 @@
   align-items: flex-start;
   gap: var(--spacing-md);
   padding: 14px 18px;
-  background: var(--color-hover-bg);
-  border: 1px solid var(--color-border);
+  background: var(--color-primary-tint);
+  border: 1px solid var(--color-primary);
   border-radius: var(--border-radius-sm);
   font-size: 13px;
   color: var(--color-text);

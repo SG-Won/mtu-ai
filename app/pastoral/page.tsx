@@ -211,7 +211,7 @@ export default function PastoralPage() {
         </div>
 
         {/* Privacy Notice */}
-        <Notice variant="warning" title="개인정보 보호">
+        <Notice variant="info" title="개인정보 보호">
           성도의 이름, 병명, 가정 형편 같은 정보는 입력하지 마세요. 기도문에는 [성도 이름] 자리로
           표시되니 기도하실 때 직접 채워 주세요.
         </Notice>
