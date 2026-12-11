@@ -59,14 +59,33 @@ ${contentStr}
     const endIdx = rawText.lastIndexOf("}");
 
     if (startIdx === -1 || endIdx === -1) {
-      throw new Error("Could not extract JSON");
+      console.error("No JSON found. Response:", rawText);
+      return NextResponse.json(
+        { error: `No JSON in response: ${rawText.substring(0, 300)}` },
+        { status: 400 }
+      );
     }
 
     const jsonText = rawText.substring(startIdx, endIdx + 1);
-    const result = JSON.parse(jsonText);
+    console.log("Extracted JSON (first 200 chars):", jsonText.substring(0, 200));
+
+    let result;
+    try {
+      result = JSON.parse(jsonText);
+    } catch (parseError: any) {
+      console.error("JSON parse error:", parseError.message);
+      return NextResponse.json(
+        { error: `JSON parse failed: ${parseError.message}` },
+        { status: 400 }
+      );
+    }
 
     if (!result.summary || !Array.isArray(result.questions) || !result.practice || !result.prayer) {
-      throw new Error("Invalid response format");
+      console.error("Invalid response format:", result);
+      return NextResponse.json(
+        { error: `Missing fields: summary=${!!result.summary}, questions=${Array.isArray(result.questions)}, practice=${!!result.practice}, prayer=${!!result.prayer}` },
+        { status: 400 }
+      );
     }
 
     return NextResponse.json(result);
