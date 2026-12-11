@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Check, ArrowRight } from "lucide-react";
 import { Notice } from "@/components/ui/Notice";
 import { theme } from "@/lib/theme";
+import styles from "./page.module.css";
 
 export default function Home() {
   const features = [
@@ -94,32 +95,12 @@ export default function Home() {
   ];
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
+    <div className={styles.container}>
       {/* Hero Banner */}
-      <section
-        style={{
-          position: "relative",
-          overflow: "hidden",
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "center",
-          gap: theme.spacing["2xl"],
-          padding: `48px`,
-          background: theme.colors.primaryDeep,
-          borderRadius: theme.borderRadius.md,
-          color: theme.colors.surface,
-        }}
-      >
+      <section className={styles.heroBanner}>
         {/* Decorative SVG */}
         <svg
-          style={{
-            position: "absolute",
-            right: "-80px",
-            top: "-110px",
-            width: "380px",
-            height: "380px",
-            opacity: 0.08,
-          }}
+          className={styles.decorativeSvg}
           aria-hidden="true"
           viewBox="0 0 300 300"
           fill="none"
@@ -130,69 +111,21 @@ export default function Home() {
           <path d="M150 100v100M122 130h56" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
         </svg>
 
-        <div
-          style={{
-            position: "relative",
-            flex: "1 1 380px",
-            minWidth: 0,
-            display: "flex",
-            flexDirection: "column",
-            gap: theme.spacing.lg,
-          }}
-        >
-          <span
-            style={{
-              alignSelf: "flex-start",
-              fontSize: "12px",
-              fontWeight: 500,
-              letterSpacing: "0.06em",
-              color: theme.colors.primaryDeep,
-              background: theme.colors.primaryTint,
-              padding: "5px 12px",
-              borderRadius: theme.borderRadius.md,
-            }}
-          >
+        <div className={styles.heroContent}>
+          <span className={styles.heroTag}>
             감리교신학대학교 · SINCE 1887
           </span>
-          <h1
-            style={{
-              margin: 0,
-              fontSize: "44px",
-              fontWeight: 600,
-              lineHeight: 1.25,
-              letterSpacing: "-0.01em",
-            }}
-          >
+          <h1 className={styles.heroTitle}>
             경건 · 학문 · 실천
           </h1>
-          <p
-            style={{
-              margin: 0,
-              maxWidth: "460px",
-              fontSize: "16px",
-              lineHeight: 1.7,
-              color: theme.colors.onDeepMutedAlt,
-            }}
-          >
+          <p className={styles.heroDescription}>
             성경을 바탕으로 한 감리교신학대학교의 AI 목회·연구 도우미. 말씀 연구, 설교
             준비, 목양, 신학 연구까지 한곳에서 시작하세요.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", marginTop: "6px" }}>
+          <div className={styles.heroButtons}>
             <Link
               href="/bible"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                minHeight: "48px",
-                padding: "0 22px",
-                borderRadius: theme.borderRadius.md,
-                background: theme.colors.surface,
-                color: theme.colors.primaryDeep,
-                textDecoration: "none",
-                fontSize: "15px",
-                fontWeight: 600,
-                transition: "all 0.2s",
-              }}
+              className={styles.heroPrimaryButton}
               onMouseEnter={(e) => {
                 e.currentTarget.style.opacity = "0.9";
               }}
@@ -204,19 +137,7 @@ export default function Home() {
             </Link>
             <Link
               href="/sermon"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                minHeight: "48px",
-                padding: "0 22px",
-                borderRadius: theme.borderRadius.md,
-                border: `1px solid ${theme.colors.lineOnDeep}`,
-                color: theme.colors.surface,
-                textDecoration: "none",
-                fontSize: "15px",
-                fontWeight: 500,
-                boxSizing: "border-box",
-              }}
+              className={styles.heroSecondaryButton}
             >
               설교 준비 시작
             </Link>
@@ -225,49 +146,22 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
-        <h2 style={{ margin: 0, fontSize: "22px", fontWeight: 600, color: theme.colors.text }}>
+      <section className={styles.featuresSection}>
+        <h2 className={styles.featuresSectionTitle}>
           주요 기능
         </h2>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: theme.spacing.lg,
-          }}
-        >
+        <div className={styles.featuresGrid}>
           {features.map((feature) => (
             <article
               key={feature.href}
-              style={{
-                background: theme.colors.surface,
-                border: `1px solid ${theme.colors.border}`,
-                borderRadius: theme.borderRadius.md,
-                boxShadow: theme.shadow.card,
-                padding: "24px",
-                display: "flex",
-                flexDirection: "column",
-                gap: theme.spacing.md,
-              }}
+              className={styles.featureCard}
             >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                }}
-              >
+              <div className={styles.featureCardHeader}>
                 <div
+                  className={styles.featureIcon}
                   style={{
-                    width: "44px",
-                    height: "44px",
-                    borderRadius: theme.borderRadius.md,
                     background: feature.bgColor,
                     color: feature.textColor,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "22px",
                   }}
                 >
                   {feature.category === "경건" && "📖"}
@@ -278,45 +172,25 @@ export default function Home() {
                 </div>
                 {feature.category && (
                   <span
+                    className={styles.featureCategory}
                     style={{
-                      fontSize: "12px",
-                      fontWeight: 500,
                       color: feature.categoryColor,
                       background: feature.categoryBg,
-                      padding: "4px 10px",
-                      borderRadius: theme.borderRadius.sm,
                     }}
                   >
                     {feature.category}
                   </span>
                 )}
               </div>
-              <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 500, color: theme.colors.text }}>
+              <h3 className={styles.featureCardTitle}>
                 {feature.title}
               </h3>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: "14px",
-                  lineHeight: 1.65,
-                  color: theme.colors.textMuted,
-                  flex: 1,
-                }}
-              >
+              <p className={styles.featureCardDescription}>
                 {feature.description}
               </p>
               <Link
                 href={feature.href}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "6px",
-                  minHeight: "44px",
-                  fontSize: "14px",
-                  fontWeight: 500,
-                  textDecoration: "none",
-                  color: theme.colors.primary,
-                }}
+                className={styles.featureCardLink}
               >
                 시작하기
                 <ArrowRight size={16} strokeWidth={2} />
@@ -327,85 +201,32 @@ export default function Home() {
       </section>
 
       {/* Principles & CTA */}
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: theme.spacing.md,
-          alignItems: "stretch",
-        }}
-      >
+      <div className={styles.principlesCtaWrapper}>
         {/* Principles */}
-        <section
-          style={{
-            flex: "3 1 420px",
-            minWidth: 0,
-            background: theme.colors.surface,
-            border: `1px solid ${theme.colors.border}`,
-            borderRadius: theme.borderRadius.md,
-            boxShadow: theme.shadow.card,
-          }}
-        >
-          <h2
-            style={{
-              margin: 0,
-              padding: `18px 24px`,
-              fontSize: "16px",
-              fontWeight: 500,
-              borderBottom: `1px solid ${theme.colors.border}`,
-              color: theme.colors.text,
-            }}
-          >
+        <section className={styles.principlesSection}>
+          <h2 className={styles.principlesSectionHeader}>
             핵심 원칙
           </h2>
-          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          <ul className={styles.principlesList}>
             {principles.map((principle, idx) => (
               <li
                 key={principle.title}
+                className={styles.principlesListItem}
                 style={{
-                  display: "flex",
-                  gap: theme.spacing.md,
-                  padding: `16px 24px`,
                   borderBottom:
                     idx < principles.length - 1
                       ? `1px solid ${theme.colors.borderList}`
                       : "none",
                 }}
               >
-                <span
-                  style={{
-                    flex: "none",
-                    width: "24px",
-                    height: "24px",
-                    borderRadius: "12px",
-                    background: theme.colors.successDeep,
-                    color: theme.colors.surface,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
+                <span className={styles.principlesCheckIcon}>
                   <Check size={14} strokeWidth={3} />
                 </span>
                 <div>
-                  <p
-                    style={{
-                      margin: 0,
-                      fontSize: "14px",
-                      fontWeight: 500,
-                      color: theme.colors.text,
-                    }}
-                  >
+                  <p className={styles.principlesItemTitle}>
                     {principle.title}
                   </p>
-                  <p
-                    style={{
-                      margin: `4px 0 0`,
-                      fontSize: "13px",
-                      lineHeight: 1.6,
-                      color: theme.colors.textMuted,
-                    }}
-                  >
+                  <p className={styles.principlesItemDescription}>
                     {principle.description}
                   </p>
                 </div>
@@ -415,67 +236,23 @@ export default function Home() {
         </section>
 
         {/* CTA */}
-        <section
-          style={{
-            flex: "2 1 300px",
-            minWidth: 0,
-            background: theme.colors.primaryDeep,
-            color: theme.colors.surface,
-            borderRadius: theme.borderRadius.md,
-            padding: theme.spacing["2xl"],
-            boxSizing: "border-box",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            gap: theme.spacing.md,
-          }}
-        >
-          <h2 style={{ margin: 0, fontSize: "24px", fontWeight: 600, lineHeight: 1.35 }}>
+        <section className={styles.ctaSection}>
+          <h2 className={styles.ctaTitle}>
             지금 시작하세요
           </h2>
-          <p
-            style={{
-              margin: 0,
-              fontSize: "14px",
-              lineHeight: 1.7,
-              color: theme.colors.onDeepMuted,
-            }}
-          >
+          <p className={styles.ctaDescription}>
             감신 AI 목회·연구 도우미와 함께 더 나은 설교를 준비하세요.
           </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.md, marginTop: theme.spacing.md }}>
+          <div className={styles.ctaButtons}>
             <Link
               href="/bible"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                minHeight: "44px",
-                padding: `0 18px`,
-                borderRadius: theme.borderRadius.md,
-                background: theme.colors.primary,
-                color: theme.colors.surface,
-                textDecoration: "none",
-                fontSize: "14px",
-                fontWeight: 500,
-              }}
+              className={styles.ctaPrimaryButton}
             >
               성경 검색 시작
             </Link>
             <Link
               href="/sermon"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                minHeight: "44px",
-                padding: `0 18px`,
-                borderRadius: theme.borderRadius.md,
-                border: `1px solid ${theme.colors.lineOnDeep}`,
-                color: theme.colors.surface,
-                textDecoration: "none",
-                fontSize: "14px",
-                fontWeight: 500,
-                boxSizing: "border-box",
-              }}
+              className={styles.ctaSecondaryButton}
             >
               설교 준비 시작
             </Link>

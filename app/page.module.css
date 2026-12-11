@@ -1,0 +1,314 @@
+/* Root Container */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+/* Hero Section */
+.heroBanner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-2xl);
+  padding: 48px;
+  background: var(--color-primary-deep);
+  border-radius: var(--border-radius-md);
+  color: var(--color-surface);
+}
+
+.decorativeSvg {
+  position: absolute;
+  right: -80px;
+  top: -110px;
+  width: 380px;
+  height: 380px;
+  opacity: 0.08;
+}
+
+.heroContent {
+  position: relative;
+  flex: 1 1 380px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.heroTag {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-primary-deep);
+  background: var(--color-primary-tint);
+  padding: 5px 12px;
+  border-radius: var(--border-radius-md);
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.heroDescription {
+  margin: 0;
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--color-on-deep-muted-alt);
+}
+
+.heroButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.heroPrimaryButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--border-radius-md);
+  background: var(--color-surface);
+  color: var(--color-primary-deep);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.heroPrimaryButton:hover {
+  opacity: 0.9;
+}
+
+.heroSecondaryButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-line-on-deep);
+  color: var(--color-surface);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+/* Features Section */
+.featuresSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.featuresSectionTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.featureCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.featureCardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.featureIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.featureCategory {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--border-radius-sm);
+}
+
+.featureCardTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.featureCardDescription {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  flex: 1;
+}
+
+.featureCardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--color-primary);
+}
+
+/* Principles & CTA Wrapper */
+.principlesCtaWrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  align-items: stretch;
+}
+
+.principlesSection {
+  flex: 3 1 420px;
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.principlesSectionHeader {
+  margin: 0;
+  padding: 18px 24px;
+  font-size: 16px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.principlesList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.principlesListItem {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: 16px 24px;
+}
+
+.principlesListItem:not(:last-child) {
+  border-bottom: 1px solid var(--color-border-list);
+}
+
+.principlesCheckIcon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--color-success-deep);
+  color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.principlesItemTitle {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.principlesItemDescription {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.ctaSection {
+  flex: 2 1 300px;
+  min-width: 0;
+  background: var(--color-primary-deep);
+  color: var(--color-surface);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-2xl);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+
+.ctaTitle {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.ctaDescription {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-on-deep-muted);
+}
+
+.ctaButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+.ctaPrimaryButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--border-radius-md);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ctaSecondaryButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--color-line-on-deep);
+  color: var(--color-surface);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  box-sizing: border-box;
+}
