@@ -5,9 +5,9 @@ interface MTULogoProps {
 
 export function MTULogo({ size = "medium", className = "" }: MTULogoProps) {
   const sizeMap = {
-    small: "50px",
-    medium: "75px",
-    large: "110px",
+    small: "90px",
+    medium: "180px",
+    large: "220px",
   };
 
   const width = sizeMap[size];
