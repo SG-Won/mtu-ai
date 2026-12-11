@@ -42,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps) {
             color: ${theme.colors.text};
             font-size: 14px;
             line-height: 1.5;
+            overflow-x: hidden;
           }
           * {
             box-sizing: border-box;
