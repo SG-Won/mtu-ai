@@ -200,7 +200,7 @@ export default function PastoralPage() {
                       disabled={loading}
                       className={`${styles.actionButtonSecondary} ${loading ? styles.actionButtonSecondaryDisabled : ""}`}
                     >
-                      <RefreshCw size={16} style={{ animation: loading ? "spin 1s linear infinite" : "none" }} />
+                      <RefreshCw size={16} className={loading ? styles.spinning : ""} />
                       다시 쓰기
                     </button>
                   </div>

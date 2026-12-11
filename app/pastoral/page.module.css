@@ -266,21 +266,35 @@
   gap: var(--spacing-sm);
 }
 
-.actionButton {
-  height: 40px;
+.actionButton,
+.actionButtonSecondary {
+  /* Reset */
+  margin: 0;
   padding: 0 16px;
-  border: none;
   border-radius: var(--border-radius-md);
-  background: var(--color-primary);
-  color: var(--color-surface);
-  font: inherit;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
+
+  /* Layout */
+  min-height: 40px;
   display: flex;
   align-items: center;
-  gap: var(--spacing-sm);
-  opacity: 1;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.actionButton {
+  border: none;
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.actionButton:hover:not(:disabled) {
+  background: var(--color-primary-hover);
 }
 
 .actionButtonDisabled {
@@ -290,21 +304,25 @@
 }
 
 .actionButtonSecondary {
-  height: 40px;
-  padding: 0 16px;
   border: 1px solid var(--color-input-border);
   background: var(--color-surface);
   color: var(--color-text);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
+}
+
+.actionButtonSecondary:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
 }
 
 .actionButtonSecondaryDisabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.refreshIcon {
+  flex-shrink: 0;
+}
+
+.refreshIcon.spinning {
+  animation: spin 1s linear infinite;
 }
