@@ -102,8 +102,6 @@ export default function RootLayout({ children }: LayoutProps) {
             <div
               className="main-content-wrapper"
               style={{
-                maxWidth: "1120px",
-                margin: "0 auto",
                 display: "flex",
                 flexDirection: "column",
                 gap: theme.spacing.xl,
