@@ -5,6 +5,7 @@ import { PageBanner } from "@/components/layout/PageBanner";
 import { Chip } from "@/components/ui/Chip";
 import { Notice } from "@/components/ui/Notice";
 import { theme } from "@/lib/theme";
+import styles from "./page.module.css";
 
 // TODO(API): Replace with actual localStorage/database
 const mockStudyData = {
@@ -31,38 +32,26 @@ export default function StudyPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
+    <div className={styles.container}>
       <PageBanner
         pageName="말씀 학습"
         title="말씀 학습"
         description="연구 노트, 읽기 플랜, 수업 연계 과제, 원어 학습 카드로 꾸준히 공부하세요"
       />
 
-      <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
+      <div className={styles.contentWrapper}>
         {/* Research Notes Section */}
-        <section style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <h2 style={{ margin: 0, fontSize: "18px", fontWeight: 600, color: theme.colors.text }}>
+        <section className={styles.notesSection}>
+          <div className={styles.notesSectionHeader}>
+            <h2 className={styles.notesSectionTitle}>
               나의 연구 노트
             </h2>
-            <button
-              style={{
-                height: "40px",
-                padding: `0 16px`,
-                border: "none",
-                borderRadius: theme.borderRadius.md,
-                background: theme.colors.primary,
-                color: theme.colors.surface,
-                fontSize: "13px",
-                fontWeight: 500,
-                cursor: "pointer",
-              }}
-            >
+            <button className={styles.newNoteButton}>
               새 노트
             </button>
           </div>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.sm }}>
+          <div className={styles.categoryChips}>
             {["전체", "원어", "주석", "설교"].map((cat) => (
               <Chip
                 key={cat}
@@ -74,25 +63,17 @@ export default function StudyPage() {
             ))}
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.sm }}>
+          <div className={styles.notesList}>
             {mockStudyData.notes.map((note) => (
               <div
                 key={note.id}
-                style={{
-                  background: theme.colors.surface,
-                  border: `1px solid ${theme.colors.border}`,
-                  borderRadius: theme.borderRadius.md,
-                  padding: theme.spacing.lg,
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
+                className={styles.noteCard}
               >
-                <div>
-                  <div style={{ fontSize: "14px", fontWeight: 600, color: theme.colors.text }}>
+                <div className={styles.noteCardContent}>
+                  <div className={styles.noteCardVerse}>
                     {note.verse}
                   </div>
-                  <div style={{ fontSize: "13px", color: theme.colors.textMuted }}>
+                  <div className={styles.noteCardMeta}>
                     {note.title} · {note.category} · {note.date}
                   </div>
                 </div>
@@ -102,71 +83,43 @@ export default function StudyPage() {
         </section>
 
         {/* Reading Plans Section */}
-        <section style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
-          <h2 style={{ margin: 0, fontSize: "18px", fontWeight: 600, color: theme.colors.text }}>
+        <section className={styles.plansSection}>
+          <h2 className={styles.plansSectionTitle}>
             읽기 플랜
           </h2>
 
           {mockStudyData.readingPlans.map((plan) => (
             <div
               key={plan.name}
-              style={{
-                background: theme.colors.surface,
-                border: `1px solid ${theme.colors.border}`,
-                borderRadius: theme.borderRadius.md,
-                padding: theme.spacing.lg,
-                display: "flex",
-                flexDirection: "column",
-                gap: theme.spacing.md,
-              }}
+              className={styles.planCard}
             >
-              <div>
-                <h3 style={{ margin: 0, fontSize: "15px", fontWeight: 600, marginBottom: theme.spacing.sm }}>
+              <div className={styles.planHeader}>
+                <h3 className={styles.planTitle}>
                   {plan.name}
                 </h3>
-                <div
-                  style={{
-                    height: "6px",
-                    background: theme.colors.surfaceSoft,
-                    borderRadius: "3px",
-                    overflow: "hidden",
-                  }}
-                >
+                <div className={styles.progressBarContainer}>
                   <div
+                    className={styles.progressBar}
                     style={{
-                      height: "100%",
-                      background: theme.colors.primary,
                       width: `${(plan.current / plan.total) * 100}%`,
                     }}
                   />
                 </div>
-                <div style={{ fontSize: "12px", color: theme.colors.textMuted, marginTop: theme.spacing.sm }}>
+                <div className={styles.progressText}>
                   {plan.current} / {plan.total}일
                 </div>
               </div>
 
-              <div style={{ display: "flex", gap: theme.spacing.md, flexWrap: "wrap" }}>
-                <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: "12px", color: theme.colors.textMuted, marginBottom: theme.spacing.sm }}>
+              <div className={styles.planContent}>
+                <div className={styles.planTodaySection}>
+                  <div className={styles.planTodayLabel}>
                     오늘 본문
                   </div>
-                  <div style={{ fontSize: "14px", fontWeight: 600, color: theme.colors.text }}>
+                  <div className={styles.planTodayVerse}>
                     {plan.todayVerse}
                   </div>
                 </div>
-                <button
-                  style={{
-                    height: "40px",
-                    padding: `0 16px`,
-                    border: "none",
-                    borderRadius: theme.borderRadius.md,
-                    background: theme.colors.primary,
-                    color: theme.colors.surface,
-                    fontSize: "13px",
-                    fontWeight: 500,
-                    cursor: "pointer",
-                  }}
-                >
+                <button className={styles.planButton}>
                   오늘 본문 읽기
                 </button>
               </div>

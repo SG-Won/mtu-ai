@@ -1,0 +1,172 @@
+/* Root Container */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contentWrapper {
+  padding: var(--spacing-2xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+/* Research Notes Section */
+.notesSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.notesSectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.notesSectionTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.newNoteButton {
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.categoryChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.notesList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.noteCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.noteCardContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.noteCardVerse {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.noteCardMeta {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* Reading Plans Section */
+.plansSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.plansSectionTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.planCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.planHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.planTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: var(--spacing-sm);
+}
+
+.progressBarContainer {
+  height: 6px;
+  background: var(--color-surface-soft);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progressBar {
+  height: 100%;
+  background: var(--color-primary);
+}
+
+.progressText {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: var(--spacing-sm);
+}
+
+.planContent {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.planTodaySection {
+  flex: 1;
+}
+
+.planTodayLabel {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-sm);
+}
+
+.planTodayVerse {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.planButton {
+  height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: var(--border-radius-md);
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
