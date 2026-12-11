@@ -1,5 +1,5 @@
 import Link from "next/link";
-import styles from "./PageBanner.module.css";
+import { theme } from "@/lib/theme";
 
 interface PageBannerProps {
   pageName: string;
@@ -14,17 +14,35 @@ export function PageBanner({
   description,
   category,
 }: PageBannerProps) {
-  const categoryClassMap = {
-    경건: styles["categoryBadge--piety"],
-    실천: styles["categoryBadge--practice"],
-    학문: styles["categoryBadge--scholarship"],
+  const categoryColors = {
+    경건: { color: "#157A38", bg: "#E7F6EC" },
+    실천: { color: "#157A38", bg: "#E7F6EC" },
+    학문: { color: "#9A5B00", bg: "#FEF3E0" },
   };
 
+  const catColor = category ? categoryColors[category] : null;
+
   return (
-    <div className={styles.banner}>
+    <div
+      style={{
+        background: theme.colors.primaryDeep,
+        color: theme.colors.surface,
+        padding: `32px ${theme.spacing.xl}`,
+        position: "relative",
+        overflow: "hidden",
+        borderRadius: theme.borderRadius.md,
+      }}
+    >
       {/* Decorative circles and cross */}
       <svg
-        className={styles.decorativeIcon}
+        style={{
+          position: "absolute",
+          top: "16px",
+          right: "32px",
+          width: "120px",
+          height: "120px",
+          opacity: 0.08,
+        }}
         aria-hidden="true"
         viewBox="0 0 120 120"
         fill="none"
@@ -36,10 +54,29 @@ export function PageBanner({
         <line x1="30" y1="45" x2="90" y2="45" stroke="currentColor" strokeWidth="1" />
       </svg>
 
-      <div className={styles.content}>
+      <div style={{ position: "relative", zIndex: 1 }}>
         {/* Breadcrumb */}
-        <div className={styles.breadcrumb}>
-          <Link href="/" className={styles.breadcrumbLink}>
+        <div
+          style={{
+            fontSize: "12px",
+            color: theme.colors.onDeepMuted,
+            marginBottom: theme.spacing.md,
+          }}
+        >
+          <Link
+            href="/"
+            style={{
+              color: theme.colors.onDeepMuted,
+              textDecoration: "none",
+              borderBottom: `1px solid ${theme.colors.lineOnDeep}`,
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderBottomColor = "transparent";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderBottomColor = theme.colors.lineOnDeep;
+            }}
+          >
             홈
           </Link>
           {" / "}
@@ -47,11 +84,38 @@ export function PageBanner({
         </div>
 
         {/* Title & Category */}
-        <div className={styles.titleSection}>
-          <div className={styles.titleContainer}>
-            <h1 className={styles.title}>{title}</h1>
-            {category && (
-              <span className={`${styles.categoryBadge} ${categoryClassMap[category]}`}>
+        <div style={{ marginBottom: theme.spacing.md }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: theme.spacing.md,
+              marginBottom: theme.spacing.sm,
+            }}
+          >
+            <h1
+              style={{
+                margin: 0,
+                fontSize: "32px",
+                fontWeight: 600,
+                color: theme.colors.surface,
+              }}
+            >
+              {title}
+            </h1>
+            {category && catColor && (
+              <span
+                style={{
+                  display: "inline-block",
+                  padding: "4px 10px",
+                  borderRadius: theme.borderRadius.sm,
+                  background: catColor.bg,
+                  color: catColor.color,
+                  fontSize: "12px",
+                  fontWeight: 500,
+                  whiteSpace: "nowrap",
+                }}
+              >
                 {category}
               </span>
             )}
@@ -59,7 +123,18 @@ export function PageBanner({
         </div>
 
         {/* Description */}
-        {description && <p className={styles.description}>{description}</p>}
+        {description && (
+          <p
+            style={{
+              margin: 0,
+              fontSize: "15px",
+              lineHeight: 1.6,
+              color: theme.colors.onDeepMutedAlt,
+            }}
+          >
+            {description}
+          </p>
+        )}
       </div>
     </div>
   );

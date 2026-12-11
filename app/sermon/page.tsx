@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { ChevronRight, AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
-import styles from "./page.module.css";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { theme } from "@/lib/theme";
 
@@ -316,7 +315,7 @@ export default function SermonPage() {
   };
 
   return (
-    <div className={styles.root}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
       <PageBanner
         pageName="설교 도우미"
         title="설교 도우미"
@@ -324,11 +323,17 @@ export default function SermonPage() {
         category="실천"
       />
 
-      <div className={styles.contentWrapper}>
+      <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
         {/* 1. 시작 방법 선택 */}
-        <section className={styles.modeSection}>
-          <h2 className={styles.modeSectionTitle}>어떻게 시작할까요?</h2>
-          <div className={styles.modeGrid}>
+        <section style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
+          <h2 style={{ margin: 0, fontSize: "16px", fontWeight: 600 }}>어떻게 시작할까요?</h2>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: theme.spacing.md,
+            }}
+          >
             {modes.map((m) => (
               <button
                 key={m.id}
@@ -336,9 +341,23 @@ export default function SermonPage() {
                   setMode(m.id);
                   setShowResults(false);
                 }}
-                className={`${styles.modeButton} ${
-                  mode === m.id ? styles.modeButtonActive : styles.modeButtonInactive
-                }`}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: theme.spacing.sm,
+                  padding: "14px 16px",
+                  minHeight: "84px",
+                  border: `1px solid ${mode === m.id ? theme.colors.primary : theme.colors.border}`,
+                  borderRadius: theme.borderRadius.md,
+                  background: mode === m.id ? theme.colors.primary : theme.colors.surface,
+                  color: mode === m.id ? theme.colors.surface : theme.colors.text,
+                  cursor: "pointer",
+                  fontSize: "14px",
+                  fontFamily: "inherit",
+                  textAlign: "left",
+                  transition: "all 0.2s",
+                }}
                 onMouseEnter={(e) => {
                   if (mode !== m.id) {
                     e.currentTarget.style.borderColor = theme.colors.primary;
@@ -351,15 +370,24 @@ export default function SermonPage() {
                 }}
               >
                 <div
-                  className={`${styles.modeButtonNumber} ${
-                    mode === m.id ? styles.modeButtonNumberActive : styles.modeButtonNumberInactive
-                  }`}
+                  style={{
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: theme.borderRadius.sm,
+                    background: mode === m.id ? "rgba(255,255,255,0.3)" : theme.colors.primaryTint,
+                    color: mode === m.id ? theme.colors.surface : theme.colors.primary,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "13px",
+                    fontWeight: 600,
+                  }}
                 >
                   {m.no}
                 </div>
                 <div>
-                  <p className={styles.modeButtonLabel}>{m.label}</p>
-                  <p className={styles.modeButtonDesc}>{m.desc}</p>
+                  <p style={{ margin: "0 0 3px", fontSize: "15px", fontWeight: 600 }}>{m.label}</p>
+                  <p style={{ margin: 0, fontSize: "12px", opacity: 0.8, lineHeight: 1.4 }}>{m.desc}</p>
                 </div>
               </button>
             ))}
@@ -367,23 +395,54 @@ export default function SermonPage() {
         </section>
 
         {/* 2. 입력 패널 */}
-        <section className={styles.inputPanel}>
+        <section
+          style={{
+            background: theme.colors.surface,
+            border: `1px solid ${theme.colors.border}`,
+            borderRadius: theme.borderRadius.md,
+            padding: theme.spacing.lg,
+            display: "flex",
+            flexDirection: "column",
+            gap: theme.spacing.md,
+          }}
+        >
           {/* topic 모드 */}
           {mode === "topic" && (
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>어떤 이야기를 전하고 싶으신가요?</label>
-              <div className={styles.inputRow}>
+            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
+              <label style={{ fontSize: "14px", fontWeight: 600 }}>어떤 이야기를 전하고 싶으신가요?</label>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.sm }}>
                 <input
                   type="text"
                   placeholder="예: 슬픔 속에서도 기뻐할 수 있는 이유"
                   value={topicInput}
                   onChange={(e) => setTopicInput(e.target.value)}
-                  className={styles.input}
+                  style={{
+                    flex: "1 1 320px",
+                    minWidth: 0,
+                    height: "48px",
+                    padding: `0 ${theme.spacing.md}`,
+                    border: `1px solid ${theme.colors.inputBorder}`,
+                    borderRadius: theme.borderRadius.md,
+                    fontSize: "14px",
+                    fontFamily: "inherit",
+                  }}
                 />
                 <button
                   onClick={handleMakeDraft}
                   disabled={loading}
-                  className={`${styles.submitButton} ${loading ? styles.submitButtonDisabled : ""}`}
+                  style={{
+                    height: "48px",
+                    padding: `0 ${theme.spacing.lg}`,
+                    border: 0,
+                    borderRadius: theme.borderRadius.md,
+                    background: theme.colors.primary,
+                    color: theme.colors.surface,
+                    cursor: loading ? "not-allowed" : "pointer",
+                    fontSize: "14px",
+                    fontWeight: 600,
+                    fontFamily: "inherit",
+                    opacity: loading ? 0.6 : 1,
+                  }}
                 >
                   {loading ? "생성 중..." : "초안 만들기"}
                 </button>
@@ -393,47 +452,87 @@ export default function SermonPage() {
 
           {/* verse 모드 */}
           {mode === "verse" && (
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>설교할 본문을 넣어 주세요</label>
-              <div className={styles.inputRow}>
+            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
+              <label style={{ fontSize: "14px", fontWeight: 600 }}>설교할 본문을 넣어 주세요</label>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.sm }}>
                 <input
                   type="text"
                   placeholder="예: 사 61:1-3"
                   value={verseInput}
                   onChange={(e) => setVerseInput(e.target.value)}
-                  className={styles.input}
+                  style={{
+                    flex: "1 1 320px",
+                    minWidth: 0,
+                    height: "48px",
+                    padding: `0 ${theme.spacing.md}`,
+                    border: `1px solid ${theme.colors.inputBorder}`,
+                    borderRadius: theme.borderRadius.md,
+                    fontSize: "14px",
+                    fontFamily: "inherit",
+                  }}
                 />
                 <button
                   onClick={handleSuggestTopics}
                   disabled={loading}
-                  className={`${styles.submitButtonSecondary} ${loading ? styles.submitButtonDisabled : ""}`}
+                  style={{
+                    height: "48px",
+                    padding: `0 ${theme.spacing.lg}`,
+                    border: `1px solid ${theme.colors.primary}`,
+                    borderRadius: theme.borderRadius.md,
+                    background: theme.colors.surface,
+                    color: theme.colors.primary,
+                    cursor: loading ? "not-allowed" : "pointer",
+                    fontSize: "14px",
+                    fontWeight: 600,
+                    fontFamily: "inherit",
+                    opacity: loading ? 0.6 : 1,
+                  }}
                 >
                   {loading ? "로딩 중..." : "주제 제안받기"}
                 </button>
               </div>
 
               {topics.length > 0 && (
-                <div className={styles.inputGroup}>
+                <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
                   <div style={{ fontSize: "13px", fontWeight: 600 }}>이 본문에서 나올 수 있는 주제 (최대 2개 선택)</div>
-                  <div className={styles.topicGrid}>
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: theme.spacing.sm }}>
                     {topics.map((t) => (
                       <button
                         key={t.title}
                         onClick={() => toggleTopic(t.title)}
-                        className={`${styles.topicButton} ${
-                          selectedTopics.includes(t.title) ? styles.topicButtonSelected : ""
-                        }`}
+                        style={{
+                          display: "flex",
+                          gap: theme.spacing.md,
+                          padding: theme.spacing.md,
+                          border: `1px solid ${selectedTopics.includes(t.title) ? theme.colors.primary : theme.colors.inputBorder}`,
+                          borderRadius: theme.borderRadius.md,
+                          background: selectedTopics.includes(t.title) ? theme.colors.primaryTint : theme.colors.surface,
+                          cursor: "pointer",
+                          fontSize: "13px",
+                          fontFamily: "inherit",
+                          textAlign: "left",
+                        }}
                       >
                         <div
-                          className={`${styles.topicCheckbox} ${
-                            selectedTopics.includes(t.title) ? styles.topicCheckboxChecked : ""
-                          }`}
+                          style={{
+                            width: "20px",
+                            height: "20px",
+                            minWidth: "20px",
+                            borderRadius: "50%",
+                            border: selectedTopics.includes(t.title) ? "none" : `1.5px solid ${theme.colors.inputBorder}`,
+                            background: selectedTopics.includes(t.title) ? theme.colors.primary : "transparent",
+                            color: theme.colors.surface,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontSize: "12px",
+                          }}
                         >
                           {selectedTopics.includes(t.title) && "✓"}
                         </div>
                         <div>
-                          <p className={styles.topicTitle}>{t.title}</p>
-                          <p className={styles.topicDescription}>{t.why}</p>
+                          <p style={{ margin: 0, fontWeight: 600 }}>{t.title}</p>
+                          <p style={{ margin: "3px 0 0", fontSize: "12px", opacity: 0.7 }}>{t.why}</p>
                         </div>
                       </button>
                     ))}
@@ -444,9 +543,20 @@ export default function SermonPage() {
               <button
                 onClick={handleMakeDraft}
                 disabled={loading || selectedTopics.length === 0}
-                className={`${styles.submitButtonSmall} ${
-                  loading || selectedTopics.length === 0 ? styles.submitButtonDisabled : ""
-                }`}
+                style={{
+                  alignSelf: "flex-start",
+                  height: "48px",
+                  padding: `0 ${theme.spacing.lg}`,
+                  border: 0,
+                  borderRadius: theme.borderRadius.md,
+                  background: theme.colors.primary,
+                  color: theme.colors.surface,
+                  cursor: loading || selectedTopics.length === 0 ? "not-allowed" : "pointer",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  fontFamily: "inherit",
+                  opacity: loading || selectedTopics.length === 0 ? 0.6 : 1,
+                }}
               >
                 {loading ? "생성 중..." : "선택한 주제로 초안 만들기"}
               </button>
@@ -455,22 +565,32 @@ export default function SermonPage() {
 
           {/* lect 모드 */}
           {mode === "lect" && (
-            <div className={styles.inputGroup}>
-              <div className={styles.lectGridSection}>
-                <p className={styles.lectGridLabel}>이번 주일 성서정과 (RCL · B년)</p>
-                <p className={styles.lectGridTitle}>대림절 셋째 주일 · 기쁨의 주일 · 12월 13일</p>
+            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
+              <div>
+                <p style={{ margin: 0, fontSize: "12px", color: theme.colors.textMuted }}>이번 주일 성서정과 (RCL · B년)</p>
+                <p style={{ margin: "2px 0 0", fontSize: "16px", fontWeight: 600 }}>대림절 셋째 주일 · 기쁨의 주일 · 12월 13일</p>
               </div>
-              <div className={styles.lectGrid}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: theme.spacing.sm }}>
                 {["구약: 사 61:1-4,8-11", "시편: 시 126", "서신: 살전 5:16-24", "복음서: 요 1:6-8,19-28"].map((text, i) => (
                   <button
                     key={i}
                     onClick={() => setVerseInput(text.split(": ")[1])}
-                    className={`${styles.lectButton} ${i === 0 ? styles.lectButtonSelected : ""}`}
+                    style={{
+                      textAlign: "left",
+                      minHeight: "56px",
+                      padding: `10px ${theme.spacing.md}`,
+                      border: `1px solid ${i === 0 ? theme.colors.primary : theme.colors.inputBorder}`,
+                      borderRadius: theme.borderRadius.md,
+                      background: i === 0 ? theme.colors.primaryTint : theme.colors.surface,
+                      cursor: "pointer",
+                      fontSize: "13px",
+                      fontFamily: "inherit",
+                    }}
                   >
-                    <p className={`${styles.lectButtonLabel} ${i === 0 ? styles.lectButtonLabelSelected : ""}`}>
+                    <p style={{ margin: 0, fontSize: "11px", color: i === 0 ? theme.colors.primary : theme.colors.textMuted }}>
                       {text.split(": ")[0]}
                     </p>
-                    <p className={styles.lectButtonValue}>
+                    <p style={{ margin: "3px 0 0", fontSize: "14px", fontWeight: i === 0 ? 600 : 500 }}>
                       {text.split(": ")[1]}
                     </p>
                   </button>
@@ -479,7 +599,20 @@ export default function SermonPage() {
               <button
                 onClick={handleMakeDraft}
                 disabled={loading}
-                className={`${styles.submitButtonSmall} ${loading ? styles.submitButtonDisabled : ""}`}
+                style={{
+                  alignSelf: "flex-start",
+                  height: "48px",
+                  padding: `0 ${theme.spacing.lg}`,
+                  border: 0,
+                  borderRadius: theme.borderRadius.md,
+                  background: theme.colors.primary,
+                  color: theme.colors.surface,
+                  cursor: loading ? "not-allowed" : "pointer",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  fontFamily: "inherit",
+                  opacity: loading ? 0.6 : 1,
+                }}
               >
                 {loading ? "생성 중..." : "이 본문으로 초안 만들기"}
               </button>
@@ -488,35 +621,64 @@ export default function SermonPage() {
 
           {/* event 모드 */}
           {mode === "event" && (
-            <div className={styles.inputGroup}>
+            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
               <p style={{ margin: 0, fontSize: "14px", fontWeight: 600 }}>어떤 절기·행사 설교인가요?</p>
-              <div className={styles.eventButtonRow}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.sm }}>
                 {["성탄절", "송구영신", "신년 주일", "부활절", "어버이주일", "추수감사주일", "임직·창립 기념"].map((event) => (
                   <button
                     key={event}
                     onClick={() => setEventSelected(event)}
-                    className={`${styles.eventButton} ${
-                      eventSelected === event ? styles.eventButtonSelected : ""
-                    }`}
+                    style={{
+                      minHeight: "40px",
+                      padding: `0 ${theme.spacing.md}`,
+                      border: `1px solid ${eventSelected === event ? theme.colors.primary : theme.colors.inputBorder}`,
+                      borderRadius: theme.borderRadius.md,
+                      background: eventSelected === event ? theme.colors.primary : theme.colors.surface,
+                      color: eventSelected === event ? theme.colors.surface : theme.colors.text,
+                      cursor: "pointer",
+                      fontSize: "13px",
+                      fontWeight: 500,
+                      fontFamily: "inherit",
+                    }}
                   >
                     {event}
                   </button>
                 ))}
               </div>
-              <div className={styles.eventNoteWrapper}>
-                <label className={styles.eventNoteLabel}>회중 상황 (선택)</label>
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                <label style={{ fontSize: "12px", fontWeight: 500, color: theme.colors.textMuted }}>회중 상황 (선택)</label>
                 <input
                   type="text"
                   placeholder="예: 올해 새로 등록한 가정이 많음"
                   value={eventNote}
                   onChange={(e) => setEventNote(e.target.value)}
-                  className={styles.eventNoteInput}
+                  style={{
+                    height: "44px",
+                    padding: `0 ${theme.spacing.md}`,
+                    border: `1px solid ${theme.colors.inputBorder}`,
+                    borderRadius: theme.borderRadius.md,
+                    fontSize: "14px",
+                    fontFamily: "inherit",
+                  }}
                 />
               </div>
               <button
                 onClick={handleMakeDraft}
                 disabled={loading}
-                className={`${styles.submitButtonSmall} ${loading ? styles.submitButtonDisabled : ""}`}
+                style={{
+                  alignSelf: "flex-start",
+                  height: "48px",
+                  padding: `0 ${theme.spacing.lg}`,
+                  border: 0,
+                  borderRadius: theme.borderRadius.md,
+                  background: theme.colors.primary,
+                  color: theme.colors.surface,
+                  cursor: loading ? "not-allowed" : "pointer",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  fontFamily: "inherit",
+                  opacity: loading ? 0.6 : 1,
+                }}
               >
                 {loading ? "생성 중..." : "초안 만들기"}
               </button>
@@ -525,19 +687,41 @@ export default function SermonPage() {
 
           {/* memo 모드 */}
           {mode === "memo" && (
-            <div className={styles.inputGroup}>
-              <label className={styles.inputLabel}>묵상하며 적어 둔 메모를 그대로 붙여 넣으세요</label>
+            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
+              <label style={{ fontSize: "14px", fontWeight: 600 }}>묵상하며 적어 둔 메모를 그대로 붙여 넣으세요</label>
               <textarea
                 placeholder="생각나는 대로 적은 문장, 떠오른 구절, 성도와 나눈 이야기"
                 value={memoInput}
                 onChange={(e) => setMemoInput(e.target.value)}
                 rows={5}
-                className={styles.textarea}
+                style={{
+                  width: "100%",
+                  padding: theme.spacing.md,
+                  border: `1px solid ${theme.colors.inputBorder}`,
+                  borderRadius: theme.borderRadius.md,
+                  fontSize: "14px",
+                  fontFamily: "inherit",
+                  boxSizing: "border-box",
+                  resize: "vertical",
+                }}
               />
               <button
                 onClick={handleMakeDraft}
                 disabled={loading}
-                className={`${styles.submitButtonSmall} ${loading ? styles.submitButtonDisabled : ""}`}
+                style={{
+                  alignSelf: "flex-start",
+                  height: "48px",
+                  padding: `0 ${theme.spacing.lg}`,
+                  border: 0,
+                  borderRadius: theme.borderRadius.md,
+                  background: theme.colors.primary,
+                  color: theme.colors.surface,
+                  cursor: loading ? "not-allowed" : "pointer",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  fontFamily: "inherit",
+                  opacity: loading ? 0.6 : 1,
+                }}
               >
                 {loading ? "생성 중..." : "설교 구조로 정리하기"}
               </button>
@@ -546,23 +730,38 @@ export default function SermonPage() {
 
           {/* series 모드 */}
           {mode === "series" && (
-            <div className={styles.inputGroup}>
+            <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: theme.spacing.md }}>
-                <div className={styles.eventNoteWrapper}>
-                  <label className={styles.eventNoteLabel}>책 또는 주제</label>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <label style={{ fontSize: "12px", fontWeight: 500, color: theme.colors.textMuted }}>책 또는 주제</label>
                   <input
                     type="text"
                     value={seriesBook}
                     onChange={(e) => setSeriesBook(e.target.value)}
-                    className={styles.eventNoteInput}
+                    style={{
+                      height: "44px",
+                      padding: `0 ${theme.spacing.md}`,
+                      border: `1px solid ${theme.colors.inputBorder}`,
+                      borderRadius: theme.borderRadius.md,
+                      fontSize: "14px",
+                      fontFamily: "inherit",
+                    }}
                   />
                 </div>
-                <div className={styles.eventNoteWrapper}>
-                  <label className={styles.eventNoteLabel}>기간</label>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <label style={{ fontSize: "12px", fontWeight: 500, color: theme.colors.textMuted }}>기간</label>
                   <select
                     value={seriesWeeks}
                     onChange={(e) => setSeriesWeeks(e.target.value)}
-                    className={styles.eventNoteInput}
+                    style={{
+                      height: "44px",
+                      padding: `0 ${theme.spacing.md}`,
+                      border: `1px solid ${theme.colors.inputBorder}`,
+                      borderRadius: theme.borderRadius.md,
+                      fontSize: "14px",
+                      fontFamily: "inherit",
+                      background: theme.colors.surface,
+                    }}
                   >
                     <option>4</option>
                     <option>6</option>
@@ -570,21 +769,41 @@ export default function SermonPage() {
                     <option>12</option>
                   </select>
                 </div>
-                <div className={styles.eventNoteWrapper}>
-                  <label className={styles.eventNoteLabel}>시작 주일</label>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <label style={{ fontSize: "12px", fontWeight: 500, color: theme.colors.textMuted }}>시작 주일</label>
                   <input
                     type="text"
                     placeholder="예: 1월 첫 주일"
                     value={seriesStart}
                     onChange={(e) => setSeriesStart(e.target.value)}
-                    className={styles.eventNoteInput}
+                    style={{
+                      height: "44px",
+                      padding: `0 ${theme.spacing.md}`,
+                      border: `1px solid ${theme.colors.inputBorder}`,
+                      borderRadius: theme.borderRadius.md,
+                      fontSize: "14px",
+                      fontFamily: "inherit",
+                    }}
                   />
                 </div>
               </div>
               <button
                 onClick={handleMakeDraft}
                 disabled={loading}
-                className={`${styles.submitButtonSmall} ${loading ? styles.submitButtonDisabled : ""}`}
+                style={{
+                  alignSelf: "flex-start",
+                  height: "48px",
+                  padding: `0 ${theme.spacing.lg}`,
+                  border: 0,
+                  borderRadius: theme.borderRadius.md,
+                  background: theme.colors.primary,
+                  color: theme.colors.surface,
+                  cursor: loading ? "not-allowed" : "pointer",
+                  fontSize: "14px",
+                  fontWeight: 600,
+                  fontFamily: "inherit",
+                  opacity: loading ? 0.6 : 1,
+                }}
               >
                 {loading ? "생성 중..." : "시리즈 계획 만들기"}
               </button>
@@ -594,15 +813,39 @@ export default function SermonPage() {
 
         {/* 에러 메시지 */}
         {error && (
-          <div className={styles.errorBox}>
-            <AlertCircle size={18} className={styles.errorIcon} />
-            <p className={styles.errorText}>{error}</p>
+          <div
+            style={{
+              display: "flex",
+              gap: theme.spacing.md,
+              alignItems: "flex-start",
+              padding: `14px 18px`,
+              background: "#FEE2E2",
+              border: `1px solid #FECACA`,
+              borderRadius: theme.borderRadius.sm,
+              color: "#991B1B",
+            }}
+          >
+            <AlertCircle size={18} style={{ flex: "none", marginTop: "1px" }} />
+            <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.6 }}>{error}</p>
           </div>
         )}
 
         {/* 로딩 중 */}
         {loading && showResults === false && (
-          <div className={styles.loadingBox}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: theme.spacing.md,
+              padding: `48px ${theme.spacing.lg}`,
+              background: theme.colors.surface,
+              border: `1px solid ${theme.colors.border}`,
+              borderRadius: theme.borderRadius.md,
+              color: theme.colors.textMuted,
+            }}
+          >
             <Loader2 size={32} style={{ animation: "spin 1s linear infinite" }} />
             <p style={{ margin: 0, fontSize: "14px" }}>설교 초안을 준비하는 중입니다...</p>
           </div>
@@ -610,10 +853,17 @@ export default function SermonPage() {
 
         {/* 3. 결과 영역 - 초안 */}
         {showResults && draft && !seriesPlan && (
-          <div className={`${styles.resultsGrid} desktop-grid`}>
+          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr", gap: theme.spacing.lg, alignItems: "flex-start" }} className="desktop-grid">
             {/* 왼쪽: 초안 */}
-            <article className={styles.resultCard}>
-              <div className={styles.resultCardHeader}>
+            <article
+              style={{
+                background: theme.colors.surface,
+                border: `1px solid ${theme.colors.border}`,
+                borderRadius: theme.borderRadius.md,
+                overflow: "hidden",
+              }}
+            >
+              <div style={{ padding: `20px ${theme.spacing.lg}`, borderBottom: `1px solid ${theme.colors.border}` }}>
                 <div style={{ display: "flex", gap: theme.spacing.sm, alignItems: "center", marginBottom: theme.spacing.sm }}>
                   <span
                     style={{

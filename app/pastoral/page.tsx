@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { Copy, RefreshCw, Loader2, AlertCircle } from "lucide-react";
-import styles from "./page.module.css";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { Notice } from "@/components/ui/Notice";
 import { Chip } from "@/components/ui/Chip";
@@ -66,7 +65,7 @@ export default function PastoralPage() {
   };
 
   return (
-    <div className={styles.root}>
+    <div style={{ display: "flex", flexDirection: "column", gap: 0 }}>
       <PageBanner
         pageName="목양 도우미"
         title="목양 도우미"
@@ -74,31 +73,81 @@ export default function PastoralPage() {
         category="실천"
       />
 
-      <div className={styles.contentWrapper}>
+      <div style={{ padding: theme.spacing["2xl"], display: "flex", flexDirection: "column", gap: theme.spacing.xl }}>
         {/* Situation Selection */}
-        <section className={styles.situationSection}>
-          <h2 className={styles.situationSectionTitle}>
+        <section style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
+          <h2 style={{ margin: 0, fontSize: "16px", fontWeight: 600, color: theme.colors.text }}>
             어떤 상황인가요?
           </h2>
-          <div className={styles.situationGrid}>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+              gap: theme.spacing.sm,
+            }}
+          >
             {situations.map((sit: any) => (
               <button
                 key={sit.id}
                 onClick={() => setSelectedSituation(sit.id)}
-                className={selectedSituation === sit.id ? styles.situationButtonActive : styles.situationButtonInactive}
+                style={{
+                  minHeight: "72px",
+                  padding: `${theme.spacing.lg} ${theme.spacing.md}`,
+                  border: `1px solid ${selectedSituation === sit.id ? theme.colors.primary : theme.colors.border}`,
+                  borderRadius: theme.borderRadius.md,
+                  background: selectedSituation === sit.id ? theme.colors.primary : theme.colors.surface,
+                  color: selectedSituation === sit.id ? theme.colors.surface : theme.colors.text,
+                  font: "inherit",
+                  textAlign: "left",
+                  cursor: "pointer",
+                  transition: "all 0.2s",
+                }}
               >
-                <span className={styles.situationButtonLabel}>{sit.label}</span>
-                <span className={styles.situationButtonHint}>{sit.hint}</span>
+                <div style={{ fontSize: "15px", fontWeight: 600 }}>{sit.label}</div>
+                <div
+                  style={{
+                    marginTop: "2px",
+                    fontSize: "12px",
+                    color: selectedSituation === sit.id ? theme.colors.onDeepMuted : theme.colors.textMuted,
+                  }}
+                >
+                  {sit.hint}
+                </div>
               </button>
             ))}
           </div>
         </section>
 
         {/* Main Content */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.xl, alignItems: "flex-start" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: theme.spacing.xl,
+            alignItems: "flex-start",
+          }}
+        >
           {/* Recommended Verses */}
-          <section className={styles.referencesSection} style={{ flex: "1 1 340px", minWidth: 0 }}>
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: theme.spacing.sm, padding: `16px 20px`, borderBottom: `1px solid ${theme.colors.border}` }}>
+          <section
+            style={{
+              flex: "1 1 340px",
+              minWidth: 0,
+              background: theme.colors.surface,
+              border: `1px solid ${theme.colors.border}`,
+              borderRadius: theme.borderRadius.md,
+              boxShadow: theme.shadow.card,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: theme.spacing.sm,
+                padding: `16px 20px`,
+                borderBottom: `1px solid ${theme.colors.border}`,
+              }}
+            >
               <h2 style={{ margin: 0, fontSize: "16px", fontWeight: 600, color: theme.colors.text }}>
                 추천 본문 · {current.label}
               </h2>
@@ -117,7 +166,16 @@ export default function PastoralPage() {
                     borderBottom: idx < current.refs.length - 1 ? `1px solid ${theme.colors.borderList}` : "none",
                   }}
                 >
-                  <span className={styles.referenceRef}>{r.ref}</span>
+                  <span
+                    style={{
+                      flex: "0 0 110px",
+                      fontSize: "14px",
+                      fontWeight: 600,
+                      color: theme.colors.primary,
+                    }}
+                  >
+                    {r.ref}
+                  </span>
                   <span style={{ flex: "1 1 160px", fontSize: "13px", color: theme.colors.textMuted }}>
                     {r.why}
                   </span>
@@ -140,8 +198,27 @@ export default function PastoralPage() {
           </section>
 
           {/* Prayer Draft */}
-          <section className={styles.outputCard} style={{ flex: "1.4 1 420px", minWidth: 0 }}>
-            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: theme.spacing.sm, padding: `16px 20px`, borderBottom: `1px solid ${theme.colors.border}` }}>
+          <section
+            style={{
+              flex: "1.4 1 420px",
+              minWidth: 0,
+              background: theme.colors.surface,
+              border: `1px solid ${theme.colors.border}`,
+              borderRadius: theme.borderRadius.md,
+              boxShadow: theme.shadow.card,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: theme.spacing.sm,
+                padding: `16px 20px`,
+                borderBottom: `1px solid ${theme.colors.border}`,
+              }}
+            >
               <h2 style={{ margin: 0, fontSize: "16px", fontWeight: 600, color: theme.colors.text }}>
                 기도문 초안
               </h2>
@@ -164,7 +241,7 @@ export default function PastoralPage() {
 
               {/* Error */}
               {error && (
-                <div className={styles.errorBox}>
+                <div style={{ display: "flex", gap: theme.spacing.md, alignItems: "flex-start", padding: `12px 14px`, background: "#FEE2E2", border: `1px solid #FECACA`, borderRadius: theme.borderRadius.sm, color: "#991B1B", fontSize: "13px", lineHeight: 1.6 }}>
                   <AlertCircle size={18} style={{ flex: "none", marginTop: "1px" }} />
                   <p style={{ margin: 0 }}>{error}</p>
                 </div>
@@ -172,9 +249,9 @@ export default function PastoralPage() {
 
               {/* Loading State */}
               {loading ? (
-                <div className={styles.loadingBox}>
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: theme.spacing.md, padding: `${theme.spacing.xl} ${theme.spacing.lg}`, background: theme.colors.surfaceSoft, borderRadius: theme.borderRadius.md }}>
                   <Loader2 size={28} style={{ color: theme.colors.primary, animation: "spin 1s linear infinite" }} />
-                  <p className={styles.loadingText}>기도문을 작성 중입니다...</p>
+                  <p style={{ margin: 0, fontSize: "14px", color: theme.colors.textMuted }}>기도문을 작성 중입니다...</p>
                 </div>
               ) : (
                 <>
@@ -203,12 +280,26 @@ export default function PastoralPage() {
                   )}
 
                   {/* Actions */}
-                  <div className={styles.outputButtonRow}>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: theme.spacing.sm }}>
                     <button
                       onClick={handleCopy}
                       disabled={!prayer}
-                      className={copied ? styles.copyButtonSuccess : styles.copyButton}
-                      style={{ opacity: prayer ? 1 : 0.6 }}
+                      style={{
+                        height: "40px",
+                        padding: `0 16px`,
+                        border: "none",
+                        borderRadius: theme.borderRadius.md,
+                        background: prayer ? theme.colors.primary : theme.colors.border,
+                        color: theme.colors.surface,
+                        font: "inherit",
+                        fontSize: "13px",
+                        fontWeight: 500,
+                        cursor: prayer ? "pointer" : "not-allowed",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: theme.spacing.sm,
+                        opacity: prayer ? 1 : 0.6,
+                      }}
                     >
                       <Copy size={16} />
                       {copied ? "복사됨" : "복사하기"}
@@ -216,8 +307,21 @@ export default function PastoralPage() {
                     <button
                       onClick={generatePrayer}
                       disabled={loading}
-                      className={styles.regenerateButton}
-                      style={{ opacity: loading ? 0.6 : 1 }}
+                      style={{
+                        height: "40px",
+                        padding: `0 16px`,
+                        border: `1px solid ${theme.colors.inputBorder}`,
+                        borderRadius: theme.borderRadius.md,
+                        background: theme.colors.surface,
+                        color: theme.colors.text,
+                        font: "inherit",
+                        fontSize: "13px",
+                        cursor: loading ? "not-allowed" : "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: theme.spacing.sm,
+                        opacity: loading ? 0.6 : 1,
+                      }}
                     >
                       <RefreshCw size={16} style={{ animation: loading ? "spin 1s linear infinite" : "none" }} />
                       다시 쓰기

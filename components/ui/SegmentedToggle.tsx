@@ -1,4 +1,4 @@
-import styles from "./SegmentedToggle.module.css";
+import { theme } from "@/lib/theme";
 
 interface SegmentedToggleProps {
   options: string[];
@@ -12,14 +12,33 @@ export function SegmentedToggle({
   onChange,
 }: SegmentedToggleProps) {
   return (
-    <div className={styles.container}>
+    <div
+      style={{
+        display: "inline-flex",
+        gap: "2px",
+        background: theme.colors.surfaceSoft,
+        padding: "2px",
+        borderRadius: theme.borderRadius.md,
+        border: `1px solid ${theme.colors.border}`,
+      }}
+    >
       {options.map((option) => (
         <button
           key={option}
           onClick={() => onChange(option)}
-          className={`${styles.button} ${
-            value === option ? styles["button--active"] : ""
-          }`}
+          style={{
+            flex: 1,
+            padding: `10px 16px`,
+            borderRadius: theme.borderRadius.md,
+            border: "none",
+            background: value === option ? theme.colors.primary : "transparent",
+            color: value === option ? theme.colors.surface : theme.colors.text,
+            fontSize: "14px",
+            fontWeight: 500,
+            cursor: "pointer",
+            transition: "all 0.2s",
+            minWidth: "120px",
+          }}
         >
           {option}
         </button>
