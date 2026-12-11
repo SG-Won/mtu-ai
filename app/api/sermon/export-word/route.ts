@@ -9,15 +9,16 @@ interface ExportRequest {
   intro: string;
   points: Array<{ heading: string; verseRef: string; body: string }>;
   conclusion: string;
-  preacherSlots: string[];
-  evidence: Array<{ type: string; label: string; note: string; ref?: string }>;
-  guide: Array<{ kind: string; text: string }>;
+  preacherSlots?: string[];
+  evidence?: Array<{ type: string; label: string; note: string; ref?: string }>;
+  guide?: Array<{ kind: string; text: string }>;
+  preacherSlot?: string;
 }
 
 export async function POST(request: NextRequest) {
   try {
     const body: ExportRequest = await request.json();
-    const { title, bigIdea, passage, estMinutes, intro, points, conclusion, preacherSlots, evidence, guide } = body;
+    const { title, bigIdea, passage, estMinutes, intro, points, conclusion, preacherSlots, evidence, guide, preacherSlot } = body;
 
     const sections = [
       // 제목
@@ -82,24 +83,42 @@ export async function POST(request: NextRequest) {
       }),
 
       // 목사 메모
-      ...(preacherSlots.length > 0
+      ...(preacherSlots && preacherSlots.length > 0
         ? [
             new Paragraph({
               children: [new TextRun({ text: "목사가 준비할 부분", bold: true })],
               spacing: { after: 100, before: 200 },
             }),
-            ...preacherSlots.map(
-              (slot) =>
-                new Paragraph({
-                  text: `• ${slot}`,
-                  spacing: { after: 100 },
-                })
-            ),
+            ...(preacherSlot
+              ? [
+                  new Paragraph({
+                    text: `✓ 작성 완료: ${preacherSlot}`,
+                    spacing: { after: 100 },
+                  }),
+                ]
+              : preacherSlots.map(
+                  (slot) =>
+                    new Paragraph({
+                      text: `• ${slot}`,
+                      spacing: { after: 100 },
+                    })
+                )),
+          ]
+        : preacherSlot
+        ? [
+            new Paragraph({
+              children: [new TextRun({ text: "목사가 준비할 부분", bold: true })],
+              spacing: { after: 100, before: 200 },
+            }),
+            new Paragraph({
+              text: `✓ 작성 완료: ${preacherSlot}`,
+              spacing: { after: 100 },
+            }),
           ]
         : []),
 
       // 근거
-      ...(evidence.length > 0
+      ...(evidence && evidence.length > 0
         ? [
             new Paragraph({
               children: [new TextRun({ text: "성경적 근거", bold: true })],
@@ -116,7 +135,7 @@ export async function POST(request: NextRequest) {
         : []),
 
       // 가이드
-      ...(guide.length > 0
+      ...(guide && guide.length > 0
         ? [
             new Paragraph({
               children: [new TextRun({ text: "준비 가이드", bold: true })],
