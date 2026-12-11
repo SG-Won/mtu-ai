@@ -7,18 +7,18 @@ interface ExportRequest {
   passage: string;
   estMinutes: number;
   intro: string;
-  points: Array<{ heading: string; verseRef: string; body: string }>;
+  body: string;
   conclusion: string;
   preacherSlots?: string[];
-  evidence?: Array<{ type: string; label: string; note: string; ref?: string }>;
-  guide?: Array<{ kind: string; text: string }>;
+  evidence?: string[];
+  guide?: string[];
   preacherSlot?: string;
 }
 
 export async function POST(request: NextRequest) {
   try {
     const body: ExportRequest = await request.json();
-    const { title, bigIdea, passage, estMinutes, intro, points, conclusion, preacherSlots, evidence, guide, preacherSlot } = body;
+    const { title, bigIdea, passage, estMinutes, intro, body: bodyText, conclusion, preacherSlots, evidence, guide, preacherSlot } = body;
 
     const sections = [
       // 제목
@@ -57,20 +57,10 @@ export async function POST(request: NextRequest) {
         children: [new TextRun({ text: "본론", bold: true })],
         spacing: { after: 100, before: 200 },
       }),
-      ...points.flatMap((point) => [
-        new Paragraph({
-          children: [new TextRun({ text: point.heading, bold: true })],
-          spacing: { before: 150, after: 50 },
-        }),
-        new Paragraph({
-          children: [new TextRun({ text: `(${point.verseRef})`, italics: true })],
-          spacing: { after: 100 },
-        }),
-        new Paragraph({
-          text: point.body,
-          spacing: { after: 150 },
-        }),
-      ]),
+      new Paragraph({
+        text: bodyText,
+        spacing: { after: 150 },
+      }),
 
       // 결론
       new Paragraph({
@@ -127,7 +117,7 @@ export async function POST(request: NextRequest) {
             ...evidence.map(
               (e) =>
                 new Paragraph({
-                  text: `${e.label} (${e.type}): ${e.note}${e.ref ? ` - ${e.ref}` : ""}`,
+                  text: `• ${e}`,
                   spacing: { after: 100 },
                 })
             ),
@@ -144,7 +134,7 @@ export async function POST(request: NextRequest) {
             ...guide.map(
               (g) =>
                 new Paragraph({
-                  text: `[${g.kind}] ${g.text}`,
+                  text: `• ${g}`,
                   spacing: { after: 100 },
                 })
             ),

@@ -20,11 +20,11 @@ interface DraftData {
   passage: string;
   estMinutes: number;
   intro: string;
-  points: Array<{ heading: string; verseRef: string; body: string }>;
+  body: string;
   conclusion: string;
   preacherSlots: string[];
-  evidence: Array<{ type: string; label: string; note: string; ref?: string }>;
-  guide: Array<{ kind: string; text: string }>;
+  evidence: string[];
+  guide: string[];
   aiGenerated: boolean;
 }
 
@@ -111,7 +111,7 @@ export default function SermonPage() {
         body: JSON.stringify({
           mode,
           intro: draft.intro,
-          points: draft.points,
+          body: draft.body,
           conclusion: draft.conclusion,
           preacherSlot: preacherSlotInputs[0] || draft.preacherSlots[0] || "",
         }),
@@ -164,7 +164,7 @@ export default function SermonPage() {
           title: draft.title,
           bigIdea: draft.bigIdea,
           intro: draft.intro,
-          points: draft.points,
+          body: draft.body,
           conclusion: draft.conclusion,
         }),
       });
@@ -903,12 +903,9 @@ export default function SermonPage() {
                   <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.8 }}>{draft.intro}</p>
                 </section>
 
-                {draft.points.map((p, i) => (
+                {draft.body.split("\n\n").map((section, i) => (
                   <section key={i}>
-                    <h3 style={{ margin: "0 0 6px", fontSize: "13px", fontWeight: 600, color: theme.colors.primary }}>
-                      {p.heading}
-                    </h3>
-                    <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.8 }}>{p.body}</p>
+                    <p style={{ margin: 0, fontSize: "15px", lineHeight: 1.8, whiteSpace: "pre-wrap" }}>{section}</p>
                   </section>
                 ))}
 
@@ -1147,26 +1144,7 @@ export default function SermonPage() {
                 <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                   {draft.evidence.map((e, i) => (
                     <li key={i} style={{ padding: "12px 18px", borderBottom: i < draft.evidence.length - 1 ? `1px solid ${theme.colors.border}` : "none" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "6px", marginBottom: "4px" }}>
-                        <span
-                          style={{
-                            fontSize: "11px",
-                            fontWeight: 500,
-                            color: e.type === "scripture" ? "#157A38" : theme.colors.primary,
-                            background: e.type === "scripture" ? "#E7F6EC" : theme.colors.primaryTint,
-                            padding: "2px 6px",
-                            borderRadius: theme.borderRadius.sm,
-                          }}
-                        >
-                          {e.label}
-                        </span>
-                        {e.ref && (
-                          <a href={`/bible?q=${encodeURIComponent(e.ref)}`} style={{ fontSize: "14px", fontWeight: 600, textDecoration: "none", color: theme.colors.primary }}>
-                            {e.ref}
-                          </a>
-                        )}
-                      </div>
-                      <p style={{ margin: 0, fontSize: "12px", lineHeight: 1.5, color: theme.colors.textMuted }}>{e.note}</p>
+                      <p style={{ margin: 0, fontSize: "13px", lineHeight: 1.6 }}>{e}</p>
                     </li>
                   ))}
                 </ul>
@@ -1185,11 +1163,8 @@ export default function SermonPage() {
                 </h2>
                 <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
                   {draft.guide.map((g, i) => (
-                    <li key={i} style={{ display: "flex", gap: "10px", padding: "10px 18px", fontSize: "13px", lineHeight: 1.6 }}>
-                      <span style={{ flex: "none", width: "56px", fontSize: "11px", fontWeight: 600, color: theme.colors.primary }}>
-                        {g.kind === "meditate" ? "묵상" : g.kind === "improve" ? "보완" : g.kind === "caution" ? "주의" : "확인"}
-                      </span>
-                      {g.text}
+                    <li key={i} style={{ padding: "10px 18px", fontSize: "13px", lineHeight: 1.6, borderBottom: i < draft.guide.length - 1 ? `1px solid ${theme.colors.border}` : "none" }}>
+                      {g}
                     </li>
                   ))}
                 </ul>
@@ -1242,13 +1217,9 @@ export default function SermonPage() {
               </div>
 
               {/* 본론 */}
-              {draft.points.map((point, i) => (
-                <div key={i}>
-                  <h4 style={{ margin: "0 0 6px", fontSize: "15px", fontWeight: 600, color: theme.colors.primary }}>
-                    {point.heading}
-                  </h4>
-                  <p style={{ margin: "4px 0 0", fontSize: "13px", color: theme.colors.textMuted }}>({point.verseRef})</p>
-                  <p style={{ margin: "10px 0 0", whiteSpace: "pre-wrap" }}>{point.body}</p>
+              {draft.body.split("\n\n").map((section, i) => (
+                <div key={i} style={{ marginBottom: "16px" }}>
+                  <p style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.6 }}>{section}</p>
                 </div>
               ))}
 
@@ -1279,8 +1250,7 @@ export default function SermonPage() {
                   <ul style={{ margin: 0, paddingLeft: "20px" }}>
                     {draft.evidence.map((e, i) => (
                       <li key={i} style={{ marginBottom: "8px" }}>
-                        <strong>{e.label}</strong> ({e.type}) — {e.note}
-                        {e.ref && ` (${e.ref})`}
+                        {e}
                       </li>
                     ))}
                   </ul>
@@ -1294,7 +1264,7 @@ export default function SermonPage() {
                   <ul style={{ margin: 0, paddingLeft: "20px" }}>
                     {draft.guide.map((g, i) => (
                       <li key={i} style={{ marginBottom: "8px" }}>
-                        <strong>[{g.kind === "meditate" ? "묵상" : g.kind === "improve" ? "보완" : g.kind === "caution" ? "주의" : "확인"}]</strong> {g.text}
+                        {g}
                       </li>
                     ))}
                   </ul>

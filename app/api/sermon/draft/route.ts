@@ -18,72 +18,47 @@ interface DraftResponse {
   passage: string;
   estMinutes: number;
   intro: string;
-  points: Array<{
-    heading: string;
-    verseRef: string;
-    body: string;
-  }>;
+  body: string;
   conclusion: string;
   preacherSlots: string[];
-  evidence: Array<{
-    type: "scripture" | "liturgy" | "commentary";
-    label: string;
-    note: string;
-    ref?: string;
-  }>;
-  guide: Array<{
-    kind: "meditate" | "improve" | "caution" | "verify";
-    text: string;
-  }>;
+  evidence: string[];
+  guide: string[];
   aiGenerated: true;
 }
 
 function buildPrompt(body: DraftRequest): string {
   const { mode, topic, passage, topics, event, congregationNote, memo } = body;
 
-  const example = JSON.stringify({
-    title: "제목",
-    bigIdea: "핵심",
-    passage: "본문",
+  const example = {
+    title: "Title",
+    bigIdea: "Main message",
+    passage: "John 3:16",
     estMinutes: 25,
-    intro: "서론",
-    points: [
-      { heading: "첫번째", verseRef: "절", body: "설명" },
-      { heading: "두번째", verseRef: "절", body: "설명" },
-      { heading: "세번째", verseRef: "절", body: "설명" }
-    ],
-    conclusion: "결론",
+    intro: "Introduction",
+    body: "1. First point\nJohn 3:16\nExplanation\n\n2. Second point\nJohn 3:17\nExplanation\n\n3. Third point\nJohn 3:18\nExplanation",
+    conclusion: "Conclusion",
     preacherSlots: [],
-    evidence: [],
-    guide: []
-  }, null, 2);
+    evidence: ["Evidence 1", "Evidence 2"],
+    guide: ["Guidance 1", "Guidance 2"]
+  };
 
-  const basePrompt = `Return ONLY valid JSON. No text before or after.
+  const basePrompt = `Return ONLY this JSON (no other text):
+${JSON.stringify(example, null, 2)}`;
 
-Example:
-${example}`;
-
+  let desc = "";
   if (mode === "topic") {
-    return `Topic: ${topic}\nSelect a Bible passage and create sermon outline in JSON format:\n${basePrompt}`;
+    desc = `Topic: ${topic}\n\nSelect appropriate Bible passage and create sermon.`;
+  } else if (mode === "verse") {
+    desc = `Passage: ${passage}\nTopics: ${topics?.join(", ") || "none"}\n\nCreate sermon outline.`;
+  } else if (mode === "lect") {
+    desc = `Lectionary passage: ${passage}\n\nCreate sermon outline.`;
+  } else if (mode === "event") {
+    desc = `Festival: ${event}${congregationNote ? `\nContext: ${congregationNote}` : ""}\n\nCreate sermon outline.`;
+  } else if (mode === "memo") {
+    desc = `Memo:\n${memo}\n\nStructure into sermon (intro-3points-conclusion).`;
   }
 
-  if (mode === "verse") {
-    return `Passage: ${passage}\nTopics: ${topics?.join(", ") || "none"}\n\nCreate sermon outline in JSON format:\n${basePrompt}`;
-  }
-
-  if (mode === "lect") {
-    return `Lectionary passage: ${passage}\n\nCreate sermon outline in JSON format:\n${basePrompt}`;
-  }
-
-  if (mode === "event") {
-    return `Festival: ${event}\n${congregationNote ? `Situation: ${congregationNote}` : ""}\n\nCreate sermon outline in JSON format:\n${basePrompt}`;
-  }
-
-  if (mode === "memo") {
-    return `Memo:\n${memo}\n\nStructure memo into sermon outline (intro-3points-conclusion) in JSON format:\n${basePrompt}`;
-  }
-
-  return basePrompt;
+  return `${desc}\n\n${basePrompt}`;
 }
 
 export async function POST(request: NextRequest) {
