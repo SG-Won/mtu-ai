@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>설교 준비 도우미</title>
+<title>설교 도우미</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -75,127 +75,202 @@ a{color:#743393}a:hover{color:#5A2673}
 <svg aria-hidden="true" style="position: absolute; right: -60px; top: -70px" width="300" height="300" viewBox="0 0 300 300" fill="none"><circle cx="150" cy="150" r="148" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"></circle><circle cx="150" cy="150" r="112" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="2"></circle><circle cx="150" cy="150" r="76" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="2"></circle><path d="M150 100v100M122 130h56" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="6" stroke-linecap="round"></path></svg>
 <p style="position: relative; margin: 0; font-size: 12px; color: #DCCBE6"><a href="{{ go.home }}" style="color: #DCCBE6; text-decoration: none">홈</a> / 설교 도우미</p>
 <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
-<h1 class="dc-h1" style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em">설교 준비 도우미</h1>
+<h1 class="dc-h1" style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em">설교 도우미</h1>
 <span style="font-size: 12px; font-weight: 500; color: #157A38; background: #E7F6EC; padding: 4px 10px; border-radius: 8px">실천</span>
 </div>
-<p style="position: relative; margin: 0; max-width: 600px; font-size: 15px; line-height: 1.65; color: #E9DDF0">교회력 본문 추천부터 주해, 예화, 적용, 원고, 나눔 자료까지 8단계로 설교를 준비하세요</p>
+<p style="position: relative; margin: 0; max-width: 620px; font-size: 15px; line-height: 1.65; color: #E9DDF0">주제나 본문 한 줄이면 충분합니다. 설교 초안과 성경적 근거, 다듬기 가이드를 한 번에 받아 보세요</p>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-
-<div style="flex: 2 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-
-<section style="background: #FFFFFF; border: 1px solid #ECE6F0; border-radius: 8px; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04), 0 8px 24px rgba(62, 26, 80, 0.05)">
-
-<div class="dc-pad" style="padding: 18px 24px; border-bottom: 1px solid #E9E4EE; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px">
-<span style="font-weight: 500">진행 단계</span>
-<span style="color: #5B6275"><strong style="font-weight: 600; color: #743393">{{ step }}</strong> / 8</span>
-</div>
-<ol style="list-style: none; margin: 0; padding: 0 0 2px; display: grid; grid-template-columns: repeat(8, minmax(76px, 1fr)); gap: 6px; overflow-x: auto">
-<sc-for list="{{ steps }}" as="st" hint-placeholder-count="8">
-<li>
-<button type="button" onClick="{{ st.pick }}" style="width: 100%; border: 0; background: transparent; padding: 0; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 6px; text-align: left">
-<sc-if value="{{ st.done }}" hint-placeholder-val="{{ false }}"><span style="display: block; height: 6px; border-radius: 3px; background: #743393"></span></sc-if>
-<sc-if value="{{ st.todo }}" hint-placeholder-val="{{ true }}"><span style="display: block; height: 6px; border-radius: 3px; background: #ECE7F0"></span></sc-if>
-<sc-if value="{{ st.cur }}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; color: #743393">{{ st.n }}. {{ st.label }}</span></sc-if>
-<sc-if value="{{ st.notCur }}" hint-placeholder-val="{{ true }}"><span style="font-size: 12px; color: #5B6275">{{ st.n }}. {{ st.label }}</span></sc-if>
-</button>
-</li>
+<section aria-labelledby="startTitle" style="display: flex; flex-direction: column; gap: 12px">
+<h2 id="startTitle" style="margin: 0; font-size: 16px; font-weight: 600">어떻게 시작할까요?</h2>
+<div role="group" aria-label="시작 방법" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px">
+<sc-for list="{{ modes }}" as="m" hint-placeholder-count="6">
+<sc-if value="{{ m.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ m.pick }}" style="display: flex; gap: 12px; align-items: flex-start; min-height: 84px; padding: 14px 16px; border: 1px solid #743393; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; text-align: left; cursor: pointer"><span style="flex: none; width: 36px; height: 36px; border-radius: 8px; background: #5A2673; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{ m.no }}</span><span><span style="display: block; font-size: 15px; font-weight: 600">{{ m.label }}</span><span style="display: block; margin-top: 3px; font-size: 12px; line-height: 1.5; color: #E9DDF0">{{ m.desc }}</span></span></button></sc-if>
+<sc-if value="{{ m.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ m.pick }}" style="display: flex; gap: 12px; align-items: flex-start; min-height: 84px; padding: 14px 16px; border: 1px solid #ECE6F0; border-radius: 8px; background: #FFFFFF; color: #2B2F3A; font: inherit; text-align: left; cursor: pointer; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04)"><span style="flex: none; width: 36px; height: 36px; border-radius: 8px; background: #F3EBF7; color: #743393; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{ m.no }}</span><span><span style="display: block; font-size: 15px; font-weight: 600">{{ m.label }}</span><span style="display: block; margin-top: 3px; font-size: 12px; line-height: 1.5; color: #5B6275">{{ m.desc }}</span></span></button></sc-if>
 </sc-for>
-</ol>
 </div>
+</section>
 
-<div class="dc-pad" style="padding: 24px; display: flex; flex-direction: column; gap: 18px">
-<div>
-<h2 style="margin: 0; font-size: 20px; font-weight: 600">{{ cur.label }}</h2>
-<p style="margin: 4px 0 0; font-size: 14px; color: #5B6275">{{ cur.desc }}</p>
+<section aria-label="입력" style="background: #FFFFFF; border: 1px solid #ECE6F0; border-radius: 8px; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04), 0 8px 24px rgba(62, 26, 80, 0.05); padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px" class="dc-pad">
+
+<sc-if value="{{ mTopic }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label for="topicIn" style="font-size: 14px; font-weight: 600">어떤 이야기를 전하고 싶으신가요?</label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<input id="topicIn" type="text" placeholder="예: 슬픔 속에서도 기뻐할 수 있는 이유" style="flex: 1 1 320px; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; font: inherit; font-size: 15px; color: #2B2F3A; box-sizing: border-box">
+<button type="button" onClick="{{ make }}" style="height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">초안 만들기</button>
 </div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 12px; color: #687083">자주 쓰는 주제</span>
+<button type="button" style="min-height: 32px; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">기다림과 소망</button>
+<button type="button" style="min-height: 32px; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">용서와 화해</button>
+<button type="button" style="min-height: 32px; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">한 해를 돌아보며</button>
+</div>
+<p style="margin: 0; font-size: 12px; color: #687083">AI가 주제에 맞는 본문을 찾아 근거와 함께 초안을 만듭니다.</p>
+</div>
+</sc-if>
 
-<sc-if value="{{ s1 }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div style="border: 1px solid #E9E4EE; border-radius: 8px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
-<div><p style="margin: 0; font-size: 12px; color: #687083">이번 주일 성서정과 (RCL · B년)</p><p style="margin: 2px 0 0; font-size: 15px; font-weight: 600">대림절 셋째 주일 · 12월 13일</p></div>
+<sc-if value="{{ mVerse }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<label for="verseIn" style="font-size: 14px; font-weight: 600">설교할 본문을 넣어 주세요</label>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<input id="verseIn" type="text" value="사 61:1-3" placeholder="예: 사 61:1-3" style="flex: 1 1 320px; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; font: inherit; font-size: 15px; color: #2B2F3A; box-sizing: border-box">
+<button type="button" style="height: 48px; padding: 0 24px; border: 1px solid #743393; border-radius: 8px; background: #FFFFFF; color: #743393; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">주제 제안받기</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="font-size: 13px; font-weight: 600">이 본문에서 나올 수 있는 주제</span><span style="font-size: 11px; font-weight: 500; color: #9A5B00; background: #FEF3E0; padding: 2px 6px; border-radius: 8px">AI 제안</span><span style="font-size: 12px; color: #687083">최대 2개 선택</span></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px">
+<sc-for list="{{ topics }}" as="t" hint-placeholder-count="4">
+<sc-if value="{{ t.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ t.pick }}" style="display: flex; gap: 10px; text-align: left; padding: 14px; border: 1px solid #743393; border-radius: 8px; background: #F3EBF7; font: inherit; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; background: #743393; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></span><span><span style="display: block; font-size: 14px; font-weight: 600; color: #3E1A50">{{ t.title }}</span><span style="display: block; margin-top: 3px; font-size: 12px; line-height: 1.5; color: #5B6275">{{ t.why }}</span></span></button></sc-if>
+<sc-if value="{{ t.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ t.pick }}" style="display: flex; gap: 10px; text-align: left; padding: 14px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #B9AEC5; box-sizing: border-box"></span><span><span style="display: block; font-size: 14px; font-weight: 600; color: #2B2F3A">{{ t.title }}</span><span style="display: block; margin-top: 3px; font-size: 12px; line-height: 1.5; color: #5B6275">{{ t.why }}</span></span></button></sc-if>
+</sc-for>
+</div>
+</div>
+<button type="button" onClick="{{ make }}" style="align-self: flex-start; height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">선택한 주제로 초안 만들기</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ mLect }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px">
+<div><p style="margin: 0; font-size: 12px; color: #687083">이번 주일 성서정과 (RCL · B년)</p><p style="margin: 2px 0 0; font-size: 16px; font-weight: 600">대림절 셋째 주일 · 기쁨의 주일 · 12월 13일</p></div>
 <span style="font-size: 11px; font-weight: 500; color: #743393; background: #F3EBF7; padding: 3px 8px; border-radius: 8px">교회력</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px">
-<sc-for list="{{ readings }}" as="r" hint-placeholder-count="4">
-<sc-if value="{{ r.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ r.pick }}" style="text-align: left; min-height: 56px; padding: 10px 14px; border: 1px solid #743393; border-radius: 8px; background: #F3EBF7; font: inherit; cursor: pointer"><span style="display: block; font-size: 11px; color: #743393">{{ r.kind }}</span><span style="display: block; font-size: 14px; font-weight: 600; color: #3E1A50">{{ r.ref }}</span></button></sc-if>
-<sc-if value="{{ r.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ r.pick }}" style="text-align: left; min-height: 56px; padding: 10px 14px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; cursor: pointer"><span style="display: block; font-size: 11px; color: #687083">{{ r.kind }}</span><span style="display: block; font-size: 14px; font-weight: 500; color: #2B2F3A">{{ r.ref }}</span></button></sc-if>
-</sc-for>
+<button type="button" style="text-align: left; min-height: 56px; padding: 10px 14px; border: 1px solid #743393; border-radius: 8px; background: #F3EBF7; font: inherit; cursor: pointer"><span style="display: block; font-size: 11px; color: #743393">구약</span><span style="display: block; font-size: 14px; font-weight: 600; color: #3E1A50">사 61:1-4, 8-11</span></button>
+<button type="button" style="text-align: left; min-height: 56px; padding: 10px 14px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; cursor: pointer"><span style="display: block; font-size: 11px; color: #687083">시편</span><span style="display: block; font-size: 14px; font-weight: 500">시 126</span></button>
+<button type="button" style="text-align: left; min-height: 56px; padding: 10px 14px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; cursor: pointer"><span style="display: block; font-size: 11px; color: #687083">서신</span><span style="display: block; font-size: 14px; font-weight: 500">살전 5:16-24</span></button>
+<button type="button" style="text-align: left; min-height: 56px; padding: 10px 14px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; cursor: pointer"><span style="display: block; font-size: 11px; color: #687083">복음서</span><span style="display: block; font-size: 14px; font-weight: 500">요 1:6-8, 19-28</span></button>
 </div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 8px">
-<label for="passage" style="font-size: 12px; font-weight: 500; color: #5B6275">설교 본문</label>
-<input id="passage" type="text" value="{{ passage }}" onChange="{{ onPassage }}" placeholder="예: 롬 12:1-2" style="height: 44px; padding: 0 14px; border: 1px solid #DCD5E3; border-radius: 8px; font: inherit; font-size: 14px; color: #2B2F3A; box-sizing: border-box">
-</div>
-<div style="display: flex; gap: 12px; padding: 14px 16px; background: #FAF8FB; border-radius: 8px">
-<span style="flex: none; align-self: flex-start; font-size: 11px; font-weight: 500; color: #9A5B00; background: #FEF3E0; padding: 3px 8px; border-radius: 8px">AI 제안</span>
-<p style="margin: 0; font-size: 13px; line-height: 1.65">최근 설교에서 ‘깨어 기다림’과 ‘광야의 외침’을 다루셨습니다. 이번 주는 이사야 61장이나 데살로니가전서 5장으로 ‘기쁨’을 중심 주제로 잡으면 흐름이 이어집니다.</p>
-</div>
+<p style="margin: 0; font-size: 13px; color: #5B6275">지난 설교 기록(‘깨어 기다림’, ‘광야의 외침’)과 겹치지 않는 방향으로 초안을 만듭니다.</p>
+<button type="button" onClick="{{ make }}" style="align-self: flex-start; height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">이 본문으로 초안 만들기</button>
 </div>
 </sc-if>
 
-<sc-if value="{{ s5 }}" hint-placeholder-val="{{ false }}">
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
-<li style="border: 1px solid #E9E4EE; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-size: 11px; font-weight: 500; color: #743393; background: #F3EBF7; padding: 3px 8px; border-radius: 8px">역사 · 출처 있음</span><span style="font-size: 14px; font-weight: 600">웨슬리의 올더스게이트 체험 (1738년 5월 24일)</span></div><p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5B6275">“마음이 이상하게 뜨거워졌다”는 고백으로 알려진 회심 체험입니다. 출처: 웨슬리 일기</p></li>
-<li style="border: 1px solid #E9E4EE; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-size: 11px; font-weight: 500; color: #4B5263; background: #ECE7F0; padding: 3px 8px; border-radius: 8px">설교자 경험</span><span style="font-size: 14px; font-weight: 600">[우리 교회 공동체 이야기]</span></div><p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5B6275">AI가 자리만 잡아드립니다. 설교자가 직접 겪은 이야기를 채워 주세요.</p></li>
-<li style="border: 1px solid #E9E4EE; border-radius: 8px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-size: 11px; font-weight: 500; color: #9A5B00; background: #FEF3E0; padding: 3px 8px; border-radius: 8px">AI 창작 예화</span><span style="font-size: 14px; font-weight: 600">기다림 끝에 맞는 기쁨에 관한 짧은 이야기</span></div><p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5B6275">창작된 이야기입니다. 사용할 때는 실제 사건이 아님을 밝혀 주세요.</p></li>
-</ul>
+<sc-if value="{{ mEvent }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 600">어떤 절기·행사 설교인가요?</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #743393; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer">성탄절</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">송구영신</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">신년 주일</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">부활절</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">어버이주일</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">추수감사주일</button>
+<button type="button" style="min-height: 40px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">임직·창립 기념</button>
+</div>
+<label for="eventNote" style="font-size: 12px; font-weight: 500; color: #5B6275">회중 상황 (선택)</label>
+<input id="eventNote" type="text" placeholder="예: 올해 새로 등록한 가정이 많음, 어린이와 함께 드리는 예배" style="height: 44px; padding: 0 14px; border: 1px solid #DCD5E3; border-radius: 8px; font: inherit; font-size: 14px; box-sizing: border-box">
+<button type="button" onClick="{{ make }}" style="align-self: flex-start; height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">초안 만들기</button>
+</div>
 </sc-if>
 
-<sc-if value="{{ s6 }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ mMemo }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<label for="memoIn" style="font-size: 14px; font-weight: 600">묵상하며 적어 둔 메모를 그대로 붙여 넣으세요</label>
+<textarea id="memoIn" rows="5" placeholder="생각나는 대로 적은 문장, 떠오른 구절, 성도와 나눈 이야기 무엇이든 괜찮습니다" style="width: 100%; padding: 12px 14px; border: 1px solid #DCD5E3; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.6; box-sizing: border-box; resize: vertical"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>음성으로 말하기</button>
+<button type="button" style="display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"></path><path d="M14 3v4h4"></path></svg>지난 설교 원고 불러오기</button>
+</div>
+<button type="button" onClick="{{ make }}" style="align-self: flex-start; height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">설교 구조로 정리하기</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ mSeries }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
-<div style="border: 1px solid #E9E4EE; border-radius: 8px; padding: 14px 16px"><p style="margin: 0 0 6px; font-size: 12px; color: #687083">개인의 삶</p><p style="margin: 0; font-size: 14px; line-height: 1.6">이번 주, 기다림 속에서도 감사할 일 한 가지는 무엇인가요?</p></div>
-<div style="border: 1px solid #E9E4EE; border-radius: 8px; padding: 14px 16px"><p style="margin: 0 0 6px; font-size: 12px; color: #687083">가정과 관계</p><p style="margin: 0; font-size: 14px; line-height: 1.6">가까운 사람에게 기쁜 소식이 되어 줄 방법은 무엇인가요?</p></div>
-<div style="border: 1px solid #E9E4EE; border-radius: 8px; padding: 14px 16px"><p style="margin: 0 0 6px; font-size: 12px; color: #687083">교회와 이웃</p><p style="margin: 0; font-size: 14px; line-height: 1.6">공동체가 함께 위로를 전할 이웃은 누구인가요?</p></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="seriesBook" style="font-size: 12px; font-weight: 500; color: #5B6275">책 또는 주제</label><input id="seriesBook" type="text" value="빌립보서" style="height: 44px; padding: 0 14px; border: 1px solid #DCD5E3; border-radius: 8px; font: inherit; font-size: 14px; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="seriesWeeks" style="font-size: 12px; font-weight: 500; color: #5B6275">기간</label><select id="seriesWeeks" style="height: 44px; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; font: inherit; font-size: 14px; background: #FFFFFF"><option>4주</option><option>6주</option><option>8주</option><option>12주</option></select></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="seriesStart" style="font-size: 12px; font-weight: 500; color: #5B6275">시작 주일</label><input id="seriesStart" type="text" placeholder="예: 1월 첫 주일" style="height: 44px; padding: 0 14px; border: 1px solid #DCD5E3; border-radius: 8px; font: inherit; font-size: 14px; box-sizing: border-box"></div>
+</div>
+<button type="button" onClick="{{ make }}" style="align-self: flex-start; height: 48px; padding: 0 24px; border: 0; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">시리즈 계획 만들기</button>
 </div>
 </sc-if>
-
-<sc-if value="{{ s8 }}" hint-placeholder-val="{{ false }}">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px">
-<button type="button" style="text-align: left; padding: 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; cursor: pointer"><span style="display: block; font-size: 14px; font-weight: 600">소그룹 나눔 질문</span><span style="display: block; margin-top: 4px; font-size: 12px; color: #5B6275">설교 흐름에 맞춘 질문 5개</span></button>
-<button type="button" style="text-align: left; padding: 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; cursor: pointer"><span style="display: block; font-size: 14px; font-weight: 600">주보 요약</span><span style="display: block; margin-top: 4px; font-size: 12px; color: #5B6275">세 문단 이내 설교 요약</span></button>
-<button type="button" style="text-align: left; padding: 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; cursor: pointer"><span style="display: block; font-size: 14px; font-weight: 600">청소년·어린이용</span><span style="display: block; margin-top: 4px; font-size: 12px; color: #5B6275">쉬운 말로 다시 쓰기</span></button>
-<button type="button" style="text-align: left; padding: 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; cursor: pointer"><span style="display: block; font-size: 14px; font-weight: 600">말씀 카드</span><span style="display: block; margin-top: 4px; font-size: 12px; color: #5B6275">본문 한 구절과 묵상 한 줄</span></button>
-</div>
-</sc-if>
-
-<sc-if value="{{ sDraft }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; align-items: center; gap: 8px"><label for="draft" style="font-size: 12px; font-weight: 500; color: #5B6275">AI 초안</label><span style="font-size: 11px; font-weight: 500; color: #9A5B00; background: #FEF3E0; padding: 2px 6px; border-radius: 8px">AI 요약</span></div>
-<textarea id="draft" rows="7" placeholder="이 단계의 AI 초안이 여기에 표시됩니다. 자유롭게 고쳐 쓰세요." style="width: 100%; padding: 12px 14px; border: 1px solid #DCD5E3; border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.6; color: #2B2F3A; box-sizing: border-box; resize: vertical"></textarea>
-</div>
-</sc-if>
-</div>
-
-<div class="dc-pad" style="padding: 16px 24px; border-top: 1px solid #E9E4EE; background: #FAF8FB; display: flex; justify-content: space-between; gap: 12px; border-radius: 0 0 8px 8px">
-<button type="button" onClick="{{ prev }}" disabled="{{ isFirst }}" style="height: 44px; padding: 0 20px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; color: #2B2F3A; font: inherit; font-size: 14px; cursor: pointer">← 이전</button>
-<button type="button" onClick="{{ next }}" disabled="{{ isLast }}" style="height: 44px; padding: 0 24px; border: 0; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer">다음 →</button>
-</div>
 </section>
+
+<sc-if value="{{ showSeries }}" hint-placeholder-val="{{ false }}">
+<section aria-label="시리즈 계획" style="background: #FFFFFF; border: 1px solid #ECE6F0; border-radius: 8px; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04), 0 8px 24px rgba(62, 26, 80, 0.05)">
+<div class="dc-pad" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 18px 24px; border-bottom: 1px solid #E9E4EE">
+<div><p style="margin: 0; font-size: 12px; color: #687083">4주 시리즈</p><h2 style="margin: 2px 0 0; font-size: 20px; font-weight: 600">빌립보서 — 기쁨의 편지</h2></div>
+<span style="font-size: 11px; font-weight: 500; color: #9A5B00; background: #FEF3E0; padding: 3px 8px; border-radius: 8px">AI 초안</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0">
+<li class="dc-pad" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 16px 24px; border-bottom: 1px solid #F1EDF4"><span style="flex: none; width: 52px; font-size: 13px; font-weight: 600; color: #743393">1주</span><div style="flex: 1 1 240px"><p style="margin: 0; font-size: 15px; font-weight: 600">매인 중에도 전해지는 복음</p><p style="margin: 2px 0 0; font-size: 13px; color: #5B6275">빌립보서 1장</p></div><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #743393; border-radius: 8px; background: #FFFFFF; color: #743393; font: inherit; font-size: 13px; cursor: pointer">이 주 초안 만들기</button></li>
+<li class="dc-pad" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 16px 24px; border-bottom: 1px solid #F1EDF4"><span style="flex: none; width: 52px; font-size: 13px; font-weight: 600; color: #743393">2주</span><div style="flex: 1 1 240px"><p style="margin: 0; font-size: 15px; font-weight: 600">그리스도의 마음을 품으라</p><p style="margin: 2px 0 0; font-size: 13px; color: #5B6275">빌립보서 2장</p></div><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #743393; border-radius: 8px; background: #FFFFFF; color: #743393; font: inherit; font-size: 13px; cursor: pointer">이 주 초안 만들기</button></li>
+<li class="dc-pad" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 16px 24px; border-bottom: 1px solid #F1EDF4"><span style="flex: none; width: 52px; font-size: 13px; font-weight: 600; color: #743393">3주</span><div style="flex: 1 1 240px"><p style="margin: 0; font-size: 15px; font-weight: 600">푯대를 향하여 달려가는 삶</p><p style="margin: 2px 0 0; font-size: 13px; color: #5B6275">빌립보서 3장</p></div><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #743393; border-radius: 8px; background: #FFFFFF; color: #743393; font: inherit; font-size: 13px; cursor: pointer">이 주 초안 만들기</button></li>
+<li class="dc-pad" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 16px 24px"><span style="flex: none; width: 52px; font-size: 13px; font-weight: 600; color: #743393">4주</span><div style="flex: 1 1 240px"><p style="margin: 0; font-size: 15px; font-weight: 600">주 안에서 항상 기뻐하라</p><p style="margin: 2px 0 0; font-size: 13px; color: #5B6275">빌립보서 4장</p></div><button type="button" style="height: 36px; padding: 0 14px; border: 1px solid #743393; border-radius: 8px; background: #FFFFFF; color: #743393; font: inherit; font-size: 13px; cursor: pointer">이 주 초안 만들기</button></li>
+</ol>
+</section>
+</sc-if>
+
+<sc-if value="{{ showDraft }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<article aria-label="설교 초안" style="flex: 2 1 540px; min-width: 0; background: #FFFFFF; border: 1px solid #ECE6F0; border-radius: 8px; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04), 0 8px 24px rgba(62, 26, 80, 0.05)">
+<div class="dc-pad" style="padding: 20px 24px; border-bottom: 1px solid #E9E4EE; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 11px; font-weight: 500; color: #9A5B00; background: #FEF3E0; padding: 3px 8px; border-radius: 8px">AI 초안</span><span style="font-size: 12px; color: #687083">사 61:1-3 · 주제: 재 대신 화관 · 예상 약 20분</span></div>
+<h2 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.35">재 대신 화관을</h2>
+<p style="margin: 0; padding: 12px 14px; background: #F3EBF7; border-radius: 8px; font-size: 14px; line-height: 1.6; color: #3E1A50"><strong style="font-weight: 600">중심 메시지</strong> — 하나님은 우리의 슬픔을 외면하지 않으시고 기쁨으로 바꾸시는 분입니다.</p>
 </div>
 
-<aside style="flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<div style="background: #FFFFFF; border: 1px solid #ECE6F0; border-radius: 8px; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04), 0 8px 24px rgba(62, 26, 80, 0.05)">
-<h2 style="margin: 0; padding: 14px 18px; font-size: 14px; font-weight: 500; border-bottom: 1px solid #E9E4EE">나의 설교 기록</h2>
+<div class="dc-pad" style="padding: 20px 24px; display: flex; flex-direction: column; gap: 18px">
+<section><h3 style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #743393">서론</h3><p style="margin: 0; font-size: 15px; line-height: 1.8">대림절 셋째 주일은 ‘기쁨의 주일’입니다. 그러나 올해를 돌아보면 기뻐하기 어려운 자리에 있는 분들도 계십니다. 오늘 본문은 바로 그런 이들에게 주시는 말씀입니다.</p></section>
+<section><h3 style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #743393">1. 슬픔의 자리에 찾아오시는 하나님 (61:1)</h3><p style="margin: 0; font-size: 15px; line-height: 1.8">주의 영은 가난한 자, 마음이 상한 자, 포로 된 자에게 보내심을 받습니다. 하나님의 기쁜 소식은 가장 낮은 자리에서 먼저 시작됩니다.</p></section>
+<section><h3 style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #743393">2. 바꾸시는 은혜 — 재 대신 화관 (61:3)</h3><p style="margin: 0; font-size: 15px; line-height: 1.8">재는 애통의 표시였습니다. 하나님은 그 재를 걷어 내시고 화관을 씌우십니다. 슬픔을 없던 일로 만드시는 것이 아니라, 그 자리를 기쁨의 자리로 바꾸십니다.</p></section>
+<section><h3 style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #743393">3. 기쁨을 전하는 공동체 (61:4, 살전 5:16-18)</h3><p style="margin: 0; font-size: 15px; line-height: 1.8">회복을 경험한 사람들이 무너진 곳을 다시 세웁니다. 교회는 받은 위로를 이웃에게 흘려보내는 공동체입니다.</p></section>
+<section><h3 style="margin: 0 0 6px; font-size: 13px; font-weight: 600; color: #743393">결론</h3><p style="margin: 0; font-size: 15px; line-height: 1.8">성탄을 기다리는 이 주간, 우리의 재를 주님께 내어 드리고, 받은 기쁨을 한 사람에게 나누는 한 주가 되기를 바랍니다.</p></section>
+<div style="display: flex; gap: 12px; padding: 14px 16px; border: 1px dashed #DCD5E3; border-radius: 8px; background: #FAF8FB">
+<span style="flex: none; align-self: flex-start; font-size: 11px; font-weight: 500; color: #4B5263; background: #ECE7F0; padding: 3px 8px; border-radius: 8px">설교자 몫</span>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5B6275">2대지 뒤에 [우리 교회 공동체가 슬픔을 함께 지난 이야기]를 직접 넣어 주세요.</p>
+</div>
+</div>
+
+<div class="dc-pad" style="padding: 16px 24px; border-top: 1px solid #E9E4EE; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 500; color: #5B6275">한 번에 다듬기</span>
+<button type="button" style="min-height: 34px; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">더 짧게</button>
+<button type="button" style="min-height: 34px; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">더 쉽게</button>
+<button type="button" style="min-height: 34px; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">예화 넣기</button>
+<button type="button" style="min-height: 34px; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">적용 강화</button>
+<button type="button" style="min-height: 34px; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 12px; cursor: pointer">어린이와 함께</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" style="height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: #743393; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">전체 원고로 펼치기</button>
+<button type="button" style="height: 44px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">저장</button>
+<button type="button" style="height: 44px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">나눔 자료 만들기</button>
+<button type="button" style="height: 44px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">워드로 내보내기</button>
+</div>
+</div>
+</article>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<section style="background: #FFFFFF; border: 1px solid #ECE6F0; border-radius: 8px; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04), 0 8px 24px rgba(62, 26, 80, 0.05)">
+<h2 style="margin: 0; padding: 14px 18px; font-size: 15px; font-weight: 600; border-bottom: 1px solid #E9E4EE">초안의 근거</h2>
 <ul style="list-style: none; margin: 0; padding: 4px 0">
-<li style="padding: 12px 18px; border-bottom: 1px solid #F1EDF4"><p style="margin: 0; font-size: 13px; font-weight: 500">대림절 둘째 주일 · 막 1:1-8</p><p style="margin: 2px 0 0; font-size: 12px; color: #687083">12월 6일 · 광야의 외침</p></li>
-<li style="padding: 12px 18px"><p style="margin: 0; font-size: 13px; font-weight: 500">대림절 첫째 주일 · 막 13:24-37</p><p style="margin: 2px 0 0; font-size: 12px; color: #687083">11월 29일 · 깨어 기다림</p></li>
+<li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 18px; border-bottom: 1px solid #F1EDF4"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 500; color: #157A38; background: #E7F6EC; padding: 2px 6px; border-radius: 8px">본문</span><a href="{{ go.bible }}" style="font-size: 14px; font-weight: 600; text-decoration: none">사 61:1-3</a></div><p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5B6275">설교의 중심 본문</p></li>
+<li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 18px; border-bottom: 1px solid #F1EDF4"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 500; color: #157A38; background: #E7F6EC; padding: 2px 6px; border-radius: 8px">본문</span><a href="{{ go.bible }}" style="font-size: 14px; font-weight: 600; text-decoration: none">눅 4:18-19</a></div><p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5B6275">예수께서 나사렛 회당에서 이 본문을 읽으심</p></li>
+<li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 18px; border-bottom: 1px solid #F1EDF4"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 500; color: #157A38; background: #E7F6EC; padding: 2px 6px; border-radius: 8px">본문</span><a href="{{ go.bible }}" style="font-size: 14px; font-weight: 600; text-decoration: none">살전 5:16-18</a></div><p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5B6275">같은 주일 서신 본문 · 항상 기뻐하라</p></li>
+<li style="display: flex; flex-direction: column; gap: 4px; padding: 12px 18px"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 11px; font-weight: 500; color: #743393; background: #F3EBF7; padding: 2px 6px; border-radius: 8px">교회력</span><span style="font-size: 14px; font-weight: 600">기쁨의 주일 (Gaudete)</span></div><p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5B6275">대림절 셋째 주일의 전통적 주제</p></li>
 </ul>
-</div>
-<div role="note" style="display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; background: #FFFFFF; border: 1px solid #743393; border-radius: 8px">
-<svg aria-hidden="true" style="flex: none; color: #743393; margin-top: 1px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg>
-<p style="margin: 0; font-size: 13px; line-height: 1.65"><strong style="font-weight: 600; color: #743393">팁</strong> — 단계 이름을 누르면 바로 이동합니다. 각 단계의 AI 초안은 자유롭게 고칠 수 있습니다.</p>
-</div>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #ECE6F0; border-radius: 8px; box-shadow: 0 1px 2px rgba(62, 26, 80, 0.04), 0 8px 24px rgba(62, 26, 80, 0.05)">
+<h2 style="margin: 0; padding: 14px 18px; font-size: 15px; font-weight: 600; border-bottom: 1px solid #E9E4EE">설교자 가이드</h2>
+<ul style="list-style: none; margin: 0; padding: 6px 0">
+<li style="display: flex; gap: 10px; padding: 10px 18px; font-size: 13px; line-height: 1.6"><span style="flex: none; width: 56px; font-size: 11px; font-weight: 600; color: #743393">묵상</span>올해 우리 공동체가 지나온 ‘재’의 자리는 어디였나요?</li>
+<li style="display: flex; gap: 10px; padding: 10px 18px; font-size: 13px; line-height: 1.6"><span style="flex: none; width: 56px; font-size: 11px; font-weight: 600; color: #743393">보완</span>2대지에 설교자의 경험 예화를 하나 넣으면 전달력이 커집니다.</li>
+<li style="display: flex; gap: 10px; padding: 10px 18px; font-size: 13px; line-height: 1.6"><span style="flex: none; width: 56px; font-size: 11px; font-weight: 600; color: #9A5B00">주의</span>최근 상을 당한 성도가 있다면 슬픔을 서둘러 덮는 표현은 피해 주세요.</li>
+<li style="display: flex; gap: 10px; padding: 10px 18px; font-size: 13px; line-height: 1.6"><span style="flex: none; width: 56px; font-size: 11px; font-weight: 600; color: #743393">확인</span>본문 인용은 교회에서 쓰는 번역본으로 다시 확인해 주세요.</li>
+</ul>
+</section>
+
 <div role="note" style="display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px; background: #FFFFFF; border: 1px solid #F5A623; border-radius: 8px">
 <svg aria-hidden="true" style="flex: none; color: #B26A00; margin-top: 1px" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"></path><path d="M12 10v4M12 17h.01"></path></svg>
-<p style="margin: 0; font-size: 13px; line-height: 1.65"><strong style="font-weight: 600; color: #9A5B00">주의</strong> — AI 초안은 설교자의 기도와 연구로 완성해야 합니다. AI 창작 예화는 실제 사건처럼 쓰지 마세요.</p>
+<p style="margin: 0; font-size: 13px; line-height: 1.65"><strong style="font-weight: 600; color: #9A5B00">AI 초안입니다</strong> — 설교자의 기도와 묵상, 연구로 완성해 주세요.</p>
 </div>
 </aside>
-
 </div>
+</sc-if>
 
 <footer style="margin-top: 16px; border-top: 1px solid #E6E0EB; padding-top: 24px; display: flex; flex-wrap: wrap; gap: 24px 48px; font-size: 13px; color: #5B6275">
 <div><p style="margin: 0; font-weight: 600; color: #2B2F3A">감신 AI</p><p style="margin: 4px 0 0">경건·학문·실천</p></div>
@@ -215,41 +290,44 @@ a{color:#743393}a:hover{color:#5A2673}
 </nav>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":null,"default":false},"$preview":{"width":1440,"height":1180}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":null,"default":false},"$preview":{"width":1440,"height":2000}}'>
 class Component extends DCLogic {
 renderVals() {
 const s = this.state || {};
-const step = s.step || 1;
 const sfx = this.props.mobile ? 'Mobile' : '';
 const closed = !!s.navClosed;
-const defs = [
-['본문 선택', '교회력과 설교 기록을 참고해 본문을 정하세요'],
-['본문 연구', '원어, 배경, 주석을 정리한 AI 초안을 확인하세요'],
-['중심 메시지', '본문이 오늘 회중에게 전하는 한 문장을 다듬으세요'],
-['설교 개요', '서론·본론·결론의 흐름을 잡으세요'],
-['예화', '출처가 있는 예화와 설교자의 경험을 함께 고르세요'],
-['적용', '삶의 자리별 적용 질문을 정리하세요'],
-['원고 초안', '개요와 예화를 바탕으로 원고 초안을 받으세요'],
-['나눔 자료', '설교를 소그룹·주보·다음 세대용 자료로 바꾸세요']
+const mode = s.mode || 'verse';
+const picked = s.picked || [1];
+const modeDefs = [
+['topic', '주제로 시작', '한 줄 주제만 쓰면 본문·초안·근거·가이드까지'],
+['verse', '본문으로 시작', '구절을 넣으면 주제를 제안하고, 고른 주제로 초안'],
+['lect', '이번 주일 본문', '교회력·성서정과 본문으로 바로 시작'],
+['event', '절기·행사 설교', '성탄, 송구영신, 어버이주일 등 특별 예배'],
+['memo', '묵상 메모 정리', '메모·음성·지난 원고를 설교 구조로'],
+['series', '시리즈 설교 계획', '한 권의 책이나 주제를 여러 주로 나누기']
 ];
-const readings = [['구약', '사 61:1-4, 8-11'], ['시편', '시 126'], ['서신', '살전 5:16-24'], ['복음서', '요 1:6-8, 19-28']];
-const passage = s.passage == null ? '사 61:1-4, 8-11' : s.passage;
+const topicDefs = [
+['기쁜 소식은 낮은 곳에서', '61:1 · 가난한 자와 마음이 상한 자에게 먼저 오시는 하나님'],
+['재 대신 화관', '61:3 · 슬픔을 기쁨으로 바꾸시는 은혜'],
+['주의 은혜의 해', '61:2 · 회복과 자유의 선포 (레 25장 희년과 연결)'],
+['기름 부으심과 사명', '61:1 · 예수께서 이 본문으로 사역을 시작하심 (눅 4:18-19)']
+];
+const toggle = (i) => {
+const has = picked.indexOf(i) >= 0;
+let next = has ? picked.filter((x) => x !== i) : picked.concat([i]);
+if (next.length > 2) next = next.slice(1);
+this.setState({ picked: next });
+};
 return {
 go: { home: 'Main' + sfx + '.dc.html', bible: 'Bible' + sfx + '.dc.html', sermon: 'Sermon' + sfx + '.dc.html', pastoral: 'Pastoral' + sfx + '.dc.html', wesley: 'Wesley' + sfx + '.dc.html', research: 'Research' + sfx + '.dc.html', study: 'Study' + sfx + '.dc.html', menu: 'Menu' + sfx + '.dc.html' },
 navOpen: !closed,
 toggleNav: () => this.setState({ navClosed: !closed }),
-step: step,
-steps: defs.map((d, i) => ({ n: i + 1, label: d[0], done: i + 1 <= step, todo: i + 1 > step, cur: i + 1 === step, notCur: i + 1 !== step, pick: () => this.setState({ step: i + 1 }) })),
-cur: { label: defs[step - 1][0], desc: defs[step - 1][1] },
-s1: step === 1, s5: step === 5, s6: step === 6, s8: step === 8,
-sDraft: step === 2 || step === 3 || step === 4 || step === 7,
-readings: readings.map((r) => ({ kind: r[0], ref: r[1], on: passage === r[1], off: passage !== r[1], pick: () => this.setState({ passage: r[1] }) })),
-passage: passage,
-onPassage: (e) => this.setState({ passage: e.target.value }),
-isFirst: step === 1,
-isLast: step === 8,
-prev: () => this.setState({ step: Math.max(1, step - 1) }),
-next: () => this.setState({ step: Math.min(8, step + 1) })
+modes: modeDefs.map((m, i) => ({ no: i + 1, label: m[1], desc: m[2], on: mode === m[0], off: mode !== m[0], pick: () => this.setState({ mode: m[0] }) })),
+mTopic: mode === 'topic', mVerse: mode === 'verse', mLect: mode === 'lect', mEvent: mode === 'event', mMemo: mode === 'memo', mSeries: mode === 'series',
+topics: topicDefs.map((t, i) => ({ title: t[0], why: t[1], on: picked.indexOf(i) >= 0, off: picked.indexOf(i) < 0, pick: () => toggle(i) })),
+showSeries: mode === 'series',
+showDraft: mode !== 'series',
+make: () => this.setState({ made: true })
 };
 }
 }
