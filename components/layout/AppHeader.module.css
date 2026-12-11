@@ -23,6 +23,7 @@
 .logo {
   display: flex;
   align-items: center;
+  width: 36px;
   height: 36px;
 }
 
@@ -106,6 +107,7 @@
 }
 
 .mobileLogoImg {
+  width: 26px;
   height: 26px;
 }
 
