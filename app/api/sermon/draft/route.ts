@@ -42,23 +42,31 @@ function buildPrompt(body: DraftRequest): string {
     guide: ["Guidance 1", "Guidance 2"]
   };
 
-  const basePrompt = `Return ONLY this JSON (no other text):
-${JSON.stringify(example, null, 2)}`;
+  const jsonStr = JSON.stringify(example, null, 2);
 
-  let desc = "";
+  let task = "";
   if (mode === "topic") {
-    desc = `Topic: ${topic}\n\nSelect appropriate Bible passage and create sermon.`;
+    task = `Topic: ${topic}`;
   } else if (mode === "verse") {
-    desc = `Passage: ${passage}\nTopics: ${topics?.join(", ") || "none"}\n\nCreate sermon outline.`;
+    task = `Passage: ${passage}\nTopics: ${topics?.join(", ") || "none"}`;
   } else if (mode === "lect") {
-    desc = `Lectionary passage: ${passage}\n\nCreate sermon outline.`;
+    task = `Lectionary: ${passage}`;
   } else if (mode === "event") {
-    desc = `Festival: ${event}${congregationNote ? `\nContext: ${congregationNote}` : ""}\n\nCreate sermon outline.`;
+    task = `Festival: ${event}${congregationNote ? `\nContext: ${congregationNote}` : ""}`;
   } else if (mode === "memo") {
-    desc = `Memo:\n${memo}\n\nStructure into sermon (intro-3points-conclusion).`;
+    task = `Memo:\n${memo}`;
   }
 
-  return `${desc}\n\n${basePrompt}`;
+  return `YOU MUST RETURN ONLY VALID JSON. NO OTHER TEXT.
+
+Fill in this JSON object based on the task below:
+
+${jsonStr}
+
+TASK:
+${task}
+
+RESPONSE (JSON ONLY):`;
 }
 
 export async function POST(request: NextRequest) {
