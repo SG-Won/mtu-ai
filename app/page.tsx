@@ -102,14 +102,16 @@ export default function Home() {
         <svg
           className={styles.decorativeSvg}
           aria-hidden="true"
-          viewBox="0 0 226.91709 50.4842"
+          viewBox="0 0 50.4842 50.4842"
           fill="none"
-          preserveAspectRatio="xMinYMin slice"
         >
-          {/* Circular elements from logo - left side only */}
-          <circle cx="25.2423" cy="25.2434" r="25.2408" stroke="currentColor" strokeWidth="2" opacity="0.25" />
-          <circle cx="25.2423" cy="25.2423" r="24.0655" stroke="currentColor" strokeWidth="2" opacity="0.2" />
-          <circle cx="25.2423" cy="25.2423" r="18" fill="currentColor" opacity="0.12" />
+          {/* Circular elements from logo - full circular part */}
+          <circle cx="25.2423" cy="25.2434" r="25.2408" stroke="currentColor" strokeWidth="1.2" opacity="0.35" />
+          <circle cx="25.2423" cy="25.2423" r="20" stroke="currentColor" strokeWidth="1.2" opacity="0.3" />
+          <circle cx="25.2423" cy="25.2423" r="14.5" stroke="currentColor" strokeWidth="1.2" opacity="0.25" />
+          <circle cx="25.2423" cy="25.2423" r="9" stroke="currentColor" strokeWidth="1.2" opacity="0.2" />
+          {/* Center cross element */}
+          <path d="M25.2423 15 v20.2423 M15 25.2423 h20.2423" stroke="currentColor" strokeWidth="0.8" opacity="0.2" strokeLinecap="round" />
         </svg>
 
         <div className={styles.heroContent}>
