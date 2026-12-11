@@ -98,20 +98,20 @@ export default function Home() {
     <div className={styles.container}>
       {/* Hero Banner */}
       <section className={styles.heroBanner}>
-        {/* Logo Circular Decoration */}
+        {/* Logo Circular Decoration - Full Logo Design */}
         <svg
           className={styles.decorativeSvg}
           aria-hidden="true"
           viewBox="0 0 50.4842 50.4842"
           fill="none"
+          style={{ opacity: 0.25 }}
         >
-          {/* Circular elements from logo - full circular part */}
-          <circle cx="25.2423" cy="25.2434" r="25.2408" stroke="currentColor" strokeWidth="1.2" opacity="0.35" />
-          <circle cx="25.2423" cy="25.2423" r="20" stroke="currentColor" strokeWidth="1.2" opacity="0.3" />
-          <circle cx="25.2423" cy="25.2423" r="14.5" stroke="currentColor" strokeWidth="1.2" opacity="0.25" />
-          <circle cx="25.2423" cy="25.2423" r="9" stroke="currentColor" strokeWidth="1.2" opacity="0.2" />
-          {/* Center cross element */}
-          <path d="M25.2423 15 v20.2423 M15 25.2423 h20.2423" stroke="currentColor" strokeWidth="0.8" opacity="0.2" strokeLinecap="round" />
+          <g>
+            <path style={{ fill: "currentColor" }} d="M25.2423,50.4842c13.9393,0,25.2408-11.3,25.2408-25.2408,0-13.9417-11.3015-25.2434-25.2408-25.2434C11.3006,0,0,11.3017,0,25.2434,0,39.1842,11.3006,50.4842,25.2423,50.4842Z"></path>
+            <path style={{ fill: "currentColor" }} d="M25.2423,49.3089c13.2891,0,24.0655-10.7722,24.0655-24.0686,0-13.29-10.7764-24.0648-24.0655-24.0648-13.29,0-24.0685,10.7748-24.0685,24.0648C1.1738,38.5367,11.9523,49.3089,25.2423,49.3089Z"></path>
+            <circle cx="25.2423" cy="25.2434" r="25.2408" stroke="currentColor" strokeWidth="0.5" opacity="0.4" />
+            <circle cx="25.2423" cy="25.2423" r="20" stroke="currentColor" strokeWidth="0.5" opacity="0.3" />
+          </g>
         </svg>
 
         <div className={styles.heroContent}>
