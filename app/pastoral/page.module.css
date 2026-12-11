@@ -290,9 +290,18 @@
 }
 
 .actionButtonSecondary {
+  height: 40px;
+  padding: 0 16px;
   border: 1px solid var(--color-input-border);
   background: var(--color-surface);
   color: var(--color-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
 }
 
 .actionButtonSecondaryDisabled {
