@@ -9,6 +9,9 @@ const exampleQuestions = [
   "웨슬리가 말한 성화란?",
   "은총의 수단은 무엇인가?",
   "그리스도인의 완전이란?",
+  "칭의와 성화의 차이는?",
+  "예정설에 대한 웨슬리의 입장은?",
+  "현재의 은총이란 무엇인가?",
 ];
 
 export default function WesleyPage() {
