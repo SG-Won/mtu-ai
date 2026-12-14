@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Copy, RefreshCw, Loader2, AlertCircle } from "lucide-react";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { Notice } from "@/components/ui/Notice";
@@ -26,6 +26,7 @@ export default function PastoralPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const isInitialMount = useRef(true);
 
   const current = situations.find((s) => s.id === selectedSituation)!;
 
@@ -56,6 +57,10 @@ export default function PastoralPage() {
   };
 
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
     generatePrayer();
   }, [selectedSituation, selectedTone]);
 
