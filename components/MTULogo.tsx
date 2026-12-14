@@ -18,9 +18,6 @@ export function MTULogo({ size = "medium", className = "" }: MTULogoProps) {
         alt="감신 AI 로고"
         fill
         className={styles.logoImage}
-        style={{
-          filter: 'hue-rotate(280deg) saturate(2) brightness(0.6)'
-        }}
         priority
       />
     </div>
