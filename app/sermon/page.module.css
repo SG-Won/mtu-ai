@@ -792,4 +792,13 @@
 	.modeButtonLabel {
 		margin: 0;
 	}
+
+	/* Prevent auto-zoom on input focus */
+	.inputField {
+		font-size: 16px;
+	}
+
+	.inputTextarea {
+		font-size: 16px;
+	}
 }
