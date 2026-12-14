@@ -39,7 +39,7 @@ const modes: Array<{ id: Mode; no: number; label: string; desc: string }> = [
 ];
 
 export default function SermonPage() {
-  const [mode, setMode] = useState<Mode>("verse");
+  const [mode, setMode] = useState<Mode>("topic");
   const [showResults, setShowResults] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
