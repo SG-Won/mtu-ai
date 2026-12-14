@@ -84,14 +84,15 @@ main {
   }
 
   .layout-content {
-    flex: none;
-    min-height: auto;
+    flex: 1;
+    min-height: 0;
   }
 
   main {
     padding: var(--spacing-lg) var(--spacing-xl);
     overflow-y: visible;
-    flex: none;
+    flex: 1;
+    min-width: 0;
   }
 
   .main-content-wrapper {
