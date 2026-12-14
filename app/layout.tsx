@@ -80,10 +80,11 @@ export default function RootLayout({ children }: LayoutProps) {
               <div className="main-content-wrapper">
                 {children}
               </div>
-              {/* Footer - inside main for scrolling */}
-              <AppFooter />
             </main>
           </div>
+
+          {/* Footer - scrolls with content on mobile, fixed below on desktop */}
+          <AppFooter />
         </div>
 
         {/* Mobile Tab Bar - fixed at bottom */}

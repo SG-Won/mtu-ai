@@ -43,6 +43,7 @@ body {
   flex-direction: column;
   flex: 1;
   min-height: 0;
+  overflow-y: hidden;
 }
 
 /* Sidebar + Content Row */
@@ -78,9 +79,13 @@ main {
 }
 
 @media (max-width: 767px) {
+  .layout-wrapper {
+    overflow-y: auto;
+  }
+
   main {
     padding: var(--spacing-lg) var(--spacing-xl);
-    overflow-y: auto;
+    overflow-y: visible;
   }
 
   .main-content-wrapper {
