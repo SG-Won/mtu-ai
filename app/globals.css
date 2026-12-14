@@ -26,7 +26,39 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Layout Structure */
+html, body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main layout wrapper */
+.layout-wrapper {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Main content area */
+main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  overflow-y: auto;
+}
+
 /* Content width constraints */
+.main-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  width: 100%;
+}
+
 @media (min-width: 768px) {
   .main-content-wrapper {
     max-width: 1120px;
@@ -35,6 +67,10 @@ body {
 }
 
 @media (max-width: 767px) {
+  main {
+    padding: var(--spacing-lg) var(--spacing-xl);
+  }
+
   .main-content-wrapper {
     max-width: 100%;
     width: 100%;

@@ -61,52 +61,21 @@ export default function RootLayout({ children }: LayoutProps) {
             body {
               padding-bottom: 56px;
             }
-            main {
-              padding: ${theme.spacing.lg} ${theme.spacing.xl} !important;
-            }
           }
         `}</style>
       </head>
-      <body
-        style={{
-          minHeight: "100vh",
-          background: theme.colors.background,
-          margin: 0,
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
+      <body style={{ background: theme.colors.background, margin: 0 }}>
         {/* Header */}
         <AppHeader />
 
         {/* Main Layout */}
-        <div
-          style={{
-            display: "flex",
-            flex: 1,
-            minHeight: 0,
-          }}
-        >
+        <div className="layout-wrapper">
           {/* Sidebar (desktop/tablet) */}
           <SideNav />
 
           {/* Main Content */}
-          <main
-            style={{
-              flex: 1,
-              minWidth: 0,
-              padding: `${theme.spacing["2xl"]} ${theme.spacing.xl}`,
-              overflowY: "auto",
-            }}
-          >
-            <div
-              className="main-content-wrapper"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                gap: theme.spacing.xl,
-              }}
-            >
+          <main>
+            <div className="main-content-wrapper">
               {children}
             </div>
           </main>
