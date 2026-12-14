@@ -321,12 +321,16 @@
 		padding: 30px 0px;
 	}
 	.heroBanner {
-		padding: 45px 25px;
+		padding: 45px 25px 30px 25px;
 	}
 	.heroTitle {
 		font-size: 40px;
+		margin: 5px 0 10px 0;
 	}
 	.heroContent {
 		gap: 10px;
+	}
+	.heroButtons {
+ 		margin-top: 13px;
 	}
 }
