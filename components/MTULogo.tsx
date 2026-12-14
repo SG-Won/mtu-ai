@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import styles from "./MTULogo.module.css";
 
 interface MTULogoProps {
@@ -10,29 +10,16 @@ interface MTULogoProps {
 
 export function MTULogo({ size = "medium", className = "" }: MTULogoProps) {
   const sizeClass = styles[size] || styles.medium;
-  const [svgContent, setSvgContent] = useState<string>('');
-
-  useEffect(() => {
-    fetch('/mtu-logo.svg')
-      .then(res => res.text())
-      .then(content => {
-        // Remove XML declaration if present
-        const cleanContent = content.replace(/<\?xml[^?]*\?>/, '');
-        setSvgContent(cleanContent);
-      })
-      .catch(err => console.error('Failed to load SVG:', err));
-  }, []);
-
-  if (!svgContent) {
-    return <div className={`${styles.logo} ${sizeClass} ${className}`} />;
-  }
 
   return (
-    <div
-      className={`${styles.logo} ${sizeClass} ${className}`}
-      dangerouslySetInnerHTML={{ __html: svgContent }}
-      role="img"
-      aria-label="감신 AI 로고"
-    />
+    <div className={`${styles.logo} ${sizeClass} ${className}`}>
+      <Image
+        src="/mtu-logo-full.png"
+        alt="감신 AI 로고"
+        fill
+        className={styles.logoImage}
+        priority
+      />
+    </div>
   );
 }

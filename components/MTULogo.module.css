@@ -1,16 +1,26 @@
 .logo {
-  height: auto;
+  position: relative;
   display: block;
+  height: auto;
 }
 
 .small {
   width: 90px;
+  height: 50px;
 }
 
 .medium {
   width: 180px;
+  height: auto;
 }
 
 .large {
   width: 220px;
+  height: auto;
+}
+
+.logoImage {
+  object-fit: contain;
+  object-position: left center;
+  filter: hue-rotate(260deg) saturate(1.2) brightness(0.9);
 }
