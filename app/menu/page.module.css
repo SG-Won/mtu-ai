@@ -110,3 +110,9 @@
   margin-bottom: var(--spacing-sm);
   font-weight: 600;
 }
+
+@media (max-width: 767px) {
+	.content {
+		padding: 30px 0px;
+	}
+}

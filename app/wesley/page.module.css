@@ -215,3 +215,9 @@
 .infoBold {
   font-weight: 600;
 }
+
+@media (max-width: 767px) {
+	.contentWrapper{
+		padding: 30px 0px;
+	}
+}

@@ -326,3 +326,9 @@
 .refreshIcon.spinning {
   animation: spin 1s linear infinite;
 }
+
+@media (max-width: 767px) {
+	.contentWrapper{
+		padding: 30px 0px;
+	}
+}

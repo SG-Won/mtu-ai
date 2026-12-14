@@ -772,3 +772,8 @@
 .modalListItem {
   margin-bottom: 6px;
 }
+@media (max-width: 767px) {
+	.contentWrapper{
+		padding: 30px 0px;
+	}
+}
