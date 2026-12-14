@@ -5,17 +5,16 @@
   border-top: 1px solid var(--color-border);
   width: 100%;
   box-sizing: border-box;
-  margin-left: calc(-1 * var(--spacing-xl));
-  margin-right: calc(-1 * var(--spacing-xl));
-  margin-bottom: 0;
 }
 
 @media (max-width: 767px) {
   .footer {
-    margin-left: calc(-1 * var(--spacing-xl));
-    margin-right: calc(-1 * var(--spacing-xl));
+    width: 100vw;
+    position: relative;
+    left: calc(-1 * var(--spacing-xl));
     padding-left: var(--spacing-xl);
     padding-right: var(--spacing-xl);
+    box-sizing: border-box;
   }
 }
 
