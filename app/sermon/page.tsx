@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ChevronRight, AlertCircle, Loader2, CheckCircle2 } from "lucide-react";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { theme } from "@/lib/theme";
@@ -39,6 +39,8 @@ const modes: Array<{ id: Mode; no: number; label: string; desc: string }> = [
 ];
 
 export default function SermonPage() {
+  const inputPanelRef = useRef<HTMLDivElement>(null);
+
   const [mode, setMode] = useState<Mode>("topic");
   const [showResults, setShowResults] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -335,6 +337,12 @@ export default function SermonPage() {
                 onClick={() => {
                   setMode(m.id);
                   setShowResults(false);
+                  // 모바일에서 입력창으로 스크롤
+                  if (window.innerWidth <= 767 && inputPanelRef.current) {
+                    setTimeout(() => {
+                      inputPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 100);
+                  }
                 }}
                 className={`${styles.modeButton} ${mode === m.id ? styles.modeButtonActive : ""}`}
                 onMouseEnter={(e) => {
@@ -363,7 +371,7 @@ export default function SermonPage() {
         </section>
 
         {/* 2. 입력 패널 */}
-        <section className={styles.inputPanel}>
+        <section className={styles.inputPanel} ref={inputPanelRef}>
           {/* topic 모드 */}
           {mode === "topic" && (
             <div style={{ display: "flex", flexDirection: "column", gap: theme.spacing.md }}>
