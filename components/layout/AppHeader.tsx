@@ -29,8 +29,7 @@ export function AppHeader() {
         </Link>
         <div className={styles.divider} />
         <Link href="/" className={styles.titleLink}>
-          <div className={styles.brandName}>감신 AI</div>
-          <div className={styles.brandSubtitle}>목회·연구 도우미</div>
+          <div className={styles.brandName}>목회·연구 도우미</div>
         </Link>
       </div>
 
