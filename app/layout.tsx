@@ -57,6 +57,11 @@ export default function RootLayout({ children }: LayoutProps) {
           button {
             font-family: inherit;
           }
+          @media (max-width: 767px) {
+            body {
+              padding-bottom: 56px;
+            }
+          }
         `}</style>
       </head>
       <body style={{ background: theme.colors.background, margin: 0 }}>
@@ -73,13 +78,13 @@ export default function RootLayout({ children }: LayoutProps) {
             <div className="main-content-wrapper">
               {children}
             </div>
-            {/* Mobile Tab Bar - moves with content on mobile */}
-            <MobileTabBar />
+            {/* Footer - moves with content on mobile */}
+            <AppFooter />
           </main>
         </div>
 
-        {/* Footer */}
-        <AppFooter />
+        {/* Mobile Tab Bar - fixed at bottom */}
+        <MobileTabBar />
       </body>
     </html>
   );
