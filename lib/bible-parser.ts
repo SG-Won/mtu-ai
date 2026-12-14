@@ -98,9 +98,10 @@ export function normalizeBibleReference(input: string): string {
 
   // 3. "장" "절" 문자를 먼저 제거 (풀네임 변환 전에)
   // "요한복음 3장 16절" → "요한복음 3 16"
-  normalized = normalized.replace(/(\d+)장\s+(\d+)절/g, "$1 $2");
-  normalized = normalized.replace(/(\d+)장/g, "$1");
-  normalized = normalized.replace(/(\d+)절/g, "$1");
+  // 띄어쓰기 없는 경우도 처리: "요한복음3장16절" → "요한복음 3 16"
+  normalized = normalized.replace(/(\d+)\s*장\s*(\d+)\s*절/g, "$1 $2");
+  normalized = normalized.replace(/(\d+)\s*장/g, "$1");
+  normalized = normalized.replace(/(\d+)\s*절/g, "$1");
 
   // 4. 풀네임을 약어로 변환 (순서 중요: 긴 이름부터)
   // 풀네임을 길이 순으로 정렬해서 변환 (예: "요한복음" 먼저, 그 다음 "요")
@@ -110,16 +111,18 @@ export function normalizeBibleReference(input: string): string {
 
   for (const [fullName, abbr] of sortedMappings) {
     // "요한복음 3 16" → "요 3 16"
+    // 풀네임 뒤 띄어쓰기 없는 경우도 처리
     normalized = normalized.replace(
       new RegExp(`${fullName}\\s*`, "g"),
       `${abbr} `
     );
   }
 
-  // 5. 숫자 사이의 공백을 콜론으로 변환
+  // 5. 숫자 사이의 공백/대시를 콜론으로 변환 (모든 띄어쓰기 조합 허용)
   // "요 3 16" → "요 3:16"
   // "요 3-16" → "요 3:16"
-  // 패턴: 약어 + 공백(들) + 숫자 + 공백/대시 + 숫자
+  // "요  3  16" (여러 공백) → "요 3:16"
+  // "요 3- 16" (불규칙 띄어쓰기) → "요 3:16"
   normalized = normalized.replace(/([가-힣a-zA-Z]{1,3})\s+(\d+)\s+(\d+)/g, "$1 $2:$3");
   normalized = normalized.replace(/([가-힣a-zA-Z]{1,3})\s+(\d+)\s*[-]\s*(\d+)/g, "$1 $2:$3");
   normalized = normalized.replace(/([가-힣a-zA-Z]{1,3})\s+(\d+)\s*[:]\s*(\d+)/g, "$1 $2:$3");
