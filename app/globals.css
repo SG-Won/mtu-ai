@@ -75,13 +75,9 @@ main {
 }
 
 @media (max-width: 767px) {
-  .layout-wrapper {
-    overflow-y: auto;
-  }
-
   main {
     padding: var(--spacing-lg) var(--spacing-xl);
-    overflow-y: visible;
+    overflow-y: auto;
   }
 
   .main-content-wrapper {
