@@ -6,6 +6,7 @@
 }
 
 .contentWrapper {
+  padding: var(--spacing-2xl);
   display: flex;
   flex-direction: column;
   gap: var(--spacing-xl);
