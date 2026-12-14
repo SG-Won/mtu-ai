@@ -70,17 +70,21 @@ export default function RootLayout({ children }: LayoutProps) {
 
         {/* Main Layout */}
         <div className="layout-wrapper">
-          {/* Sidebar (desktop/tablet) */}
-          <SideNav />
+          {/* Sidebar + Content Row */}
+          <div className="layout-content">
+            {/* Sidebar (desktop/tablet) */}
+            <SideNav />
 
-          {/* Main Content */}
-          <main>
-            <div className="main-content-wrapper">
-              {children}
-            </div>
-            {/* Footer - moves with content on mobile */}
-            <AppFooter />
-          </main>
+            {/* Main Content */}
+            <main>
+              <div className="main-content-wrapper">
+                {children}
+              </div>
+            </main>
+          </div>
+
+          {/* Footer - full width, scrolls with content on mobile */}
+          <AppFooter />
         </div>
 
         {/* Mobile Tab Bar - fixed at bottom */}

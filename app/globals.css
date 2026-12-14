@@ -39,8 +39,17 @@ body {
 /* Main layout wrapper */
 .layout-wrapper {
   display: flex;
+  flex-direction: column;
   flex: 1;
   min-height: 0;
+}
+
+/* Sidebar + Content Row */
+.layout-content {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 /* Main content area */
