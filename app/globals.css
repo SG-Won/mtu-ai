@@ -108,6 +108,7 @@ main {
     max-width: 100%;
     width: 100%;
     margin: 0;
+    padding-bottom: 30px;
   }
 
   /* Mobile footer visibility */
