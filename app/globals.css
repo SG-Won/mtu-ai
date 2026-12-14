@@ -49,7 +49,6 @@ body {
   display: flex;
   flex: 1;
   min-height: 0;
-  overflow-y: auto;
 }
 
 /* Main content area */
@@ -76,8 +75,13 @@ main {
 }
 
 @media (max-width: 767px) {
+  .layout-wrapper {
+    overflow-y: auto;
+  }
+
   main {
     padding: var(--spacing-lg) var(--spacing-xl);
+    overflow-y: visible;
   }
 
   .main-content-wrapper {
