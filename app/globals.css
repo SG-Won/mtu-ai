@@ -46,6 +46,15 @@ body {
   overflow-y: hidden;
 }
 
+/* Footer visibility control */
+.footer-mobile-only {
+  display: none;
+}
+
+.footer-desktop-only {
+  display: flex;
+}
+
 /* Sidebar + Content Row */
 .layout-content {
   display: flex;
@@ -99,6 +108,14 @@ main {
     max-width: 100%;
     width: 100%;
     margin: 0;
-    margin-bottom: 30px;
+  }
+
+  /* Mobile footer visibility */
+  .footer-mobile-only {
+    display: flex;
+  }
+
+  .footer-desktop-only {
+    display: none;
   }
 }
