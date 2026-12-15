@@ -133,6 +133,24 @@ export default function WesleyPage() {
         </button>
       </div>
 
+      {/* Response */}
+      {response && (
+        <div ref={responseRef} className={styles.responseCard}>
+          <h3 className={styles.responseTitle}>답변</h3>
+          <div className={`${styles.responseContent} ${styles.markdown}`}>
+            <ReactMarkdown>{response}</ReactMarkdown>
+          </div>
+
+          {cacheStats && (
+            <div className={styles.cacheStats}>
+              <span className={styles.cacheStatsMonospace}>
+                💾 캐시 읽기: {cacheStats.read.toLocaleString()} tokens
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Example Questions */}
       <div className={styles.examplesCard}>
         <h3 className={styles.examplesTitle}>
@@ -161,24 +179,6 @@ export default function WesleyPage() {
           ))}
         </div>
       </div>
-
-      {/* Response */}
-      {response && (
-        <div ref={responseRef} className={styles.responseCard}>
-          <h3 className={styles.responseTitle}>답변</h3>
-          <div className={`${styles.responseContent} ${styles.markdown}`}>
-            <ReactMarkdown>{response}</ReactMarkdown>
-          </div>
-
-          {cacheStats && (
-            <div className={styles.cacheStats}>
-              <span className={styles.cacheStatsMonospace}>
-                💾 캐시 읽기: {cacheStats.read.toLocaleString()} tokens
-              </span>
-            </div>
-          )}
-        </div>
-      )}
 
       {!response && !loading && (
         <div className={styles.emptyState}>
