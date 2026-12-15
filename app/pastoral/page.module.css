@@ -61,8 +61,8 @@
 
 .scenarioButtonActive {
   border-color: var(--color-primary);
-  background: var(--color-primary-tint);
-  color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
 }
 
 .scenarioButtonName {
