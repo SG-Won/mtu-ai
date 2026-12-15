@@ -3,9 +3,9 @@ import { client, MODEL_ID } from "@/lib/claude";
 
 // Sample Wesley sermon content (placeholder)
 const WESLEY_CONTENT = `
-존 웨슬리 표준설교
+존 웨슬리 표준설교 및 고급 신학 자료
 
-1. 성화(Sanctification)에 관하여
+1. 선행은총(Prevenient Grace)
 웨슬리는 성화를 그리스도인이 거듭난 후에 성령의 사역을 통해 점진적으로 거룩해지는 과정으로 이해했습니다.
 성화는 순간적인 사건이 아닌 평생의 과정이며, 완전한 성화는 이 땅에서 완성되지 않습니다.
 
