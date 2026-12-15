@@ -47,7 +47,6 @@ export default function PastoralPage() {
   const [screen, setScreen] = useState<Screen>("home");
   const [selectedScenario, setSelectedScenario] = useState<ScenarioId>("hospital");
   const [situationInput, setSituationInput] = useState(scenarios[0].defaultPrompt);
-  const [currentTab, setCurrentTab] = useState(0);
   const [draftText, setDraftText] = useState(scenarios[0].draft);
   const [pastoralCard, setPastoralCard] = useState<Array<{ id: string; title: string; content: string }>>([]);
   const [copied, setCopied] = useState(false);
@@ -56,7 +55,6 @@ export default function PastoralPage() {
   const [error, setError] = useState("");
 
   const scenario = scenarios.find(s => s.id === selectedScenario)!;
-  const tabs = ["목양 가이드", "성경 말씀", "신학적 근거", "기도·연구 초안", "후속 돌봄"];
 
   const handleScenarioSelect = (id: ScenarioId) => {
     setSelectedScenario(id);
@@ -75,7 +73,6 @@ export default function PastoralPage() {
   const handleStartWorkspace = async () => {
     if (situationInput.trim()) {
       setScreen("workspace");
-      setCurrentTab(0);
       setLoading(true);
       setError("");
 
@@ -132,32 +129,11 @@ export default function PastoralPage() {
     }
   };
 
-  const handleAddToCard = () => {
-    const tabTitle = tabs[currentTab];
-    let content = "";
-
-    switch (currentTab) {
-      case 0:
-        content = `목회적 접근: ${scenario.guide.approach}\n대화 질문: ${scenario.guide.question}\n피해야 할 표현: ${scenario.guide.avoid}`;
-        break;
-      case 1:
-        content = scenario.bible.map(b => `${b.ref} - ${b.why}`).join("\n");
-        break;
-      case 2:
-        content = `${scenario.theology.title}\n${scenario.theology.description}`;
-        break;
-      case 3:
-        content = draftText;
-        break;
-      case 4:
-        content = scenario.follow;
-        break;
-    }
-
+  const handleAddToCard = (title: string, content: string) => {
     if (content) {
       setPastoralCard([...pastoralCard, {
         id: `${Date.now()}`,
-        title: `${scenario.name} - ${tabTitle}`,
+        title: `${scenario.name} - ${title}`,
         content
       }]);
     }
@@ -177,13 +153,6 @@ export default function PastoralPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleTabChange = (direction: "prev" | "next") => {
-    if (direction === "prev" && currentTab > 0) {
-      setCurrentTab(currentTab - 1);
-    } else if (direction === "next") {
-      setCurrentTab((currentTab + 1) % tabs.length);
-    }
-  };
 
   if (screen === "home") {
     return (
@@ -258,162 +227,113 @@ export default function PastoralPage() {
           </div>
           <button
             className={styles.inputButton}
-            onClick={() => { setScreen("home"); setCurrentTab(0); setPastoralCard([]); }}
+            onClick={() => { setScreen("home"); setPastoralCard([]); }}
           >
             ← 다른 상황 선택
           </button>
         </section>
 
-        {/* Tabs */}
-        <div className={styles.tabsContainer}>
-          <div className={styles.tabsList}>
-            {tabs.map((tab, idx) => (
-              <button
-                key={idx}
-                className={`${styles.tabButton} ${currentTab === idx ? styles.tabButtonActive : ""}`}
-                onClick={() => setCurrentTab(idx)}
-              >
-                {idx + 1}. {tab}
-              </button>
-            ))}
+        {/* Loading State */}
+        {loading && (
+          <div style={{ textAlign: "center", padding: "60px 20px" }}>
+            <Loader2 size={40} className={styles.loadingSpinner} style={{ margin: "0 auto 20px", display: "block" }} />
+            <p style={{ fontSize: "16px", color: "var(--color-text-muted)" }}>AI가 전체 분석을 진행 중입니다...</p>
           </div>
-        </div>
+        )}
 
-        {/* Tab Content */}
-        <div className={styles.tabContent}>
-          {currentTab === 0 && (
-            <section className={styles.tabPane}>
-              <h3 className={styles.tabTitle}>목양 가이드</h3>
-              {loading && (
-                <div className={styles.loadingBox}>
-                  <Loader2 size={24} className={styles.loadingSpinner} />
-                  <span>AI가 목양 가이드를 분석 중입니다...</span>
+        {error && <p style={{ color: "#dc2626", fontSize: "12px", padding: "10px" }}>⚠️ {error}</p>}
+
+        {/* Full Content - Sequential Display */}
+        {!loading && aiAnalysis.guide && aiAnalysis.verses && aiAnalysis.theology && aiAnalysis.draft && (
+          <>
+            {/* 1. 목양 가이드 */}
+            <section className={styles.contentSection}>
+              <h2 className={styles.contentSectionTitle}>1. 목양 가이드</h2>
+              <div className={styles.guideContent}>
+                <div className={styles.guideItem}>
+                  <div className={styles.guideLabel}>목회적 접근</div>
+                  <p className={styles.guideText}>{aiAnalysis.guide.approach}</p>
                 </div>
-              )}
-              {error && <p style={{ color: "#dc2626", fontSize: "12px" }}>⚠️ {error}</p>}
-              {!loading && aiAnalysis.guide && (
-                <div className={styles.guideContent}>
-                  <div className={styles.guideItem}>
-                    <div className={styles.guideLabel}>목회적 접근</div>
-                    <p className={styles.guideText}>{aiAnalysis.guide.approach}</p>
-                  </div>
-                  <div className={styles.guideItem}>
-                    <div className={styles.guideLabel}>대화 질문</div>
-                    <p className={styles.guideText}>{aiAnalysis.guide.question}</p>
-                  </div>
-                  <div className={styles.guideItem}>
-                    <div className={styles.guideLabel}>피해야 할 표현</div>
-                    <p className={styles.guideText}>{aiAnalysis.guide.avoid}</p>
-                  </div>
+                <div className={styles.guideItem}>
+                  <div className={styles.guideLabel}>대화 질문</div>
+                  <p className={styles.guideText}>{aiAnalysis.guide.question}</p>
                 </div>
-              )}
+                <div className={styles.guideItem}>
+                  <div className={styles.guideLabel}>피해야 할 표현</div>
+                  <p className={styles.guideText}>{aiAnalysis.guide.avoid}</p>
+                </div>
+              </div>
+              <button className={styles.cardButton} onClick={() => handleAddToCard("목양 가이드", `목회적 접근: ${aiAnalysis.guide!.approach}\n대화 질문: ${aiAnalysis.guide!.question}\n피해야 할 표현: ${aiAnalysis.guide!.avoid}`)}>
+                목양 카드에 담기
+              </button>
             </section>
-          )}
 
-          {currentTab === 1 && (
-            <section className={styles.tabPane}>
-              <h3 className={styles.tabTitle}>성경 말씀</h3>
-              {loading && (
-                <div className={styles.loadingBox}>
-                  <Loader2 size={24} className={styles.loadingSpinner} />
-                  <span>상황에 맞는 성경 말씀을 추천 중입니다...</span>
-                </div>
-              )}
-              {!loading && aiAnalysis.verses && (
-                <ul className={styles.versesList}>
-                  {aiAnalysis.verses.map((b, idx) => (
-                    <li key={idx} className={styles.verseItem}>
-                      <span className={styles.verseRef}>{b.ref}</span>
-                      <span className={styles.verseDesc}>{b.why}</span>
-                      <a href={`/bible?q=${encodeURIComponent(b.ref)}`} className={styles.verseLink}>
-                        본문 보기 →
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              )}
+            {/* 2. 성경 말씀 */}
+            <section className={styles.contentSection}>
+              <h2 className={styles.contentSectionTitle}>2. 성경 말씀</h2>
+              <ul className={styles.versesList}>
+                {aiAnalysis.verses.map((b, idx) => (
+                  <li key={idx} className={styles.verseItem}>
+                    <span className={styles.verseRef}>{b.ref}</span>
+                    <span className={styles.verseDesc}>{b.why}</span>
+                    <a href={`/bible?q=${encodeURIComponent(b.ref)}`} className={styles.verseLink}>
+                      본문 보기 →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <button className={styles.cardButton} onClick={() => handleAddToCard("성경 말씀", aiAnalysis.verses!.map(b => `${b.ref} - ${b.why}`).join("\n"))}>
+                목양 카드에 담기
+              </button>
             </section>
-          )}
 
-          {currentTab === 2 && (
-            <section className={styles.tabPane}>
-              <h3 className={styles.tabTitle}>신학적 근거</h3>
-              {loading && (
-                <div className={styles.loadingBox}>
-                  <Loader2 size={24} className={styles.loadingSpinner} />
-                  <span>AI가 신학적 근거를 분석 중입니다...</span>
+            {/* 3. 신학적 근거 */}
+            <section className={styles.contentSection}>
+              <h2 className={styles.contentSectionTitle}>3. 신학적 근거</h2>
+              <div className={styles.theologyContent}>
+                <div className={styles.theologyItem}>
+                  <div className={styles.theologyLabel}>{aiAnalysis.theology.title}</div>
+                  <p className={styles.theologyText}>{aiAnalysis.theology.description}</p>
                 </div>
-              )}
-              {!loading && aiAnalysis.theology && (
-                <div className={styles.theologyContent}>
-                  <div className={styles.theologyItem}>
-                    <div className={styles.theologyLabel}>{aiAnalysis.theology.title}</div>
-                    <p className={styles.theologyText}>{aiAnalysis.theology.description}</p>
-                  </div>
-                </div>
-              )}
+              </div>
+              <button className={styles.cardButton} onClick={() => handleAddToCard("신학적 근거", `${aiAnalysis.theology!.title}\n${aiAnalysis.theology!.description}`)}>
+                목양 카드에 담기
+              </button>
             </section>
-          )}
 
-          {currentTab === 3 && (
-            <section className={styles.tabPane}>
-              <h3 className={styles.tabTitle}>기도·연구 초안</h3>
-              {loading && (
-                <div className={styles.loadingBox}>
-                  <Loader2 size={24} className={styles.loadingSpinner} />
-                  <span>AI가 기도문/초안을 생성 중입니다...</span>
-                </div>
-              )}
-              {!loading && aiAnalysis.draft && (
-                <>
-                  <div className={styles.draftDisplay}>
-                    {renderMarkdown(draftText)}
-                  </div>
-                  <div className={styles.draftActions}>
-                    <button
-                      className={styles.copyButton}
-                      onClick={handleCopyDraft}
-                    >
-                      <Copy size={16} />
-                      {copied ? "복사됨" : "복사하기"}
-                    </button>
-                  </div>
-                </>
-              )}
+            {/* 4. 기도·연구 초안 */}
+            <section className={styles.contentSection}>
+              <h2 className={styles.contentSectionTitle}>4. 기도·연구 초안</h2>
+              <div className={styles.draftDisplay}>
+                {renderMarkdown(draftText)}
+              </div>
+              <div className={styles.draftActions}>
+                <button
+                  className={styles.copyButton}
+                  onClick={handleCopyDraft}
+                >
+                  <Copy size={16} />
+                  {copied ? "복사됨" : "복사하기"}
+                </button>
+              </div>
+              <button className={styles.cardButton} onClick={() => handleAddToCard("기도·연구 초안", draftText)}>
+                목양 카드에 담기
+              </button>
             </section>
-          )}
 
-          {currentTab === 4 && (
-            <section className={styles.tabPane}>
-              <h3 className={styles.tabTitle}>후속 돌봄</h3>
+            {/* 5. 후속 돌봄 */}
+            <section className={styles.contentSection}>
+              <h2 className={styles.contentSectionTitle}>5. 후속 돌봄</h2>
               <div className={styles.followContent}>
                 <p className={styles.followText}>{scenario.follow}</p>
               </div>
+              <button className={styles.cardButton} onClick={() => handleAddToCard("후속 돌봄", scenario.follow)}>
+                목양 카드에 담기
+              </button>
             </section>
-          )}
-        </div>
+          </>
+        )}
 
-        {/* Tab Navigation & Card Button */}
-        <div className={styles.tabNavigation}>
-          <div className={styles.tabNav}>
-            <button
-              className={styles.navButton}
-              onClick={() => handleTabChange("prev")}
-              disabled={currentTab === 0}
-            >
-              <ChevronLeft size={18} /> 이전 단계
-            </button>
-            <button
-              className={styles.navButton}
-              onClick={() => handleTabChange("next")}
-            >
-              다음 단계 <ChevronRight size={18} />
-            </button>
-          </div>
-          <button className={styles.cardButton} onClick={handleAddToCard}>
-            목양 카드에 담기
-          </button>
-        </div>
 
         {/* Pastoral Card */}
         <section className={styles.cardSection}>
