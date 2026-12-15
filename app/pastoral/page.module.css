@@ -77,7 +77,7 @@
 }
 
 .scenarioButtonDescActive {
-  color: var(--color-text-muted);
+  color: var(--color-on-deep-muted);
 }
 
 /* Situation Input */
