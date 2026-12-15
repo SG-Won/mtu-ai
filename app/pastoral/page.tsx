@@ -24,15 +24,20 @@ interface AIAnalysis {
   draft?: string;
 }
 
-// 마크다운 포맷팅 기호 제거
-function cleanMarkdown(text: string): string {
-  return text
-    .replace(/\*\*(.+?)\*\*/g, "$1") // **굵게** → 굵게
-    .replace(/\*(.+?)\*/g, "$1") // *이탤릭* → 이탤릭
-    .replace(/^#{1,6}\s+/gm, "") // # 헤딩 → 헤딩
-    .replace(/`(.+?)`/g, "$1") // `코드` → 코드
-    .replace(/\[(.+?)\]\(.+?\)/g, "$1") // [링크](url) → 링크
-    .trim();
+// 마크다운을 JSX로 변환 (굵은 텍스트 처리)
+function renderMarkdown(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+
+  return parts.map((part, idx) => {
+    if (part.startsWith("**") && part.endsWith("**")) {
+      return (
+        <strong key={idx}>
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
 }
 
 export default function PastoralPage() {
@@ -148,7 +153,7 @@ export default function PastoralPage() {
   };
 
   const handleCopyDraft = () => {
-    navigator.clipboard.writeText(cleanMarkdown(draftText));
+    navigator.clipboard.writeText(draftText);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -312,10 +317,14 @@ export default function PastoralPage() {
           {currentTab === 3 && (
             <section className={styles.tabPane}>
               <h3 className={styles.tabTitle}>기도·연구 초안</h3>
+              <div className={styles.draftDisplay}>
+                {renderMarkdown(draftText)}
+              </div>
               <textarea
                 className={styles.draftTextarea}
-                value={cleanMarkdown(draftText)}
+                value={draftText}
                 onChange={(e) => setDraftText(e.target.value)}
+                placeholder="기도문이나 연구 초안을 여기서 편집할 수 있습니다."
               />
               <div className={styles.draftActions}>
                 <button
