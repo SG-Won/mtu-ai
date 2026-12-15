@@ -261,6 +261,8 @@ export default function ResearchPage() {
   const [loading, setLoading] = useState(false);
   const [comparisonResources, setComparisonResources] = useState<ResearchResource[]>([]);
   const [expandedAiFunction, setExpandedAiFunction] = useState<string | null>(null);
+  const [externalResults, setExternalResults] = useState<any[]>([]);
+  const [externalLoading, setExternalLoading] = useState(false);
 
   // Load saved resources from localStorage
   useEffect(() => {
@@ -444,6 +446,31 @@ export default function ResearchPage() {
     );
   }
 
+  // Fetch external results when results screen loads
+  useEffect(() => {
+    if (screen === "results" && searchQuery && externalResults.length === 0) {
+      fetchExternalResults();
+    }
+  }, [screen, searchQuery]);
+
+  const fetchExternalResults = async () => {
+    setExternalLoading(true);
+    try {
+      const response = await fetch("/api/research/search-external", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: searchQuery }),
+      });
+      const data = await response.json();
+      setExternalResults(data.results || []);
+    } catch (error) {
+      console.error("Failed to fetch external results:", error);
+      setExternalResults([]);
+    } finally {
+      setExternalLoading(false);
+    }
+  };
+
   // Results Screen
   if (screen === "results") {
     return (
@@ -458,7 +485,7 @@ export default function ResearchPage() {
         <div className={styles.contentWrapper}>
           {/* Back & Header */}
           <div className={styles.resultsHeader}>
-            <button className={styles.backButton} onClick={() => { setScreen("search"); setSearchQuery(""); }}>
+            <button className={styles.backButton} onClick={() => { setScreen("search"); setSearchQuery(""); setExternalResults([]); }}>
               ← 돌아가기
             </button>
             <div className={styles.resultsTitle}>
@@ -491,44 +518,43 @@ export default function ResearchPage() {
             </div>
           </div>
 
-          {/* External Site Search */}
-          <div className={styles.externalSearchSection}>
-            <p className={styles.externalSearchLabel}>📌 실제 사이트에서도 검색해보세요:</p>
-            <div className={styles.externalSearchButtons}>
-              <a
-                href={`https://lib.mtu.ac.kr/`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.externalSearchButton}
-              >
-                감신 도서관
-              </a>
-              <a
-                href={`https://mtu.dcollection.net/srch/srchSearch?keyword=${encodeURIComponent(searchQuery)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.externalSearchButton}
-              >
-                학위논문
-              </a>
-              <a
-                href={`https://www.riss.kr/search?q=${encodeURIComponent(searchQuery)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.externalSearchButton}
-              >
-                학술논문 (RISS)
-              </a>
-              <a
-                href={`https://mtu.bookcube.biz/FxLibrary/index/`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.externalSearchButton}
-              >
-                전자도서관
-              </a>
+          {/* External Search Results */}
+          {externalLoading && (
+            <div className={styles.externalSearchLoadingSection}>
+              <Loader2 size={24} className={styles.loadingSpinner} />
+              <p>외부 사이트에서 검색 중입니다...</p>
             </div>
-          </div>
+          )}
+
+          {externalResults.length > 0 && (
+            <section className={styles.externalResultsSection}>
+              <h3 className={styles.externalResultsTitle}>📚 실제 사이트 검색 결과</h3>
+              <div className={styles.externalResultsGrid}>
+                {externalResults.map((result, idx) => (
+                  <a
+                    key={idx}
+                    href={result.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.externalResultCard}
+                  >
+                    <div className={styles.externalResultHeader}>
+                      <h4 className={styles.externalResultTitle}>{result.title}</h4>
+                      <span className={styles.externalResultSite}>{result.site === "riss" ? "RISS" : result.site === "dcollection" ? "dCollection" : "도서관"}</span>
+                    </div>
+                    <p className={styles.externalResultMeta}>
+                      {result.author && <span>{result.author}</span>}
+                      {result.year && <span> · {result.year}</span>}
+                    </p>
+                    {result.description && (
+                      <p className={styles.externalResultDesc}>{result.description}</p>
+                    )}
+                    <p className={styles.externalResultSource}>{result.source} →</p>
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Results Grid */}
           <div className={styles.resultsGrid}>
