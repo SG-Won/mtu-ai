@@ -4,10 +4,9 @@ import { useState, useMemo, useEffect } from "react";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { Chip } from "@/components/ui/Chip";
 import { Notice } from "@/components/ui/Notice";
-import { Loader2, X, BookOpen, Award, FileText, ExternalLink } from "lucide-react";
+import { BookOpen, Award, FileText, ExternalLink } from "lucide-react";
 import styles from "./page.module.css";
 
-// === TYPE DEFINITIONS ===
 type ResourceType = "library" | "thesis" | "academic" | "external";
 type Screen = "search" | "results" | "detail" | "comparison" | "library";
 
@@ -43,7 +42,6 @@ interface DetailedAnalysis {
   };
 }
 
-// === SAMPLE DATA ===
 const sampleResources: ResearchResource[] = [
   {
     id: "wesley-perfection-1",
@@ -172,7 +170,6 @@ const externalAcademicSites = [
   },
 ];
 
-// === MOCK AI ANALYSIS ===
 const getMockDetailedAnalysis = (resource: ResearchResource): DetailedAnalysis => {
   const analysisMap: Record<string, DetailedAnalysis> = {
     "wesley-perfection-1": {
@@ -212,33 +209,6 @@ const getMockDetailedAnalysis = (resource: ResearchResource): DetailedAnalysis =
           "관련 성경 본문: 로마서 6장 (옛 자아의 죽음과 새로운 삶), 살전 4:3-7 (거룩함의 추구), 베드로전서 1:15-16 (거룩함에의 소명)",
       },
     },
-    "wesley-method-2": {
-      summary:
-        "본 논문은 감리교의 신학적 기초인 존 웨슬리의 신학 사상을 체계적으로 연구합니다. 웨슬리의 신학은 종교개혁의 전통을 계승하면서도 개신교의 획일성에 대한 대안을 제시했습니다.",
-      keyPoints: [
-        "웨슬리는 신학적 전통과 현대적 경험을 통합하려 했다",
-        "감리교 신학의 특성: 경험 강조, 사회 참여, 개인의 영적 추구",
-        "감리교 정체성은 웨슬리의 신학적 유산과 감리교 공동체의 구체적 실천의 결합",
-        "현대 감리교는 웨슬리 전통의 재해석을 통해 정체성을 새롭게 모색해야 한다",
-      ],
-      theologicalConcepts: [
-        { concept: "웨슬리안 사각형", explanation: "전통, 이성, 경험, 성경의 균형잡힌 신학 방법론" },
-        { concept: "감리주의", explanation: "규칙적인 영적 훈련을 통한 그리스도인의 성숙" },
-        { concept: "사회 정의", explanation: "개신교 신앙의 사회적 실현으로서의 정의 추구" },
-      ],
-      researchQuestions: [
-        "현대 한국 감리교회가 웨슬리 전통을 어떻게 계승하고 창조적으로 발전시킬 수 있는가?",
-        "감리교의 선교와 사회 참여 사이의 균형을 어떻게 이룰 것인가?",
-      ],
-      relatedResources: [
-        sampleResources.find((r) => r.id === "wesley-perfection-1")!,
-        sampleResources.find((r) => r.id === "korean-church-history-4")!,
-      ],
-      aiResponses: {
-        simplify:
-          "감리교는 존 웨슬리의 신학에서 시작되었는데, 그의 가장 중요한 기여는 개인의 영적 경험을 중시하면서도 이웃사랑과 사회정의를 함께 강조했다는 것입니다.",
-      },
-    },
   };
 
   return analysisMap[resource.id] || {
@@ -255,24 +225,22 @@ export default function ResearchPage() {
   const [screen, setScreen] = useState<Screen>("search");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedResourceType, setSelectedResourceType] = useState<ResourceType | "all">("all");
-  const [selectedResources, setSelectedResources] = useState<ResearchResource[]>([]);
   const [detailedResource, setDetailedResource] = useState<ResearchResource | null>(null);
   const [savedResources, setSavedResources] = useState<SavedResource[]>([]);
-  const [loading, setLoading] = useState(false);
   const [comparisonResources, setComparisonResources] = useState<ResearchResource[]>([]);
   const [expandedAiFunction, setExpandedAiFunction] = useState<string | null>(null);
-  const [externalResults, setExternalResults] = useState<any[]>([]);
-  const [externalLoading, setExternalLoading] = useState(false);
 
-  // Load saved resources from localStorage
   useEffect(() => {
     const saved = localStorage.getItem("researchSavedResources");
     if (saved) {
-      setSavedResources(JSON.parse(saved));
+      try {
+        setSavedResources(JSON.parse(saved));
+      } catch (e) {
+        console.error("Failed to parse saved resources");
+      }
     }
   }, []);
 
-  // Save to localStorage
   const saveToLibrary = (resource: ResearchResource) => {
     const newSavedResource: SavedResource = {
       ...resource,
@@ -283,14 +251,12 @@ export default function ResearchPage() {
     localStorage.setItem("researchSavedResources", JSON.stringify(updated));
   };
 
-  // Remove from library
   const removeFromLibrary = (resourceId: string) => {
     const updated = savedResources.filter((r) => r.id !== resourceId);
     setSavedResources(updated);
     localStorage.setItem("researchSavedResources", JSON.stringify(updated));
   };
 
-  // Search & Filter
   const filteredResources = useMemo(() => {
     let results = sampleResources;
 
@@ -311,8 +277,6 @@ export default function ResearchPage() {
     return results;
   }, [searchQuery, selectedResourceType]);
 
-  // === RENDER SCREENS ===
-
   // Search Screen
   if (screen === "search") {
     return (
@@ -325,7 +289,6 @@ export default function ResearchPage() {
         />
 
         <div className={styles.contentWrapper}>
-          {/* Search Section */}
           <section className={styles.searchSection}>
             <div className={styles.searchInputGroup}>
               <input
@@ -336,7 +299,6 @@ export default function ResearchPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && searchQuery.trim()) {
-                    setSelectedResources(filteredResources);
                     setScreen("results");
                   }
                 }}
@@ -345,7 +307,6 @@ export default function ResearchPage() {
                 className={styles.searchButton}
                 onClick={() => {
                   if (searchQuery.trim()) {
-                    setSelectedResources(filteredResources);
                     setScreen("results");
                   }
                 }}
@@ -354,7 +315,6 @@ export default function ResearchPage() {
               </button>
             </div>
 
-            {/* Recommended Search Terms */}
             <div className={styles.recommendedSection}>
               <p className={styles.recommendedLabel}>추천 검색어:</p>
               <div className={styles.recommendedChips}>
@@ -364,13 +324,6 @@ export default function ResearchPage() {
                     className={styles.recommendedChip}
                     onClick={() => {
                       setSearchQuery(term);
-                      const results = sampleResources.filter(
-                        (r) =>
-                          r.title.toLowerCase().includes(term.toLowerCase()) ||
-                          r.author.toLowerCase().includes(term.toLowerCase()) ||
-                          r.topics.some((t) => t.toLowerCase().includes(term.toLowerCase()))
-                      );
-                      setSelectedResources(results);
                       setScreen("results");
                     }}
                   >
@@ -381,7 +334,6 @@ export default function ResearchPage() {
             </div>
           </section>
 
-          {/* Quick Stats */}
           <section className={styles.statsSection}>
             <div className={styles.statCard}>
               <BookOpen size={24} className={styles.statIcon} />
@@ -406,7 +358,6 @@ export default function ResearchPage() {
             </div>
           </section>
 
-          {/* Library Access */}
           <section className={styles.libraryAccessSection}>
             <h3 className={styles.sectionTitle}>외부 학술정보 사이트</h3>
             <div className={styles.libraryGrid}>
@@ -426,7 +377,6 @@ export default function ResearchPage() {
             </div>
           </section>
 
-          {/* Library Management */}
           <section className={styles.libraryManagementSection}>
             <button
               className={styles.libraryButton}
@@ -437,48 +387,13 @@ export default function ResearchPage() {
             </button>
           </section>
 
-          {/* Info Notice */}
           <Notice variant="info">
-            <strong>프로토타입:</strong> 현재 샘플 데이터로 작동합니다. 추후 실제 학술정보 DB와 AI API가 연결될 예정입니다.
+            <strong>프로토타입:</strong> 샘플 데이터로 작동합니다. 추후 실제 학술정보 DB와 AI API가 연결될 예정입니다.
           </Notice>
         </div>
       </div>
     );
   }
-
-  const fetchExternalResults = async (query: string) => {
-    if (!query || externalLoading) return;
-
-    setExternalLoading(true);
-    try {
-      const response = await fetch("/api/research/search-external", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query }),
-      });
-
-      if (!response.ok) {
-        console.error("API error:", response.status);
-        setExternalResults([]);
-        return;
-      }
-
-      const data = await response.json();
-      setExternalResults(data.results || []);
-    } catch (error) {
-      console.error("Failed to fetch external results:", error);
-      setExternalResults([]);
-    } finally {
-      setExternalLoading(false);
-    }
-  };
-
-  // Fetch external results when results screen loads
-  useEffect(() => {
-    if (screen === "results" && searchQuery && externalResults.length === 0 && !externalLoading) {
-      fetchExternalResults(searchQuery);
-    }
-  }, [screen]);
 
   // Results Screen
   if (screen === "results") {
@@ -492,9 +407,8 @@ export default function ResearchPage() {
         />
 
         <div className={styles.contentWrapper}>
-          {/* Back & Header */}
           <div className={styles.resultsHeader}>
-            <button className={styles.backButton} onClick={() => { setScreen("search"); setSearchQuery(""); }}>
+            <button className={styles.backButton} onClick={() => setScreen("search")}>
               ← 돌아가기
             </button>
             <div className={styles.resultsTitle}>
@@ -503,7 +417,6 @@ export default function ResearchPage() {
             </div>
           </div>
 
-          {/* Type Filter */}
           <div className={styles.filterSection}>
             <div className={styles.filterLabel}>자료 유형:</div>
             <div className={styles.filterChips}>
@@ -527,7 +440,6 @@ export default function ResearchPage() {
             </div>
           </div>
 
-          {/* Results Grid */}
           <div className={styles.resultsGrid}>
             {filteredResources.length === 0 ? (
               <div className={styles.noResults}>
@@ -594,12 +506,10 @@ export default function ResearchPage() {
         <PageBanner pageName="신학 연구" title="" category="학문" />
 
         <div className={styles.contentWrapper}>
-          {/* Back Button */}
           <button className={styles.backButton} onClick={() => setScreen("results")}>
             ← 목록으로 돌아가기
           </button>
 
-          {/* Resource Info */}
           <section className={styles.detailHeader}>
             <h1 className={styles.detailTitle}>{detailedResource.title}</h1>
             <p className={styles.detailMeta}>
@@ -651,7 +561,6 @@ export default function ResearchPage() {
             </div>
           </section>
 
-          {/* AI Summary */}
           <section className={styles.analysisSection}>
             <h2 className={styles.analysisSectionTitle}>1. AI 핵심 요약</h2>
             <div className={styles.summaryBox}>
@@ -659,7 +568,6 @@ export default function ResearchPage() {
             </div>
           </section>
 
-          {/* Key Points */}
           <section className={styles.analysisSection}>
             <h2 className={styles.analysisSectionTitle}>2. 주요 내용</h2>
             <ul className={styles.keyPointsList}>
@@ -669,7 +577,6 @@ export default function ResearchPage() {
             </ul>
           </section>
 
-          {/* Theological Concepts */}
           <section className={styles.analysisSection}>
             <h2 className={styles.analysisSectionTitle}>3. 신학적 개념 이해</h2>
             <div className={styles.conceptsGrid}>
@@ -682,7 +589,6 @@ export default function ResearchPage() {
             </div>
           </section>
 
-          {/* Research Questions */}
           <section className={styles.analysisSection}>
             <h2 className={styles.analysisSectionTitle}>4. 관련 연구질문</h2>
             <div className={styles.questionsBox}>
@@ -695,7 +601,6 @@ export default function ResearchPage() {
             </div>
           </section>
 
-          {/* AI Research Assistant */}
           <section className={styles.analysisSection}>
             <h2 className={styles.analysisSectionTitle}>5. AI 연구 도우미</h2>
             <div className={styles.aiAssistantGrid}>
@@ -729,7 +634,6 @@ export default function ResearchPage() {
             </div>
           </section>
 
-          {/* Related Resources */}
           {analysis.relatedResources.length > 0 && (
             <section className={styles.analysisSection}>
               <h2 className={styles.analysisSectionTitle}>6. 관련 연구자료</h2>
@@ -796,7 +700,6 @@ export default function ResearchPage() {
             })}
           </div>
 
-          {/* Comparison Insights */}
           <section className={styles.comparisonInsights}>
             <h3>비교 분석</h3>
             <div className={styles.insightBox}>
@@ -809,7 +712,7 @@ export default function ResearchPage() {
             <div className={styles.insightBox}>
               <h4>차이점</h4>
               <ul>
-                <li>한 자료는 성화론의 개념적 측면에, 다른 자료는 감리교 정체성의 실천적 측면에 초점</li>
+                <li>각 자료는 서로 다른 관점과 강조점을 가지고 있다</li>
                 <li>신학사적 접근 vs 현대적 적용의 강조 차이</li>
               </ul>
             </div>
