@@ -187,7 +187,7 @@ const externalAcademicSites = [
 ];
 
 const getMockDetailedAnalysis = (resource: ResearchResource): DetailedAnalysis => {
-  const baseAnalyses = {
+  const baseAnalyses: Record<string, DetailedAnalysis> = {
     "wesley-perfection-1": {
       summary: "이 논문은 존 웨슬리의 성화론 사상을 종합적으로 분석합니다. 웨슬리는 성화를 단순한 죄 용서의 사건이 아니라 지속적인 영적 성장의 과정으로 이해했습니다.",
       keyPoints: [
