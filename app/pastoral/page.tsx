@@ -320,12 +320,6 @@ export default function PastoralPage() {
               <div className={styles.draftDisplay}>
                 {renderMarkdown(draftText)}
               </div>
-              <textarea
-                className={styles.draftTextarea}
-                value={draftText}
-                onChange={(e) => setDraftText(e.target.value)}
-                placeholder="기도문이나 연구 초안을 여기서 편집할 수 있습니다."
-              />
               <div className={styles.draftActions}>
                 <button
                   className={styles.copyButton}
