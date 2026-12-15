@@ -491,6 +491,45 @@ export default function ResearchPage() {
             </div>
           </div>
 
+          {/* External Site Search */}
+          <div className={styles.externalSearchSection}>
+            <p className={styles.externalSearchLabel}>📌 실제 사이트에서도 검색해보세요:</p>
+            <div className={styles.externalSearchButtons}>
+              <a
+                href={`https://lib.mtu.ac.kr/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.externalSearchButton}
+              >
+                감신 도서관
+              </a>
+              <a
+                href={`https://mtu.dcollection.net/srch/srchSearch?keyword=${encodeURIComponent(searchQuery)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.externalSearchButton}
+              >
+                학위논문
+              </a>
+              <a
+                href={`https://www.riss.kr/search?q=${encodeURIComponent(searchQuery)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.externalSearchButton}
+              >
+                학술논문 (RISS)
+              </a>
+              <a
+                href={`https://mtu.bookcube.biz/FxLibrary/index/`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.externalSearchButton}
+              >
+                전자도서관
+              </a>
+            </div>
+          </div>
+
           {/* Results Grid */}
           <div className={styles.resultsGrid}>
             {filteredResources.length === 0 ? (
