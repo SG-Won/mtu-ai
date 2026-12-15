@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Copy, RefreshCw, Loader2, AlertCircle, ChevronLeft, ChevronRight } from "lucide-react";
+import { Copy, ChevronLeft, ChevronRight } from "lucide-react";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { Notice } from "@/components/ui/Notice";
-import { Chip } from "@/components/ui/Chip";
 import { SourceBadge } from "@/components/ui/SourceBadge";
 import { theme } from "@/lib/theme";
 import styles from "./page.module.css";
@@ -12,119 +11,30 @@ import styles from "./page.module.css";
 type ScenarioId = "hospital" | "bereavement" | "counseling" | "research";
 type Screen = "home" | "workspace";
 
-const scenarios: Record<ScenarioId, {
-  name: string;
-  description: string;
-  defaultPrompt: string;
-  guide: { approach: string; question: string; avoid: string };
-  bible: Array<{ ref: string; why: string }>;
-  theology: { title: string; description: string };
-  draft: string;
-  follow: string;
-}> = {
-  hospital: {
-    name: "병원 심방",
-    description: "심방 준비 · 위로의 말씀 · 기도",
-    defaultPrompt: "치료 중인 성도를 병원에서 심방하려고 합니다. 위로의 말씀과 기도를 준비하고 싶습니다.",
-    guide: {
-      approach: "상태를 단정하거나 치유를 약속하지 않고, 현재 가장 힘든 점을 경청합니다.",
-      question: "오늘 제가 어떤 마음으로 함께해 드리면 좋을까요?",
-      avoid: "믿음이 좋으면 반드시 나으실 겁니다."
-    },
-    bible: [
-      { ref: "시 23:4", why: "동행과 돌봄의 이미지" },
-      { ref: "사 43:1-2", why: "어려움 가운데 함께하심" },
-      { ref: "롬 8:38-39", why: "하나님의 사랑의 보장" }
-    ],
-    theology: {
-      title: "웨슬리 신학 연결",
-      description: "은총과 공동체적 돌봄이라는 관점에서 심방의 의미를 성찰합니다."
-    },
-    draft: "하나님, 치료의 시간을 지나고 있는 이 성도와 함께하여 주옵소서. 두려움 속에서도 홀로 있지 않음을 느끼게 하시고, 가족과 의료진에게 지혜와 힘을 더하여 주옵소서. 아멘.",
-    follow: "심방 직후 목회자가 직접 후속 돌봄 필요 여부를 판단합니다. 성도의 의사를 확인하고 적절한 시점에 연락합니다."
-  },
-  bereavement: {
-    name: "장례·상실",
-    description: "애도 · 위로 · 장례예식",
-    defaultPrompt: "갑작스럽게 가족을 잃은 성도 가정을 방문하려고 합니다.",
-    guide: {
-      approach: "슬픔을 성급하게 설명하지 않고 침묵과 경청의 시간을 허용합니다.",
-      question: "고인과 함께한 시간 중 기억하고 싶은 순간이 있으신가요?",
-      avoid: "모든 일에는 다 이유가 있습니다."
-    },
-    bible: [
-      { ref: "시 34:18", why: "상한 마음을 품으시는 하나님" },
-      { ref: "요 11:33-35", why: "슬픔에 함께하시는 예수님" },
-      { ref: "계 21:4", why: "눈물이 사라질 소망" }
-    ],
-    theology: {
-      title: "웨슬리 신학 연결",
-      description: "공동체의 사랑과 실제적인 자비의 실천을 중심으로 돌봄을 구성합니다."
-    },
-    draft: "위로의 하나님, 사랑하는 이를 떠나보낸 가족의 슬픔을 품어 주옵소서. 쉽게 답할 수 없는 아픔 속에서도 함께 울고 서로 돌볼 힘을 허락하여 주옵소서. 아멘.",
-    follow: "유가족의 의사를 존중하여 연락 가능 여부를 확인합니다. 필요시 추모와 애도의 시간을 지원합니다."
-  },
-  counseling: {
-    name: "신앙 상담",
-    description: "경청 · 신앙 질문 · 영적 지도",
-    defaultPrompt: "신앙에 회의를 느끼는 청년과 대화를 준비하고 있습니다.",
-    guide: {
-      approach: "의심을 신앙 부족으로 규정하지 않고 안전하게 질문할 공간을 마련합니다.",
-      question: "그런 생각을 갖게 된 경험을 조금 더 들려줄 수 있을까요?",
-      avoid: "그런 의심을 하면 안 됩니다."
-    },
-    bible: [
-      { ref: "막 9:24", why: "믿음과 의심이 공존하는 인간의 모습" },
-      { ref: "요 20:24-29", why: "도마의 질문과 예수님의 응답" },
-      { ref: "시 13", why: "탄식과 신뢰의 긴장" }
-    ],
-    theology: {
-      title: "웨슬리 신학 연결",
-      description: "선행은총과 성화의 여정을 통해 신앙의 성장 과정을 살펴봅니다."
-    },
-    draft: "하나님, 질문하고 고민하는 마음을 외면하지 않게 하시고, 서로 정직하게 이야기할 수 있는 용기를 주옵소서. 답을 서두르기보다 함께 걸어갈 지혜를 허락하옵소서. 아멘.",
-    follow: "청년이 원할 경우 다음 대화 시간을 제안합니다. 필요에 따라 신뢰할 만한 공동체와 전문 지원을 연결합니다."
-  },
-  research: {
-    name: "신학 연구",
-    description: "원전 · 신학 문헌 · 연구 검토",
-    defaultPrompt: "웨슬리의 선행은총과 현대 목회상담의 연결점을 연구하고 싶습니다.",
-    guide: {
-      approach: "웨슬리 원전과 관련 학술논문, 현대 이론을 구분합니다.",
-      question: "웨슬리의 선행은총은 목회상담에서 인간의 존엄성과 변화 가능성을 어떻게 설명하는가?",
-      avoid: "임의의 해석으로 근거 없이 주장하지 않기"
-    },
-    bible: [
-      { ref: "롬 5:8", why: "은총에 관한 신학적 논의" },
-      { ref: "엡 2:8-10", why: "은혜와 행위의 관계" },
-      { ref: "빌 2:12-13", why: "인간 응답과 하나님 역사의 관계" }
-    ],
-    theology: {
-      title: "1차·2차 자료 검토",
-      description: "웨슬리 표준설교와 감신대 학술자료 및 관련 논문의 서지를 확인합니다."
-    },
-    draft: "연구 활용 초안: 선행은총의 개념, 인간 이해, 목회적 경청의 의미를 각각 정리한 뒤 학술 근거를 검증하고 교육 자료로 전환합니다.",
-    follow: "검증된 연구 결과를 신앙 상담 시나리오의 참고자료로 연결합니다. 신학적 명제와 상담 실천을 구분하고 검증 가능한 연결점을 도출합니다."
-  }
-};
+const scenarios: Array<{ id: ScenarioId; no: number; name: string; description: string; defaultPrompt: string; guide: { approach: string; question: string; avoid: string }; bible: Array<{ ref: string; why: string }>; theology: { title: string; description: string }; draft: string; follow: string; }> = [
+  { id: "hospital", no: 1, name: "병원 심방", description: "심방 준비 · 위로의 말씀 · 기도", defaultPrompt: "치료 중인 성도를 병원에서 심방하려고 합니다. 위로의 말씀과 기도를 준비하고 싶습니다.", guide: { approach: "상태를 단정하거나 치유를 약속하지 않고, 현재 가장 힘든 점을 경청합니다.", question: "오늘 제가 어떤 마음으로 함께해 드리면 좋을까요?", avoid: "믿음이 좋으면 반드시 나으실 겁니다." }, bible: [ { ref: "시 23:4", why: "동행과 돌봄의 이미지" }, { ref: "사 43:1-2", why: "어려움 가운데 함께하심" }, { ref: "롬 8:38-39", why: "하나님의 사랑의 보장" } ], theology: { title: "웨슬리 신학 연결", description: "은총과 공동체적 돌봄이라는 관점에서 심방의 의미를 성찰합니다." }, draft: "하나님, 치료의 시간을 지나고 있는 이 성도와 함께하여 주옵소서. 두려움 속에서도 홀로 있지 않음을 느끼게 하시고, 가족과 의료진에게 지혜와 힘을 더하여 주옵소서. 아멘.", follow: "심방 직후 목회자가 직접 후속 돌봄 필요 여부를 판단합니다. 성도의 의사를 확인하고 적절한 시점에 연락합니다." },
+  { id: "bereavement", no: 2, name: "장례·상실", description: "애도 · 위로 · 장례예식", defaultPrompt: "갑작스럽게 가족을 잃은 성도 가정을 방문하려고 합니다.", guide: { approach: "슬픔을 성급하게 설명하지 않고 침묵과 경청의 시간을 허용합니다.", question: "고인과 함께한 시간 중 기억하고 싶은 순간이 있으신가요?", avoid: "모든 일에는 다 이유가 있습니다." }, bible: [ { ref: "시 34:18", why: "상한 마음을 품으시는 하나님" }, { ref: "요 11:33-35", why: "슬픔에 함께하시는 예수님" }, { ref: "계 21:4", why: "눈물이 사라질 소망" } ], theology: { title: "웨슬리 신학 연결", description: "공동체의 사랑과 실제적인 자비의 실천을 중심으로 돌봄을 구성합니다." }, draft: "위로의 하나님, 사랑하는 이를 떠나보낸 가족의 슬픔을 품어 주옵소서. 쉽게 답할 수 없는 아픔 속에서도 함께 울고 서로 돌볼 힘을 허락하여 주옵소서. 아멘.", follow: "유가족의 의사를 존중하여 연락 가능 여부를 확인합니다. 필요시 추모와 애도의 시간을 지원합니다." },
+  { id: "counseling", no: 3, name: "신앙 상담", description: "경청 · 신앙 질문 · 영적 지도", defaultPrompt: "신앙에 회의를 느끼는 청년과 대화를 준비하고 있습니다.", guide: { approach: "의심을 신앙 부족으로 규정하지 않고 안전하게 질문할 공간을 마련합니다.", question: "그런 생각을 갖게 된 경험을 조금 더 들려줄 수 있을까요?", avoid: "그런 의심을 하면 안 됩니다." }, bible: [ { ref: "막 9:24", why: "믿음과 의심이 공존하는 인간의 모습" }, { ref: "요 20:24-29", why: "도마의 질문과 예수님의 응답" }, { ref: "시 13", why: "탄식과 신뢰의 긴장" } ], theology: { title: "웨슬리 신학 연결", description: "선행은총과 성화의 여정을 통해 신앙의 성장 과정을 살펴봅니다." }, draft: "하나님, 질문하고 고민하는 마음을 외면하지 않게 하시고, 서로 정직하게 이야기할 수 있는 용기를 주옵소서. 답을 서두르기보다 함께 걸어갈 지혜를 허락하옵소서. 아멘.", follow: "청년이 원할 경우 다음 대화 시간을 제안합니다. 필요에 따라 신뢰할 만한 공동체와 전문 지원을 연결합니다." },
+  { id: "research", no: 4, name: "신학 연구", description: "원전 · 신학 문헌 · 연구 검토", defaultPrompt: "웨슬리의 선행은총과 현대 목회상담의 연결점을 연구하고 싶습니다.", guide: { approach: "웨슬리 원전과 관련 학술논문, 현대 이론을 구분합니다.", question: "웨슬리의 선행은총은 목회상담에서 인간의 존엄성과 변화 가능성을 어떻게 설명하는가?", avoid: "임의의 해석으로 근거 없이 주장하지 않기" }, bible: [ { ref: "롬 5:8", why: "은총에 관한 신학적 논의" }, { ref: "엡 2:8-10", why: "은혜와 행위의 관계" }, { ref: "빌 2:12-13", why: "인간 응답과 하나님 역사의 관계" } ], theology: { title: "1차·2차 자료 검토", description: "웨슬리 표준설교와 감신대 학술자료 및 관련 논문의 서지를 확인합니다." }, draft: "연구 활용 초안: 선행은총의 개념, 인간 이해, 목회적 경청의 의미를 각각 정리한 뒤 학술 근거를 검증하고 교육 자료로 전환합니다.", follow: "검증된 연구 결과를 신앙 상담 시나리오의 참고자료로 연결합니다. 신학적 명제와 상담 실천을 구분하고 검증 가능한 연결점을 도출합니다." },
+];
 
 export default function PastoralPage() {
   const [screen, setScreen] = useState<Screen>("home");
   const [selectedScenario, setSelectedScenario] = useState<ScenarioId>("hospital");
-  const [situationInput, setSituationInput] = useState(scenarios.hospital.defaultPrompt);
+  const [situationInput, setSituationInput] = useState(scenarios[0].defaultPrompt);
   const [currentTab, setCurrentTab] = useState(0);
-  const [draftText, setDraftText] = useState(scenarios.hospital.draft);
+  const [draftText, setDraftText] = useState(scenarios[0].draft);
   const [pastoralCard, setPastoralCard] = useState<Array<{ id: string; title: string; content: string }>>([]);
   const [copied, setCopied] = useState(false);
-  const isInitialMount = useRef(true);
 
-  const scenario = scenarios[selectedScenario];
+  const scenario = scenarios.find(s => s.id === selectedScenario)!;
   const tabs = ["목양 가이드", "성경 말씀", "신학적 근거", "기도·연구 초안", "후속 돌봄"];
 
   const handleScenarioSelect = (id: ScenarioId) => {
     setSelectedScenario(id);
-    setSituationInput(scenarios[id].defaultPrompt);
-    setDraftText(scenarios[id].draft);
+    const scen = scenarios.find(s => s.id === id)!;
+    setSituationInput(scen.defaultPrompt);
+    setDraftText(scen.draft);
   };
 
   const handleStartWorkspace = () => {
@@ -139,19 +49,19 @@ export default function PastoralPage() {
     let content = "";
 
     switch (currentTab) {
-      case 0: // 목양 가이드
+      case 0:
         content = `목회적 접근: ${scenario.guide.approach}\n대화 질문: ${scenario.guide.question}\n피해야 할 표현: ${scenario.guide.avoid}`;
         break;
-      case 1: // 성경 말씀
+      case 1:
         content = scenario.bible.map(b => `${b.ref} - ${b.why}`).join("\n");
         break;
-      case 2: // 신학적 근거
+      case 2:
         content = `${scenario.theology.title}\n${scenario.theology.description}`;
         break;
-      case 3: // 기도·연구 초안
+      case 3:
         content = draftText;
         break;
-      case 4: // 후속 돌봄
+      case 4:
         content = scenario.follow;
         break;
     }
@@ -198,43 +108,43 @@ export default function PastoralPage() {
         />
 
         <div className={styles.contentWrapper}>
-          <section className={styles.homeSection}>
-            <h2 className={styles.homeTitle}>오늘 어떤 목회적 도움이 필요하신가요?</h2>
-            <p className={styles.homeSubtitle}>목회 상황을 선택하면 목양 준비부터 후속 돌봄까지 단계별로 안내합니다.</p>
+          <section className={styles.modeSection}>
+            <h2 className={styles.modeSectionTitle}>오늘 어떤 목회적 도움이 필요하신가요?</h2>
 
-            <div className={styles.scenarioGrid}>
-              {(Object.keys(scenarios) as ScenarioId[]).map((id) => (
+            <div className={styles.modeGrid}>
+              {scenarios.map((s) => (
                 <button
-                  key={id}
-                  onClick={() => handleScenarioSelect(id)}
-                  className={`${styles.scenarioButton} ${selectedScenario === id ? styles.scenarioButtonActive : ""}`}
+                  key={s.id}
+                  onClick={() => handleScenarioSelect(s.id)}
+                  className={`${styles.modeButton} ${selectedScenario === s.id ? styles.modeButtonActive : ""}`}
                 >
-                  <div className={styles.scenarioButtonName}>{scenarios[id].name}</div>
-                  <div className={`${styles.scenarioButtonDesc} ${selectedScenario === id ? styles.scenarioButtonDescActive : ""}`}>
-                    {scenarios[id].description}
+                  <div className={`${styles.modeButtonNumber} ${selectedScenario === s.id ? styles.modeButtonNumberActive : styles.modeButtonNumberInactive}`}>
+                    {s.no}
                   </div>
+                  <div className={styles.modeButtonLabel}>{s.name}</div>
+                  <p className={styles.modeButtonDescription}>{s.description}</p>
                 </button>
               ))}
             </div>
-
-            <section className={styles.situationInputSection}>
-              <h3 className={styles.situationInputTitle}>목양 상황을 구체적으로 알려주세요.</h3>
-              <textarea
-                className={styles.situationTextarea}
-                value={situationInput}
-                onChange={(e) => setSituationInput(e.target.value)}
-                rows={5}
-              />
-              <p className={styles.privacyWarning}>실제 성도 이름, 질병 정보 등 민감한 개인정보는 입력하지 마세요.</p>
-              <button
-                className={styles.startButton}
-                onClick={handleStartWorkspace}
-                disabled={!situationInput.trim()}
-              >
-                목양 준비 시작 →
-              </button>
-            </section>
           </section>
+
+          <div className={styles.inputPanel}>
+            <label className={styles.inputLabel}>목양 상황을 구체적으로 알려주세요.</label>
+            <textarea
+              className={styles.situationTextarea}
+              value={situationInput}
+              onChange={(e) => setSituationInput(e.target.value)}
+              rows={5}
+            />
+            <p className={styles.privacyWarning}>실제 성도 이름, 질병 정보 등 민감한 개인정보는 입력하지 마세요.</p>
+            <button
+              className={styles.inputButton}
+              onClick={handleStartWorkspace}
+              disabled={!situationInput.trim()}
+            >
+              목양 준비 시작 →
+            </button>
+          </div>
 
           <Notice variant="info" title="개인정보 보호">
             성도의 이름, 병명, 가정 형편 같은 정보는 입력하지 마세요. 결과 텍스트에 [성도 이름] 자리로
@@ -262,7 +172,7 @@ export default function PastoralPage() {
             <p className={styles.workspaceSituation}>{situationInput}</p>
           </div>
           <button
-            className={styles.backButton}
+            className={styles.inputButton}
             onClick={() => { setScreen("home"); setCurrentTab(0); setPastoralCard([]); }}
           >
             ← 다른 상황 선택
