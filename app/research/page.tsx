@@ -494,7 +494,7 @@ export default function ResearchPage() {
         <div className={styles.contentWrapper}>
           {/* Back & Header */}
           <div className={styles.resultsHeader}>
-            <button className={styles.backButton} onClick={() => { setScreen("search"); setSearchQuery(""); setExternalResults([]); }}>
+            <button className={styles.backButton} onClick={() => { setScreen("search"); setSearchQuery(""); }}>
               ← 돌아가기
             </button>
             <div className={styles.resultsTitle}>
@@ -526,44 +526,6 @@ export default function ResearchPage() {
               ))}
             </div>
           </div>
-
-          {/* External Search Results */}
-          {externalLoading && (
-            <div className={styles.externalSearchLoadingSection}>
-              <Loader2 size={24} className={styles.loadingSpinner} />
-              <p>외부 사이트에서 검색 중입니다...</p>
-            </div>
-          )}
-
-          {externalResults.length > 0 && (
-            <section className={styles.externalResultsSection}>
-              <h3 className={styles.externalResultsTitle}>📚 실제 사이트 검색 결과</h3>
-              <div className={styles.externalResultsGrid}>
-                {externalResults.map((result, idx) => (
-                  <a
-                    key={idx}
-                    href={result.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.externalResultCard}
-                  >
-                    <div className={styles.externalResultHeader}>
-                      <h4 className={styles.externalResultTitle}>{result.title}</h4>
-                      <span className={styles.externalResultSite}>{result.site === "riss" ? "RISS" : result.site === "dcollection" ? "dCollection" : "도서관"}</span>
-                    </div>
-                    <p className={styles.externalResultMeta}>
-                      {result.author && <span>{result.author}</span>}
-                      {result.year && <span> · {result.year}</span>}
-                    </p>
-                    {result.description && (
-                      <p className={styles.externalResultDesc}>{result.description}</p>
-                    )}
-                    <p className={styles.externalResultSource}>{result.source} →</p>
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
 
           {/* Results Grid */}
           <div className={styles.resultsGrid}>
