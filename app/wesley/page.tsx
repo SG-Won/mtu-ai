@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import ReactMarkdown from "react-markdown";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { theme } from "@/lib/theme";
@@ -59,6 +59,15 @@ export default function WesleyPage() {
   const [loading, setLoading] = useState(false);
   const [response, setResponse] = useState("");
   const [cacheStats, setCacheStats] = useState<{ read: number; creation: number } | null>(null);
+  const responseRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (response && responseRef.current) {
+      setTimeout(() => {
+        responseRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
+  }, [response]);
 
   const handleAsk = async () => {
     if (!question.trim()) return;
@@ -155,7 +164,7 @@ export default function WesleyPage() {
 
       {/* Response */}
       {response && (
-        <div className={styles.responseCard}>
+        <div ref={responseRef} className={styles.responseCard}>
           <h3 className={styles.responseTitle}>답변</h3>
           <div className={`${styles.responseContent} ${styles.markdown}`}>
             <ReactMarkdown>{response}</ReactMarkdown>
