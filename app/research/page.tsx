@@ -446,20 +446,15 @@ export default function ResearchPage() {
     );
   }
 
-  // Fetch external results when results screen loads
-  useEffect(() => {
-    if (screen === "results" && searchQuery && externalResults.length === 0) {
-      fetchExternalResults();
-    }
-  }, [screen, searchQuery]);
+  const fetchExternalResults = async (query: string) => {
+    if (!query || externalLoading) return;
 
-  const fetchExternalResults = async () => {
     setExternalLoading(true);
     try {
       const response = await fetch("/api/research/search-external", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: searchQuery }),
+        body: JSON.stringify({ query }),
       });
 
       if (!response.ok) {
@@ -477,6 +472,13 @@ export default function ResearchPage() {
       setExternalLoading(false);
     }
   };
+
+  // Fetch external results when results screen loads
+  useEffect(() => {
+    if (screen === "results" && searchQuery && externalResults.length === 0 && !externalLoading) {
+      fetchExternalResults(searchQuery);
+    }
+  }, [screen]);
 
   // Results Screen
   if (screen === "results") {
