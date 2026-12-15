@@ -118,9 +118,6 @@ export default function PastoralPage() {
                   onClick={() => handleScenarioSelect(s.id)}
                   className={`${styles.modeButton} ${selectedScenario === s.id ? styles.modeButtonActive : ""}`}
                 >
-                  <div className={`${styles.modeButtonNumber} ${selectedScenario === s.id ? styles.modeButtonNumberActive : styles.modeButtonNumberInactive}`}>
-                    {s.no}
-                  </div>
                   <div className={styles.modeButtonLabel}>{s.name}</div>
                   <p className={styles.modeButtonDescription}>{s.description}</p>
                 </button>
