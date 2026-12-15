@@ -307,6 +307,7 @@ export default function ResearchPage() {
                 className={styles.searchButton}
                 onClick={() => {
                   if (searchQuery.trim()) {
+                    setSelectedResourceType("all");
                     setScreen("results");
                   }
                 }}
@@ -324,6 +325,7 @@ export default function ResearchPage() {
                     className={styles.recommendedChip}
                     onClick={() => {
                       setSearchQuery(term);
+                      setSelectedResourceType("all");
                       setScreen("results");
                     }}
                   >
@@ -438,6 +440,14 @@ export default function ResearchPage() {
                 </button>
               ))}
             </div>
+          </div>
+
+          <div className={styles.resultsInfo}>
+            {filteredResources.length === 0 ? (
+              <p style={{ color: "#666", fontSize: "14px" }}>일치하는 자료가 없습니다. 검색어를 변경해보세요.</p>
+            ) : (
+              <p style={{ color: "#666", fontSize: "14px" }}>{filteredResources.length}개의 자료를 찾았습니다</p>
+            )}
           </div>
 
           <div className={styles.resultsGrid}>

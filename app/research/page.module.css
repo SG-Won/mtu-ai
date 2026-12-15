@@ -451,6 +451,14 @@
   color: var(--color-warning);
 }
 
+/* Results Info */
+.resultsInfo {
+  padding: var(--spacing-md);
+  background: var(--color-surface-soft);
+  border-radius: var(--border-radius-md);
+  text-align: center;
+}
+
 /* Results Grid */
 .resultsGrid {
   display: grid;
