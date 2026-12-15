@@ -320,7 +320,7 @@ export default function ResearchPage() {
       <div className={styles.container}>
         <PageBanner
           pageName="신학 연구"
-          title="🔬 AI 신학 연구 도우미"
+          title="신학 연구"
           description="학술자료 탐색부터 논문 이해, 연구 주제 확장까지 AI와 함께하는 신학 연구"
           category="학문"
         />

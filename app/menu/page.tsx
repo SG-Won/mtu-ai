@@ -7,7 +7,6 @@ import {
   Cross,
   Heart,
   MessageCircleQuestion,
-  GraduationCap,
   PenLine,
 } from "lucide-react";
 import styles from "./page.module.css";
@@ -41,7 +40,7 @@ const menuItems = [
   {
     href: "/research",
     label: "신학 연구",
-    icon: GraduationCap,
+    icon: null,
     description: "학술 자료와 연구 도구",
   },
   {
@@ -68,9 +67,9 @@ export default function MenuPage() {
             const Icon = item.icon;
             return (
               <Link key={item.href} href={item.href} className={styles.menuCard}>
-                <div className={styles.icon}>
+                {Icon && <div className={styles.icon}>
                   <Icon size={28} />
-                </div>
+                </div>}
                 <div>
                   <h2 className={styles.cardTitle}>{item.label}</h2>
                   <p className={styles.cardDescription}>{item.description}</p>

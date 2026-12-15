@@ -159,7 +159,7 @@ export default function PastoralPage() {
       <div className={styles.container}>
         <PageBanner
           pageName="목양 도우미"
-          title="AI 목양 워크스페이스"
+          title="목양 준비"
           description="말씀의 깊이와 사람을 향한 돌봄을 연결합니다."
           category="실천"
         />
