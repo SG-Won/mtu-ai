@@ -22,6 +22,7 @@ interface AIAnalysis {
   guide?: { approach: string; question: string; avoid: string };
   theology?: { title: string; description: string };
   draft?: string;
+  verses?: Array<{ ref: string; why: string }>;
 }
 
 // 마크다운을 JSX로 변환 (굵은 텍스트 처리)
@@ -80,7 +81,7 @@ export default function PastoralPage() {
 
       try {
         // AI 분석 병렬 요청
-        const [guideRes, theologyRes, draftRes] = await Promise.all([
+        const [guideRes, theologyRes, draftRes, versesRes] = await Promise.all([
           fetch("/api/pastoral/analyze-guidance", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -92,6 +93,11 @@ export default function PastoralPage() {
             body: JSON.stringify({ scenario: selectedScenario, situation: situationInput }),
           }),
           fetch("/api/pastoral/generate-draft", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ scenario: selectedScenario, situation: situationInput }),
+          }),
+          fetch("/api/pastoral/recommend-verses", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ scenario: selectedScenario, situation: situationInput }),
@@ -110,6 +116,10 @@ export default function PastoralPage() {
           const draftData = await draftRes.json();
           analysis.draft = draftData.content;
           setDraftText(draftData.content);
+        }
+        if (versesRes.ok) {
+          const versesData = await versesRes.json();
+          analysis.verses = versesData.verses;
         }
 
         setAiAnalysis(analysis);
@@ -303,17 +313,25 @@ export default function PastoralPage() {
           {currentTab === 1 && (
             <section className={styles.tabPane}>
               <h3 className={styles.tabTitle}>성경 말씀</h3>
-              <ul className={styles.versesList}>
-                {scenario.bible.map((b, idx) => (
-                  <li key={idx} className={styles.verseItem}>
-                    <span className={styles.verseRef}>{b.ref}</span>
-                    <span className={styles.verseDesc}>{b.why}</span>
-                    <a href={`/bible?q=${encodeURIComponent(b.ref)}`} className={styles.verseLink}>
-                      본문 보기 →
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              {loading && (
+                <div className={styles.loadingBox}>
+                  <Loader2 size={24} className={styles.loadingSpinner} />
+                  <span>상황에 맞는 성경 말씀을 추천 중입니다...</span>
+                </div>
+              )}
+              {!loading && aiAnalysis.verses && (
+                <ul className={styles.versesList}>
+                  {aiAnalysis.verses.map((b, idx) => (
+                    <li key={idx} className={styles.verseItem}>
+                      <span className={styles.verseRef}>{b.ref}</span>
+                      <span className={styles.verseDesc}>{b.why}</span>
+                      <a href={`/bible?q=${encodeURIComponent(b.ref)}`} className={styles.verseLink}>
+                        본문 보기 →
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </section>
           )}
 
