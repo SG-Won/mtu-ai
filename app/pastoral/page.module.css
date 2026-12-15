@@ -640,7 +640,8 @@
   }
 
   .tabButton {
-    min-width: 100px;
+    min-width: 110px;
+    min-height: 60px;
     font-size: 12px;
     padding: 12px 10px;
   }
