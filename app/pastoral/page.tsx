@@ -24,6 +24,17 @@ interface AIAnalysis {
   draft?: string;
 }
 
+// 마크다운 포맷팅 기호 제거
+function cleanMarkdown(text: string): string {
+  return text
+    .replace(/\*\*(.+?)\*\*/g, "$1") // **굵게** → 굵게
+    .replace(/\*(.+?)\*/g, "$1") // *이탤릭* → 이탤릭
+    .replace(/^#{1,6}\s+/gm, "") // # 헤딩 → 헤딩
+    .replace(/`(.+?)`/g, "$1") // `코드` → 코드
+    .replace(/\[(.+?)\]\(.+?\)/g, "$1") // [링크](url) → 링크
+    .trim();
+}
+
 export default function PastoralPage() {
   const [screen, setScreen] = useState<Screen>("home");
   const [selectedScenario, setSelectedScenario] = useState<ScenarioId>("hospital");
@@ -137,7 +148,7 @@ export default function PastoralPage() {
   };
 
   const handleCopyDraft = () => {
-    navigator.clipboard.writeText(draftText);
+    navigator.clipboard.writeText(cleanMarkdown(draftText));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -303,7 +314,7 @@ export default function PastoralPage() {
               <h3 className={styles.tabTitle}>기도·연구 초안</h3>
               <textarea
                 className={styles.draftTextarea}
-                value={draftText}
+                value={cleanMarkdown(draftText)}
                 onChange={(e) => setDraftText(e.target.value)}
               />
               <div className={styles.draftActions}>
