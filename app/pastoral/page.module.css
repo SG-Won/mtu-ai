@@ -249,6 +249,21 @@
   color: var(--color-text);
 }
 
+.loadingText {
+  margin: 0 0 var(--spacing-md) 0;
+  padding: var(--spacing-md);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+  border-radius: var(--border-radius-md);
+  font-size: 13px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
 /* Guide Content */
 .guideContent {
   display: flex;

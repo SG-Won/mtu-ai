@@ -18,6 +18,12 @@ const scenarios: Array<{ id: ScenarioId; no: number; name: string; description: 
   { id: "research", no: 4, name: "신학 연구", description: "원전 · 신학 문헌 · 연구 검토", defaultPrompt: "웨슬리의 선행은총과 현대 목회상담의 연결점을 연구하고 싶습니다.", guide: { approach: "웨슬리 원전과 관련 학술논문, 현대 이론을 구분합니다.", question: "웨슬리의 선행은총은 목회상담에서 인간의 존엄성과 변화 가능성을 어떻게 설명하는가?", avoid: "임의의 해석으로 근거 없이 주장하지 않기" }, bible: [ { ref: "롬 5:8", why: "은총에 관한 신학적 논의" }, { ref: "엡 2:8-10", why: "은혜와 행위의 관계" }, { ref: "빌 2:12-13", why: "인간 응답과 하나님 역사의 관계" } ], theology: { title: "1차·2차 자료 검토", description: "웨슬리 표준설교와 감신대 학술자료 및 관련 논문의 서지를 확인합니다." }, draft: "연구 활용 초안: 선행은총의 개념, 인간 이해, 목회적 경청의 의미를 각각 정리한 뒤 학술 근거를 검증하고 교육 자료로 전환합니다.", follow: "검증된 연구 결과를 신앙 상담 시나리오의 참고자료로 연결합니다. 신학적 명제와 상담 실천을 구분하고 검증 가능한 연결점을 도출합니다." },
 ];
 
+interface AIAnalysis {
+  guide?: { approach: string; question: string; avoid: string };
+  theology?: { title: string; description: string };
+  draft?: string;
+}
+
 export default function PastoralPage() {
   const [screen, setScreen] = useState<Screen>("home");
   const [selectedScenario, setSelectedScenario] = useState<ScenarioId>("hospital");
@@ -26,6 +32,9 @@ export default function PastoralPage() {
   const [draftText, setDraftText] = useState(scenarios[0].draft);
   const [pastoralCard, setPastoralCard] = useState<Array<{ id: string; title: string; content: string }>>([]);
   const [copied, setCopied] = useState(false);
+  const [aiAnalysis, setAiAnalysis] = useState<AIAnalysis>({});
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const scenario = scenarios.find(s => s.id === selectedScenario)!;
   const tabs = ["목양 가이드", "성경 말씀", "신학적 근거", "기도·연구 초안", "후속 돌봄"];
@@ -37,10 +46,54 @@ export default function PastoralPage() {
     setDraftText(scen.draft);
   };
 
-  const handleStartWorkspace = () => {
+  const handleStartWorkspace = async () => {
     if (situationInput.trim()) {
       setScreen("workspace");
       setCurrentTab(0);
+      setLoading(true);
+      setError("");
+
+      try {
+        // AI 분석 병렬 요청
+        const [guideRes, theologyRes, draftRes] = await Promise.all([
+          fetch("/api/pastoral/analyze-guidance", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ scenario: selectedScenario, situation: situationInput }),
+          }),
+          fetch("/api/pastoral/analyze-theology", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ scenario: selectedScenario, situation: situationInput }),
+          }),
+          fetch("/api/pastoral/generate-draft", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ scenario: selectedScenario, situation: situationInput }),
+          }),
+        ]);
+
+        const analysis: AIAnalysis = {};
+
+        if (guideRes.ok) {
+          analysis.guide = await guideRes.json();
+        }
+        if (theologyRes.ok) {
+          analysis.theology = await theologyRes.json();
+        }
+        if (draftRes.ok) {
+          const draftData = await draftRes.json();
+          analysis.draft = draftData.content;
+          setDraftText(draftData.content);
+        }
+
+        setAiAnalysis(analysis);
+      } catch (err: any) {
+        console.error("AI 분석 오류:", err);
+        setError("AI 분석 중 오류가 발생했습니다. 기본값을 사용합니다.");
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -196,18 +249,20 @@ export default function PastoralPage() {
           {currentTab === 0 && (
             <section className={styles.tabPane}>
               <h3 className={styles.tabTitle}>목양 가이드</h3>
+              {loading && <p className={styles.loadingText}>AI가 목양 가이드를 분석 중입니다...</p>}
+              {error && <p style={{ color: "#dc2626", fontSize: "12px" }}>⚠️ {error}</p>}
               <div className={styles.guideContent}>
                 <div className={styles.guideItem}>
                   <div className={styles.guideLabel}>목회적 접근</div>
-                  <p className={styles.guideText}>{scenario.guide.approach}</p>
+                  <p className={styles.guideText}>{aiAnalysis.guide?.approach || scenario.guide.approach}</p>
                 </div>
                 <div className={styles.guideItem}>
                   <div className={styles.guideLabel}>대화 질문</div>
-                  <p className={styles.guideText}>{scenario.guide.question}</p>
+                  <p className={styles.guideText}>{aiAnalysis.guide?.question || scenario.guide.question}</p>
                 </div>
                 <div className={styles.guideItem}>
                   <div className={styles.guideLabel}>피해야 할 표현</div>
-                  <p className={styles.guideText}>{scenario.guide.avoid}</p>
+                  <p className={styles.guideText}>{aiAnalysis.guide?.avoid || scenario.guide.avoid}</p>
                 </div>
               </div>
             </section>
@@ -233,10 +288,11 @@ export default function PastoralPage() {
           {currentTab === 2 && (
             <section className={styles.tabPane}>
               <h3 className={styles.tabTitle}>신학적 근거</h3>
+              {loading && <p className={styles.loadingText}>AI가 신학적 근거를 분석 중입니다...</p>}
               <div className={styles.theologyContent}>
                 <div className={styles.theologyItem}>
-                  <div className={styles.theologyLabel}>{scenario.theology.title}</div>
-                  <p className={styles.theologyText}>{scenario.theology.description}</p>
+                  <div className={styles.theologyLabel}>{aiAnalysis.theology?.title || scenario.theology.title}</div>
+                  <p className={styles.theologyText}>{aiAnalysis.theology?.description || scenario.theology.description}</p>
                 </div>
               </div>
             </section>
