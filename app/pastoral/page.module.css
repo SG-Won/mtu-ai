@@ -248,19 +248,32 @@
   color: var(--color-text);
 }
 
-.loadingText {
-  margin: 0 0 var(--spacing-md) 0;
-  padding: var(--spacing-md);
+.loadingBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin: var(--spacing-xl) 0;
+  padding: var(--spacing-xl) var(--spacing-lg);
   background: var(--color-primary-tint);
   color: var(--color-primary);
   border-radius: var(--border-radius-md);
-  font-size: 13px;
-  animation: pulse 2s infinite;
+  font-size: 14px;
+  font-weight: 500;
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+.loadingSpinner {
+  animation: spin 1s linear infinite;
+  flex: 0 0 auto;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Guide Content */

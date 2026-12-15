@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Copy, ChevronLeft, ChevronRight } from "lucide-react";
+import { Copy, ChevronLeft, ChevronRight, Loader2 } from "lucide-react";
 import { PageBanner } from "@/components/layout/PageBanner";
 import { Notice } from "@/components/ui/Notice";
 import { SourceBadge } from "@/components/ui/SourceBadge";
@@ -274,7 +274,12 @@ export default function PastoralPage() {
           {currentTab === 0 && (
             <section className={styles.tabPane}>
               <h3 className={styles.tabTitle}>목양 가이드</h3>
-              {loading && <p className={styles.loadingText}>AI가 목양 가이드를 분석 중입니다...</p>}
+              {loading && (
+                <div className={styles.loadingBox}>
+                  <Loader2 size={24} className={styles.loadingSpinner} />
+                  <span>AI가 목양 가이드를 분석 중입니다...</span>
+                </div>
+              )}
               {error && <p style={{ color: "#dc2626", fontSize: "12px" }}>⚠️ {error}</p>}
               {!loading && aiAnalysis.guide && (
                 <div className={styles.guideContent}>
@@ -315,7 +320,12 @@ export default function PastoralPage() {
           {currentTab === 2 && (
             <section className={styles.tabPane}>
               <h3 className={styles.tabTitle}>신학적 근거</h3>
-              {loading && <p className={styles.loadingText}>AI가 신학적 근거를 분석 중입니다...</p>}
+              {loading && (
+                <div className={styles.loadingBox}>
+                  <Loader2 size={24} className={styles.loadingSpinner} />
+                  <span>AI가 신학적 근거를 분석 중입니다...</span>
+                </div>
+              )}
               {!loading && aiAnalysis.theology && (
                 <div className={styles.theologyContent}>
                   <div className={styles.theologyItem}>
@@ -330,7 +340,12 @@ export default function PastoralPage() {
           {currentTab === 3 && (
             <section className={styles.tabPane}>
               <h3 className={styles.tabTitle}>기도·연구 초안</h3>
-              {loading && <p className={styles.loadingText}>AI가 기도문/초안을 생성 중입니다...</p>}
+              {loading && (
+                <div className={styles.loadingBox}>
+                  <Loader2 size={24} className={styles.loadingSpinner} />
+                  <span>AI가 기도문/초안을 생성 중입니다...</span>
+                </div>
+              )}
               {!loading && aiAnalysis.draft && (
                 <>
                   <div className={styles.draftDisplay}>
