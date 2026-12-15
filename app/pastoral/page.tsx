@@ -63,10 +63,12 @@ export default function PastoralPage() {
     setSituationInput(scen.defaultPrompt);
     setDraftText(scen.draft);
 
-    // 입력 패널로 스크롤
-    setTimeout(() => {
-      inputPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 100);
+    // 모바일에서만 입력 패널로 스크롤
+    if (typeof window !== "undefined" && window.innerWidth <= 767) {
+      setTimeout(() => {
+        inputPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
   };
 
   const handleStartWorkspace = async () => {
