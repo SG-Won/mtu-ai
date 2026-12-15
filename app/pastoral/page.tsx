@@ -41,6 +41,8 @@ function renderMarkdown(text: string) {
 }
 
 export default function PastoralPage() {
+  const inputPanelRef = useRef<HTMLDivElement>(null);
+
   const [screen, setScreen] = useState<Screen>("home");
   const [selectedScenario, setSelectedScenario] = useState<ScenarioId>("hospital");
   const [situationInput, setSituationInput] = useState(scenarios[0].defaultPrompt);
@@ -60,6 +62,11 @@ export default function PastoralPage() {
     const scen = scenarios.find(s => s.id === id)!;
     setSituationInput(scen.defaultPrompt);
     setDraftText(scen.draft);
+
+    // 입력 패널로 스크롤
+    setTimeout(() => {
+      inputPanelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
   };
 
   const handleStartWorkspace = async () => {
@@ -194,7 +201,7 @@ export default function PastoralPage() {
             </div>
           </section>
 
-          <div className={styles.inputPanel}>
+          <div className={styles.inputPanel} ref={inputPanelRef}>
             <label className={styles.inputLabel}>목양 상황을 구체적으로 알려주세요.</label>
             <textarea
               className={styles.situationTextarea}
