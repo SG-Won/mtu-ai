@@ -35,7 +35,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--spacing-sm);
+  gap: 8px;
   padding: 14px 16px;
   min-height: 84px;
   border: 1px solid var(--color-border);
@@ -60,8 +60,8 @@
 }
 
 .modeButtonNumber {
-  width: 32px;
-  height: 32px;
+  width: 25px;
+  height: 25px;
   border-radius: var(--border-radius-sm);
   display: flex;
   align-items: center;
@@ -81,7 +81,7 @@
 }
 
 .modeButtonLabel {
-  margin: 0 0 3px;
+  margin: 0 0 5px;
   font-size: 15px;
   font-weight: 600;
 }
