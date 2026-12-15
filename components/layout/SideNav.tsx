@@ -8,6 +8,7 @@ import {
   Cross,
   Heart,
   MessageCircleQuestion,
+  GraduationCap,
   PenLine,
 } from "lucide-react";
 import styles from "./SideNav.module.css";
@@ -18,7 +19,7 @@ const menuItems = [
   { href: "/sermon", label: "설교 도우미", icon: Cross },
   { href: "/pastoral", label: "목양 도우미", icon: Heart },
   { href: "/wesley", label: "웨슬리 Q&A", icon: MessageCircleQuestion },
-  { href: "/research", label: "신학 연구", icon: null },
+  { href: "/research", label: "신학 연구", icon: GraduationCap },
   { href: "/study", label: "말씀 학습", icon: PenLine },
 ];
 
@@ -40,7 +41,7 @@ export function SideNav() {
                   aria-current={isActive ? "page" : undefined}
                   className={styles.navLink}
                 >
-                  {Icon && <Icon size={18} />}
+                  <Icon size={18} />
                   <span>{item.label}</span>
                 </Link>
               </li>
