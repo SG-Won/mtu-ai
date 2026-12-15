@@ -16,45 +16,64 @@ interface SearchResponse {
   results: ExternalSearchResult[];
 }
 
+const axiosInstance = axios.create({
+  timeout: 8000,
+  headers: {
+    "User-Agent":
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+  },
+});
+
 // RISS 검색 (학술논문)
 async function searchRISS(query: string): Promise<ExternalSearchResult[]> {
   try {
     const url = `https://www.riss.kr/search?q=${encodeURIComponent(query)}`;
-    const { data } = await axios.get(url, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-      },
-      timeout: 5000,
-    });
+    const { data } = await axiosInstance.get(url);
 
     const $ = cheerio.load(data);
     const results: ExternalSearchResult[] = [];
 
-    $("div.db_lsitems").each((_, element) => {
+    // 여러 가능한 셀렉터 시도
+    $("div.db_lsitems, div.search-result-item, li.result-item").each((_, element) => {
       const $elem = $(element);
-      const title = $elem.find("p.title a").text().trim();
-      const author = $elem.find("p.writer").text().trim();
-      const year = $elem.find("p.writer span").text().trim();
-      const description = $elem.find("p.descText").text().trim();
-      const link = $elem.find("p.title a").attr("href") || "";
 
-      if (title) {
+      // 제목 추출 (여러 방식 시도)
+      let title = $elem.find("p.title a, h3 a, .title a, a[title]").first().text().trim();
+
+      // 더 넓은 범위로 검색
+      if (!title) {
+        title = $elem.find("a").first().text().trim();
+      }
+
+      let author = $elem.find("p.writer, .author, .writer, span.writer").text().trim();
+      let year = $elem.find("span.year, .published").text().trim() || "정보 없음";
+      let description = $elem.find("p.descText, .description, .summary").text().trim();
+      let link = $elem.find("p.title a, h3 a, .title a").first().attr("href") || "";
+
+      if (!link) {
+        link = $elem.find("a[href*='detail']").first().attr("href") || "";
+      }
+
+      if (title && link) {
+        const fullUrl = link.startsWith("http")
+          ? link
+          : `https://www.riss.kr${link}`;
+
         results.push({
-          title,
-          author: author.split("·")[0]?.trim() || author,
+          title: title.substring(0, 100),
+          author: author.split("·")[0]?.trim() || "저자 정보 없음",
           year,
           source: "RISS 학술논문",
-          description: description.substring(0, 100),
-          url: `https://www.riss.kr${link}`,
+          description: description.substring(0, 80),
+          url: fullUrl,
           site: "riss",
         });
       }
     });
 
     return results.slice(0, 5);
-  } catch (error) {
-    console.error("RISS search error:", error);
+  } catch (error: any) {
+    console.error("RISS search error:", error.message);
     return [];
   }
 }
@@ -63,40 +82,34 @@ async function searchRISS(query: string): Promise<ExternalSearchResult[]> {
 async function searchDCollection(query: string): Promise<ExternalSearchResult[]> {
   try {
     const url = `https://mtu.dcollection.net/srch/srchSearch?keyword=${encodeURIComponent(query)}`;
-    const { data } = await axios.get(url, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-      },
-      timeout: 5000,
-    });
+    const { data } = await axiosInstance.get(url);
 
     const $ = cheerio.load(data);
     const results: ExternalSearchResult[] = [];
 
-    $("div.search-result-item, article.item").each((_, element) => {
+    // 가능한 모든 결과 아이템 셀렉터
+    $("div.search-result, div.result-item, li.item, tr").each((_, element) => {
       const $elem = $(element);
-      const title =
-        $elem.find("h3 a, .title a, a.result_title").text().trim() ||
-        $elem.find("h4 a").text().trim();
-      const author =
-        $elem.find(".author, .writer, .creator").text().trim() ||
-        $elem.find("p:contains('저자')").text().trim();
-      const link =
-        $elem.find("h3 a, .title a, a.result_title").attr("href") ||
-        $elem.find("h4 a").attr("href") ||
-        "";
-      const year = $elem.find(".year, span:contains('년')").text().trim();
+
+      let title = $elem.find("h3 a, .title a, a.result_title, h4 a").text().trim();
+      if (!title) {
+        title = $elem.find("a").first().text().trim();
+      }
+
+      let author = $elem.find(".author, .writer, .creator, td:nth-child(2)").text().trim();
+      let link = $elem.find("h3 a, .title a, a.result_title").first().attr("href") || $elem.find("a").first().attr("href") || "";
+      let year = $elem.find(".year, .published").text().trim() || "정보 없음";
 
       if (title && link) {
         const fullUrl = link.startsWith("http")
           ? link
           : `https://mtu.dcollection.net${link}`;
+
         results.push({
-          title,
-          author: author.split("·")[0]?.trim() || author,
+          title: title.substring(0, 100),
+          author: author.split("·")[0]?.trim() || "저자 정보 없음",
           year,
-          source: "감신 학위논문 (dCollection)",
+          source: "감신 학위논문",
           url: fullUrl,
           site: "dcollection",
         });
@@ -104,8 +117,8 @@ async function searchDCollection(query: string): Promise<ExternalSearchResult[]>
     });
 
     return results.slice(0, 5);
-  } catch (error) {
-    console.error("dCollection search error:", error);
+  } catch (error: any) {
+    console.error("dCollection search error:", error.message);
     return [];
   }
 }
@@ -113,35 +126,29 @@ async function searchDCollection(query: string): Promise<ExternalSearchResult[]>
 // 감신 도서관 검색
 async function searchLibrary(query: string): Promise<ExternalSearchResult[]> {
   try {
-    const url = `https://lib.mtu.ac.kr/search/Search.Result?q=${encodeURIComponent(query)}`;
-    const { data } = await axios.get(url, {
-      headers: {
-        "User-Agent":
-          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-      },
-      timeout: 5000,
-    });
+    const url = `https://lib.mtu.ac.kr/search?q=${encodeURIComponent(query)}`;
+    const { data } = await axiosInstance.get(url);
 
     const $ = cheerio.load(data);
     const results: ExternalSearchResult[] = [];
 
-    $("div.resultItem, tr.result, li.search-item").each((_, element) => {
+    // 가능한 모든 결과 아이템 셀렉터
+    $("div.result-item, div.search-item, li.item, tr.result").each((_, element) => {
       const $elem = $(element);
-      const title =
-        $elem.find("a.title, .title a, h3 a").text().trim() ||
-        $elem.find("td:first a").text().trim();
-      const author =
-        $elem.find(".author, .writer, td:nth-child(2)").text().trim();
-      const link = $elem.find("a.title, .title a, h3 a, td:first a").attr("href") || "";
-      const year = $elem.find(".year, .published").text().trim();
+
+      let title = $elem.find("a.title, .title a, h3 a").text().trim() || $elem.find("td a").first().text().trim();
+      let author = $elem.find(".author, .writer, td:nth-child(2)").text().trim();
+      let link = $elem.find("a.title, .title a, h3 a, td a").first().attr("href") || "";
+      let year = $elem.find(".year, .published").text().trim() || "정보 없음";
 
       if (title && link) {
         const fullUrl = link.startsWith("http")
           ? link
           : `https://lib.mtu.ac.kr${link}`;
+
         results.push({
-          title,
-          author: author.split("·")[0]?.trim() || author,
+          title: title.substring(0, 100),
+          author: author.split("·")[0]?.trim() || "저자 정보 없음",
           year,
           source: "감신 도서관",
           url: fullUrl,
@@ -151,8 +158,8 @@ async function searchLibrary(query: string): Promise<ExternalSearchResult[]> {
     });
 
     return results.slice(0, 5);
-  } catch (error) {
-    console.error("Library search error:", error);
+  } catch (error: any) {
+    console.error("Library search error:", error.message);
     return [];
   }
 }
@@ -168,27 +175,26 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 병렬로 모든 검색 실행
-    const [rissResults, dcollectionResults, libraryResults] = await Promise.all([
+    // 병렬로 모든 검색 실행 (각각 에러 처리)
+    const results = await Promise.allSettled([
       searchRISS(query),
       searchDCollection(query),
       searchLibrary(query),
     ]);
 
-    const allResults = [
-      ...rissResults,
-      ...dcollectionResults,
-      ...libraryResults,
-    ];
+    const allResults = results
+      .filter((r) => r.status === "fulfilled")
+      .flatMap((r) => (r as PromiseFulfilledResult<ExternalSearchResult[]>).value);
 
+    // 결과가 없어도 성공 응답 (실패하지 않음)
     return NextResponse.json({
       results: allResults,
     } as SearchResponse);
   } catch (error: any) {
     console.error("External search error:", error);
-    return NextResponse.json(
-      { error: error.message || "검색 중 오류가 발생했습니다" },
-      { status: 500 }
-    );
+    // 에러가 발생해도 빈 결과 반환 (페이지 崩壊 방지)
+    return NextResponse.json({
+      results: [],
+    } as SearchResponse);
   }
 }

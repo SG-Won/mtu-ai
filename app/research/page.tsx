@@ -461,6 +461,13 @@ export default function ResearchPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ query: searchQuery }),
       });
+
+      if (!response.ok) {
+        console.error("API error:", response.status);
+        setExternalResults([]);
+        return;
+      }
+
       const data = await response.json();
       setExternalResults(data.results || []);
     } catch (error) {
