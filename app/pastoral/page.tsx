@@ -276,20 +276,22 @@ export default function PastoralPage() {
               <h3 className={styles.tabTitle}>목양 가이드</h3>
               {loading && <p className={styles.loadingText}>AI가 목양 가이드를 분석 중입니다...</p>}
               {error && <p style={{ color: "#dc2626", fontSize: "12px" }}>⚠️ {error}</p>}
-              <div className={styles.guideContent}>
-                <div className={styles.guideItem}>
-                  <div className={styles.guideLabel}>목회적 접근</div>
-                  <p className={styles.guideText}>{aiAnalysis.guide?.approach || scenario.guide.approach}</p>
+              {!loading && aiAnalysis.guide && (
+                <div className={styles.guideContent}>
+                  <div className={styles.guideItem}>
+                    <div className={styles.guideLabel}>목회적 접근</div>
+                    <p className={styles.guideText}>{aiAnalysis.guide.approach}</p>
+                  </div>
+                  <div className={styles.guideItem}>
+                    <div className={styles.guideLabel}>대화 질문</div>
+                    <p className={styles.guideText}>{aiAnalysis.guide.question}</p>
+                  </div>
+                  <div className={styles.guideItem}>
+                    <div className={styles.guideLabel}>피해야 할 표현</div>
+                    <p className={styles.guideText}>{aiAnalysis.guide.avoid}</p>
+                  </div>
                 </div>
-                <div className={styles.guideItem}>
-                  <div className={styles.guideLabel}>대화 질문</div>
-                  <p className={styles.guideText}>{aiAnalysis.guide?.question || scenario.guide.question}</p>
-                </div>
-                <div className={styles.guideItem}>
-                  <div className={styles.guideLabel}>피해야 할 표현</div>
-                  <p className={styles.guideText}>{aiAnalysis.guide?.avoid || scenario.guide.avoid}</p>
-                </div>
-              </div>
+              )}
             </section>
           )}
 
@@ -314,30 +316,37 @@ export default function PastoralPage() {
             <section className={styles.tabPane}>
               <h3 className={styles.tabTitle}>신학적 근거</h3>
               {loading && <p className={styles.loadingText}>AI가 신학적 근거를 분석 중입니다...</p>}
-              <div className={styles.theologyContent}>
-                <div className={styles.theologyItem}>
-                  <div className={styles.theologyLabel}>{aiAnalysis.theology?.title || scenario.theology.title}</div>
-                  <p className={styles.theologyText}>{aiAnalysis.theology?.description || scenario.theology.description}</p>
+              {!loading && aiAnalysis.theology && (
+                <div className={styles.theologyContent}>
+                  <div className={styles.theologyItem}>
+                    <div className={styles.theologyLabel}>{aiAnalysis.theology.title}</div>
+                    <p className={styles.theologyText}>{aiAnalysis.theology.description}</p>
+                  </div>
                 </div>
-              </div>
+              )}
             </section>
           )}
 
           {currentTab === 3 && (
             <section className={styles.tabPane}>
               <h3 className={styles.tabTitle}>기도·연구 초안</h3>
-              <div className={styles.draftDisplay}>
-                {renderMarkdown(draftText)}
-              </div>
-              <div className={styles.draftActions}>
-                <button
-                  className={styles.copyButton}
-                  onClick={handleCopyDraft}
-                >
-                  <Copy size={16} />
-                  {copied ? "복사됨" : "복사하기"}
-                </button>
-              </div>
+              {loading && <p className={styles.loadingText}>AI가 기도문/초안을 생성 중입니다...</p>}
+              {!loading && aiAnalysis.draft && (
+                <>
+                  <div className={styles.draftDisplay}>
+                    {renderMarkdown(draftText)}
+                  </div>
+                  <div className={styles.draftActions}>
+                    <button
+                      className={styles.copyButton}
+                      onClick={handleCopyDraft}
+                    >
+                      <Copy size={16} />
+                      {copied ? "복사됨" : "복사하기"}
+                    </button>
+                  </div>
+                </>
+              )}
             </section>
           )}
 
