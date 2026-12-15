@@ -119,6 +119,7 @@ export default function WesleyPage() {
           disabled={loading || !question.trim()}
           className={styles.questionButton}
         >
+          {loading && <span className={styles.spinner}>⏳</span>}
           {loading ? "답변 생성 중..." : "질문하기"}
         </button>
       </div>
