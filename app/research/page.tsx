@@ -294,14 +294,17 @@ export default function ResearchPage() {
   const filteredResources = useMemo(() => {
     let results = sampleResources;
 
-    if (searchQuery) {
+    // 검색어가 있으면 필터링, 없으면 모든 샘플 데이터 반환
+    if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
-      results = results.filter(
+      const filtered = results.filter(
         (r) =>
           r.title.toLowerCase().includes(q) ||
           r.author.toLowerCase().includes(q) ||
           r.topics.some((t) => t.toLowerCase().includes(q))
       );
+      // 필터 결과가 있으면 사용, 없으면 모든 샘플 반환 (프로토타입)
+      results = filtered.length > 0 ? filtered : results;
     }
 
     if (selectedResourceType !== "all") {
