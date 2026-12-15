@@ -88,11 +88,37 @@
   cursor: pointer;
   transition: all 0.2s;
   line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .exampleButton:hover {
   background: var(--color-primary-tint);
   border-color: var(--color-primary);
+}
+
+.exampleTagsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.exampleTag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  background: var(--color-primary);
+  color: var(--color-card-bg);
+  border-radius: 12px;
+  cursor: default;
+  pointer-events: none;
+}
+
+.exampleButtonText {
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 @media (max-width: 767px) {

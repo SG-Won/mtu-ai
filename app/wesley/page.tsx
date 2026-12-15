@@ -6,13 +6,36 @@ import { PageBanner } from "@/components/layout/PageBanner";
 import { theme } from "@/lib/theme";
 import styles from "./page.module.css";
 
-const exampleQuestions = [
-  "웨슬리의 선행은총 개념은 아우구스티누스의 은총론 및 칼뱅의 예정론과 어떤 신학적 차이를 가지는가?",
-  "웨슬리의 그리스도인의 완전은 점진적 성화와 순간적 성화의 관계를 어떻게 설명하는가?",
-  "웨슬리의 칭의와 성화의 관계는 루터의 이신칭의론과 어떤 차이가 있는가?",
-  "웨슬리의 성령의 증거 교리는 구원의 확신을 개인의 종교적 경험과 어떻게 연결하는가?",
-  "웨슬리 신학에서 성경·전통·이성·경험의 관계는 어떻게 이해되어야 하는가?",
-  "웨슬리의 개인적 성화와 사회적 성화는 어떤 신학적 관계를 가지는가?",
+interface ExampleQuestion {
+  text: string;
+  tags: string[];
+}
+
+const exampleQuestions: ExampleQuestion[] = [
+  {
+    text: "웨슬리의 선행은총 개념은 아우구스티누스의 은총론 및 칼뱅의 예정론과 어떤 신학적 차이를 가지는가?",
+    tags: ["은총론", "예정론"],
+  },
+  {
+    text: "웨슬리의 그리스도인의 완전은 점진적 성화와 순간적 성화의 관계를 어떻게 설명하는가?",
+    tags: ["성화론", "완전성"],
+  },
+  {
+    text: "웨슬리의 칭의와 성화의 관계는 루터의 이신칭의론과 어떤 차이가 있는가?",
+    tags: ["칭의론", "성화론"],
+  },
+  {
+    text: "웨슬리의 성령의 증거 교리는 구원의 확신을 개인의 종교적 경험과 어떻게 연결하는가?",
+    tags: ["성령론", "구원론"],
+  },
+  {
+    text: "웨슬리 신학에서 성경·전통·이성·경험의 관계는 어떻게 이해되어야 하는가?",
+    tags: ["웨슬리안 사변형"],
+  },
+  {
+    text: "웨슬리의 개인적 성화와 사회적 성화는 어떤 신학적 관계를 가지는가?",
+    tags: ["성화론", "사회윤리"],
+  },
 ];
 
 export default function WesleyPage() {
@@ -47,6 +70,10 @@ export default function WesleyPage() {
 
   const handleExampleQuestion = (q: string) => {
     setQuestion(q);
+  };
+
+  const handleTagClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
   };
 
   return (
@@ -89,10 +116,21 @@ export default function WesleyPage() {
           {exampleQuestions.map((q, idx) => (
             <button
               key={idx}
-              onClick={() => handleExampleQuestion(q)}
+              onClick={() => handleExampleQuestion(q.text)}
               className={styles.exampleButton}
             >
-              {q}
+              <div className={styles.exampleTagsContainer}>
+                {q.tags.map((tag, tagIdx) => (
+                  <span
+                    key={tagIdx}
+                    className={styles.exampleTag}
+                    onClick={handleTagClick}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <div className={styles.exampleButtonText}>{q.text}</div>
             </button>
           ))}
         </div>
