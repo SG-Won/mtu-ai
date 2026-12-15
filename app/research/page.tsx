@@ -242,7 +242,7 @@ const getMockDetailedAnalysis = (resource: ResearchResource): DetailedAnalysis =
       `다양한 신학 전통 간의 ${resource.topics[0]}에 대한 이해 차이는?`,
       `미래 신학에서 ${resource.topics[0]}의 역할은 무엇일 것인가?`,
     ],
-    relatedResources: sampleResources.slice(0, 2).map((r) => r.id !== resource.id ? r : sampleResources[2]),
+    relatedResources: sampleResources.filter((r) => r.id !== resource.id).slice(0, 2),
     aiResponses: {
       simplify: `이 연구는 ${resource.topics.join(", ")}에 대한 신학적 이해를 돕습니다. 복잡한 이론을 목회자와 신학생이 이해할 수 있도록 설명하고 있습니다.`,
       concepts: `${resource.topics[0]}은 여러 신학 전통에서 다르게 이해되어 왔습니다. 이 논문은 이러한 다양성을 인정하면서도 통합적 이해를 추구합니다.`,
