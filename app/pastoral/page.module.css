@@ -12,94 +12,285 @@
   gap: var(--spacing-xl);
 }
 
-/* Situation Selection Section */
-.situationSection {
+/* ===== HOME SCREEN ===== */
+.homeSection {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-xl);
 }
 
-.situationTitle {
+.homeTitle {
   margin: 0;
-  font-size: 16px;
+  font-size: 24px;
   font-weight: 600;
   color: var(--color-text);
 }
 
-.situationGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: var(--spacing-sm);
+.homeSubtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
 }
 
-.situationButton {
-  min-height: 72px;
-  padding: var(--spacing-lg) var(--spacing-md);
+/* Scenario Selection Grid */
+.scenarioGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.scenarioButton {
+  padding: var(--spacing-lg);
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-md);
   background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
   text-align: left;
   cursor: pointer;
   transition: all 0.2s;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.situationButtonActive {
+.scenarioButton:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+}
+
+.scenarioButtonActive {
   border-color: var(--color-primary);
   background: var(--color-primary);
   color: var(--color-surface);
 }
 
-.situationButtonLabel {
-  font-size: 15px;
+.scenarioButtonName {
+  font-size: 16px;
   font-weight: 600;
 }
 
-.situationButtonHint {
-  margin-top: 2px;
-  font-size: 12px;
+.scenarioButtonDesc {
+  font-size: 13px;
   color: var(--color-text-muted);
+  line-height: 1.5;
 }
 
-.situationButtonHintActive {
+.scenarioButtonDescActive {
   color: var(--color-on-deep-muted);
 }
 
-/* Main Content */
-.mainContent {
+/* Situation Input */
+.situationInputSection {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-xl);
-  align-items: flex-start;
-}
-
-/* Recommended Verses Section */
-.versesSection {
-  flex: 1 1 340px;
-  min-width: 0;
+  flex-direction: column;
+  gap: var(--spacing-md);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-md);
-  box-shadow: var(--shadow-card);
+  padding: var(--spacing-xl);
 }
 
-.versesSectionHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-sm);
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.versesSectionTitle {
+.situationInputTitle {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
   color: var(--color-text);
 }
 
+.situationTextarea {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--border-radius-md);
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  box-sizing: border-box;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.situationTextarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-tint);
+}
+
+.privacyWarning {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.startButton {
+  padding: 0 var(--spacing-lg);
+  height: 44px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  align-self: flex-start;
+}
+
+.startButton:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.startButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ===== WORKSPACE SCREEN ===== */
+.workspaceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+}
+
+.workspaceHeaderInfo {
+  flex: 1;
+}
+
+.workspaceTitle {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.workspaceSituation {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+.backButton {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background: var(--color-surface);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.backButton:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+}
+
+/* Tabs */
+.tabsContainer {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  overflow-x: auto;
+}
+
+.tabsList {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabButton {
+  flex: 1;
+  min-width: 120px;
+  padding: var(--spacing-md);
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-align: center;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.tabButton:hover {
+  background: var(--color-hover-bg);
+  color: var(--color-text);
+}
+
+.tabButtonActive {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  background: var(--color-primary-tint);
+}
+
+/* Tab Content */
+.tabContent {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: none;
+  border-radius: 0 0 var(--border-radius-md) var(--border-radius-md);
+  padding: var(--spacing-xl);
+  min-height: 300px;
+}
+
+.tabPane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.tabTitle {
+  margin: 0 0 var(--spacing-md) 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Guide Content */
+.guideContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.guideItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md);
+  background: var(--color-surface-soft);
+  border-radius: var(--border-radius-md);
+}
+
+.guideLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.guideText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* Verses */
 .versesList {
   list-style: none;
   margin: 0;
@@ -109,226 +300,377 @@
 .verseItem {
   display: flex;
   flex-wrap: wrap;
+  gap: 12px;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  margin-bottom: var(--spacing-sm);
   align-items: center;
-  gap: 6px var(--spacing-lg);
-  padding: 14px 20px;
 }
 
-.verseItem:not(:last-child) {
-  border-bottom: 1px solid var(--color-border-list);
-}
-
-.verseReference {
-  flex: 0 0 110px;
+.verseRef {
+  flex: 0 0 100px;
   font-size: 14px;
   font-weight: 600;
   color: var(--color-primary);
 }
 
-.verseWhy {
+.verseDesc {
   flex: 1 1 160px;
   font-size: 13px;
   color: var(--color-text-muted);
 }
 
 .verseLink {
+  flex: 0 0 auto;
   font-size: 13px;
+  color: var(--color-primary);
   text-decoration: none;
-  min-height: 32px;
-  display: inline-flex;
+  transition: all 0.2s;
+}
+
+.verseLink:hover {
+  text-decoration: underline;
+}
+
+/* Theology Content */
+.theologyContent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+.theologyItem {
+  padding: var(--spacing-md);
+  background: var(--color-surface-soft);
+  border-radius: var(--border-radius-md);
+}
+
+.theologyLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.theologyText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+/* Draft Textarea */
+.draftTextarea {
+  width: 100%;
+  min-height: 200px;
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-input-border);
+  border-radius: var(--border-radius-md);
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+  box-sizing: border-box;
+  color: var(--color-text);
+  background: var(--color-surface);
+  line-height: 1.6;
+}
+
+.draftTextarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-tint);
+}
+
+.draftActions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.copyButton {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background: var(--color-surface);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
   align-items: center;
+  gap: 6px;
+}
+
+.copyButton:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
   color: var(--color-primary);
 }
 
-/* Prayer Draft Section */
-.prayerSection {
-  flex: 1.4 1 420px;
-  min-width: 0;
+/* Follow Content */
+.followContent {
+  padding: var(--spacing-md);
+  background: var(--color-surface-soft);
+  border-radius: var(--border-radius-md);
+}
+
+.followText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--color-text);
+}
+
+/* Tab Navigation */
+.tabNavigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--border-radius-md);
-  box-shadow: var(--shadow-card);
 }
 
-.prayerSectionHeader {
+.tabNav {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--spacing-sm);
-  padding: 16px 20px;
+}
+
+.navButton {
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  background: var(--color-surface);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.navButton:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-primary-tint);
+  color: var(--color-primary);
+}
+
+.navButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cardButton {
+  padding: 8px 14px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border: none;
+  border-radius: var(--border-radius-md);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.cardButton:hover {
+  background: var(--color-primary-hover);
+}
+
+/* Pastoral Card */
+.cardSection {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-xl);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
   border-bottom: 1px solid var(--color-border);
 }
 
-.prayerSectionTitle {
+.cardTitle {
   margin: 0;
   font-size: 16px;
   font-weight: 600;
   color: var(--color-text);
 }
 
-.prayerContent {
-  padding: var(--spacing-xl);
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-lg);
-}
-
-/* Tone Selection */
-.toneRow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--spacing-sm);
-}
-
-/* Error Message */
-.errorBox {
-  display: flex;
-  gap: var(--spacing-md);
-  align-items: flex-start;
-  padding: 12px 14px;
-  background: #FEE2E2;
-  border: 1px solid #FECACA;
-  border-radius: var(--border-radius-sm);
-  color: #991B1B;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.errorIcon {
-  flex: none;
-  margin-top: 1px;
-}
-
-.errorText {
-  margin: 0;
-}
-
-/* Loading State */
-.loadingBox {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-md);
-  padding: var(--spacing-xl) var(--spacing-lg);
-  background: var(--color-surface-soft);
-  border-radius: var(--border-radius-md);
-}
-
-.loadingSpinner {
-  color: var(--color-primary);
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.loadingText {
-  margin: 0;
+.cardCount {
   font-size: 14px;
-  color: var(--color-text-muted);
+  font-weight: 600;
+  color: var(--color-primary);
 }
 
-/* Prayer Text */
-.prayerBox {
+.cardEmpty {
   margin: 0;
   padding: var(--spacing-lg);
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text-muted);
   background: var(--color-surface-soft);
   border-radius: var(--border-radius-md);
-  font-size: 15px;
-  line-height: 1.85;
-  white-space: pre-line;
-  color: var(--color-text);
-  min-height: 80px;
 }
 
-/* Suggestion */
-.suggestion {
-  font-size: 12px;
-  color: var(--color-text-muted);
-  font-style: italic;
-  padding-left: var(--spacing-md);
-  border-left: 2px solid var(--color-primary);
-  padding-bottom: var(--spacing-sm);
-}
-
-/* Actions */
-.prayerActions {
+.cardList {
+  list-style: none;
+  margin: 0 0 var(--spacing-md) 0;
+  padding: 0;
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--spacing-sm);
 }
 
-.actionButton,
-.actionButtonSecondary {
-  /* Reset */
-  margin: 0;
-  padding: 0 16px;
+.cardItem {
+  padding: var(--spacing-md);
+  border: 1px solid var(--color-border);
   border-radius: var(--border-radius-md);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
+  background: var(--color-surface-soft);
+}
 
-  /* Layout */
-  min-height: 40px;
+.cardItemHeader {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  white-space: nowrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  margin-bottom: 8px;
+}
+
+.cardItemTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cardItemDelete {
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: 16px;
   transition: all 0.2s;
 }
 
-.actionButton {
-  border: none;
-  background: var(--color-primary);
-  color: var(--color-surface);
+.cardItemDelete:hover {
+  color: #dc2626;
 }
 
-.actionButton:hover:not(:disabled) {
-  background: var(--color-primary-hover);
+.cardItemContent {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
 }
 
-.actionButtonDisabled {
-  background: var(--color-border);
-  cursor: not-allowed;
-  opacity: 0.6;
+.clearButton {
+  padding: 8px 14px;
+  border: 1px solid #dc2626;
+  border-radius: var(--border-radius-md);
+  background: transparent;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
-.actionButtonSecondary {
-  border: 1px solid var(--color-input-border);
-  background: var(--color-surface);
-  color: var(--color-text);
+.clearButton:hover {
+  background: #FEE2E2;
 }
 
-.actionButtonSecondary:hover:not(:disabled) {
-  border-color: var(--color-primary);
-  background: var(--color-primary-tint);
-}
-
-.actionButtonSecondaryDisabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.refreshIcon {
-  flex-shrink: 0;
-}
-
-.refreshIcon.spinning {
-  animation: spin 1s linear infinite;
-}
-
+/* Mobile Responsive */
 @media (max-width: 767px) {
-	.contentWrapper{
-		padding: 30px 0px;
-	}
+  .contentWrapper {
+    padding: 20px 0;
+  }
+
+  .homeTitle {
+    font-size: 20px;
+  }
+
+  .scenarioGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .situationInputSection {
+    padding: var(--spacing-lg);
+  }
+
+  .workspaceHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .backButton {
+    align-self: flex-start;
+  }
+
+  .tabsList {
+    overflow-x: auto;
+  }
+
+  .tabButton {
+    min-width: 100px;
+    font-size: 12px;
+    padding: 12px 10px;
+  }
+
+  .tabContent {
+    padding: var(--spacing-lg);
+    min-height: 250px;
+  }
+
+  .tabNavigation {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .tabNav {
+    width: 100%;
+  }
+
+  .navButton {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .cardButton {
+    width: 100%;
+  }
+
+  .guideItem,
+  .theologyItem {
+    padding: var(--spacing-md);
+  }
+
+  .verseItem {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .verseRef,
+  .verseDesc,
+  .verseLink {
+    width: 100%;
+  }
+
+  .cardItemHeader {
+    justify-content: space-between;
+  }
+
+  .draftTextarea {
+    min-height: 150px;
+    font-size: 16px;
+  }
 }
